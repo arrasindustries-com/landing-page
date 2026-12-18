@@ -33,9 +33,9 @@ export const translations = {
         {
           title: "Siti web & presenza digitale",
           subtitle:
-            "Per le aziende che vogliono un sito capace di trasformare le visite in richieste concrete di contatto.",
+            "Per le aziende che vogliono ricevere dal sito richieste di contatto e preventivi.",
           points: [
-            "Siti veloci e curati, che potete aggiornare senza difficoltà.",
+            "Siti veloci, con sezioni che potete aggiornare da soli.",
             "SEO tecnica e una struttura delle pagine pensata per le ricerche dei vostri clienti.",
             "Moduli di contatto, analytics e tracciamento configurati prima della pubblicazione.",
           ],
@@ -63,7 +63,7 @@ export const translations = {
         {
           number: "02",
           title: "Prima versione",
-          desc: "Sviluppiamo le funzioni principali e le mettiamo presto a disposizione del team, così i commenti arrivano da chi usa il software ogni giorno.",
+          desc: "Sviluppiamo prima le funzioni principali e le diamo presto al vostro team, che inizia a usarle e ci segnala cosa cambiare.",
           deliverable: "Software funzionante da provare",
         },
         {
@@ -75,7 +75,7 @@ export const translations = {
         {
           number: "04",
           title: "Assistenza",
-          desc: "Restiamo a disposizione per correzioni e nuove funzioni, che decidiamo insieme in base a come il software viene usato.",
+          desc: "Dopo il rilascio correggiamo gli errori e sviluppiamo le nuove funzioni che ci chiedete.",
           deliverable: "Manutenzione e aggiornamenti",
         },
       ],
@@ -83,7 +83,7 @@ export const translations = {
     contact: {
       title: "Raccontateci il vostro progetto.",
       subtitle:
-        "In una call gratuita di 20 minuti ci spiegate di cosa avete bisogno, e vi diciamo con franchezza se e come possiamo aiutarvi.",
+        "In una call gratuita di 20 minuti ci spiegate di cosa avete bisogno, e vi diciamo se e come possiamo aiutarvi.",
       formLabels: {
         name: "Nome",
         activity: "Azienda o settore",
@@ -164,9 +164,9 @@ export const translations = {
         {
           title: "Websites & digital presence",
           subtitle:
-            "For companies that want a website able to turn visits into real inquiries.",
+            "For companies that want their website to bring in inquiries and quote requests.",
           points: [
-            "Fast, well-crafted sites that you can update without difficulty.",
+            "Fast sites, with sections you can update yourselves.",
             "Technical SEO and a page structure built around what your customers search for.",
             "Contact forms, analytics and tracking set up before launch.",
           ],
@@ -194,7 +194,7 @@ export const translations = {
         {
           number: "02",
           title: "First version",
-          desc: "We build the main features and put them in your team's hands early, so feedback comes from the people who use the software every day.",
+          desc: "We build the main features first and hand them to your team early, so they can start using them and tell us what to change.",
           deliverable: "Working software to try out",
         },
         {
@@ -206,7 +206,7 @@ export const translations = {
         {
           number: "04",
           title: "Support",
-          desc: "We stay available for fixes and new features, which we decide together based on how the software is used.",
+          desc: "After release we fix bugs and build the new features you ask for.",
           deliverable: "Maintenance and updates",
         },
       ],
@@ -214,7 +214,7 @@ export const translations = {
     contact: {
       title: "Tell us about your project.",
       subtitle:
-        "In a free 20-minute call you tell us what you need, and we tell you honestly whether and how we can help.",
+        "In a free 20-minute call you tell us what you need, and we tell you whether and how we can help.",
       formLabels: {
         name: "Name",
         activity: "Company or industry",

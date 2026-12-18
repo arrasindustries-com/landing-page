@@ -44,7 +44,7 @@ export default function AboutPage() {
           image: "/images/team/ste-800.webp",
           imagePosition: "center 18%",
           description:
-            "Dopo la laurea in Ingegneria Informatica e la magistrale in Cybersecurity, contribuisce allo sviluppo di applicazioni web, lato back end e front end, alle integrazioni tra i moduli, compresa l'infrastruttura blockchain dei progetti web3, e alla manutenzione evolutiva del codice.",
+            "Ha una laurea in Ingegneria Informatica e una laurea magistrale in Cybersecurity. Sviluppa il back end e il front end delle applicazioni web, le integrazioni tra i moduli e l'infrastruttura blockchain dei progetti web3, e ne cura la manutenzione.",
         },
       ]
     : [
@@ -70,7 +70,7 @@ export default function AboutPage() {
           image: "/images/team/ste-800.webp",
           imagePosition: "center 18%",
           description:
-            "After a BSc in Computer Engineering and an MSc in Cybersecurity, he contributes to the back end and front end of web applications, to the integrations between modules, including the blockchain infrastructure of web3 projects, and to the ongoing maintenance of the code.",
+            "He holds a BSc in Computer Engineering and an MSc in Cybersecurity. He develops the back end and front end of web applications, the integrations between modules and the blockchain infrastructure of web3 projects, and maintains the code.",
         },
       ];
 
@@ -78,9 +78,9 @@ export default function AboutPage() {
     titleIt: "Chi siamo | Arras Industries",
     titleEn: "About us | Arras Industries",
     descriptionIt:
-      "Arras Industries è un team di tre ingegneri che unisce architettura software, blockchain e cybersecurity per sviluppare gestionali, siti web e integrazioni web3.",
+      "Arras Industries è un team di tre ingegneri, con competenze in architettura software, blockchain e cybersecurity, che sviluppa gestionali, siti web e integrazioni web3.",
     descriptionEn:
-      "Arras Industries is a team of three engineers combining software architecture, blockchain and cybersecurity to build management software, websites and web3 integrations.",
+      "Arras Industries is a team of three engineers, with backgrounds in software architecture, blockchain and cybersecurity, who build management software, websites and web3 integrations.",
     keywordsIt: [
       "team arras industries",
       "silvio meneguzzo",
@@ -173,25 +173,25 @@ export default function AboutPage() {
     ? [
         {
           title: "Capire il lavoro prima di scrivere codice",
-          desc: "Prima di proporre una soluzione passiamo il tempo necessario a capire come lavorate, perché è lì che si decide se il software sarà davvero utile.",
+          desc: "Prima di proporre una soluzione parliamo con chi userà il software e guardiamo come lavora oggi.",
         },
         {
           title: "Scelte tecniche che vi spieghiamo",
-          desc: "Ogni scelta di architettura o di tecnologia ha un motivo, che vi spieghiamo in parole semplici prima di procedere.",
+          desc: "Prima di procedere vi spieghiamo in parole semplici quali tecnologie usiamo e perché.",
         },
         {
           title: "Software che resta vostro",
-          desc: "Il codice è documentato e gli accessi a server e servizi sono intestati a voi, così potete cambiare fornitore in qualsiasi momento senza vincoli.",
+          desc: "Il codice è documentato e gli accessi a server e servizi sono intestati a voi, così potete cambiare fornitore in qualsiasi momento.",
         },
       ]
     : [
         {
           title: "Understand the work before writing code",
-          desc: "Before proposing a solution we take the time to understand how you work, because that is where it is decided whether the software will be useful.",
+          desc: "Before proposing a solution we talk to the people who will use the software and look at how they work today.",
         },
         {
           title: "Technical choices we explain",
-          desc: "Every architecture or technology decision has a reason, which we explain in plain words before going ahead.",
+          desc: "Before going ahead we explain in plain words which technologies we use and why.",
         },
         {
           title: "Software that stays yours",
@@ -216,8 +216,8 @@ export default function AboutPage() {
           }
           description={
             isIt
-              ? "Siamo tre ingegneri con competenze in architettura software, blockchain e sicurezza, e lavoriamo con aziende che cercano un software solido, di cui capiscano le scelte tecniche e che resti mantenuto anche dopo il rilascio."
-              : "We are three engineers with backgrounds in software architecture, blockchain and security, and we work with companies that want solid software, understand the technical choices behind it and need it maintained after release."
+              ? "Siamo tre ingegneri e sviluppiamo gestionali, siti web e integrazioni blockchain, che seguiamo anche dopo il rilascio."
+              : "We are three engineers and we build management software, websites and blockchain integrations, which we keep supporting after release."
           }
         />
 

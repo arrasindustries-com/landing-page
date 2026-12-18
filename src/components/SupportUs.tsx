@@ -338,8 +338,8 @@ export function SupportSection() {
               </div>
               <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">
                 {language === "it"
-                  ? "I fondi coprono prototipi, test e strumenti open source, e molto di quello che sperimentiamo finisce poi nei progetti per i clienti."
-                  : "Funds cover prototypes, testing and open-source tools, and much of what we try out later ends up in client projects."}
+                  ? "I fondi coprono prototipi, test e strumenti open source."
+                  : "Funds cover prototypes, testing and open-source tools."}
               </p>
             </div>
             <div className="border-b border-[var(--border)] py-5">

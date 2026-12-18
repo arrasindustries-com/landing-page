@@ -31,7 +31,7 @@ export function Footer({ cta }: { cta?: FooterCta | false }) {
           </>
         ),
         subtitle:
-          "In una call gratuita di 20 minuti ci spiegate di cosa avete bisogno, e vi rispondiamo entro 1-2 giorni lavorativi.",
+          "Prenotate una call gratuita di 20 minuti, oppure scriveteci una email.",
         buttonText: t.nav.letsTalk,
       }
     : {
@@ -41,7 +41,7 @@ export function Footer({ cta }: { cta?: FooterCta | false }) {
           </>
         ),
         subtitle:
-          "In a free 20-minute call you tell us what you need, and we reply within 1-2 business days.",
+          "Book a free 20-minute call, or send us an email.",
         buttonText: t.nav.letsTalk,
       };
   const block = cta === false ? null : (cta ?? defaultCta);

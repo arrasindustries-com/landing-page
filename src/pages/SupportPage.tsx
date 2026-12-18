@@ -46,16 +46,9 @@ export default function SupportPage() {
               )
             }
             description={
-              <>
-                {isItalian
-                  ? "Pubblichiamo codice e articoli e costruiamo prototipi che non sempre nascono da una richiesta di un cliente, e se questo lavoro vi è utile potete aiutarci a portarlo avanti."
-                  : "We publish code and papers and build prototypes that do not always come from a client request, and if this work is useful to you, you can help us keep it going."}
-                <span className="mt-4 block text-sm leading-6 text-[var(--text-soft)]">
-                  {isItalian
-                    ? "Le donazioni sono facoltative e non sostituiscono i progetti per i clienti."
-                    : "Donations are optional and do not replace client work."}
-                </span>
-              </>
+              isItalian
+                ? "Pubblichiamo codice open source e articoli scientifici, e sviluppiamo prototipi anche al di fuori dei progetti per i clienti."
+                : "We publish open-source code and scientific papers, and build prototypes outside client projects as well."
             }
           />
         </div>

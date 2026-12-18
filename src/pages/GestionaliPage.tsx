@@ -77,8 +77,8 @@ export default function GestionaliPage() {
         ? "Un gestionale costruito attorno al modo in cui lavorate."
         : "Management software built around the way you work.",
       subtitle: isIt
-        ? "Ordini, magazzino, turni, clienti e report raccolti in un unico strumento, che costruiamo partendo da come lavorate oggi invece di adattare la vostra organizzazione a un prodotto standard."
-        : "Orders, inventory, shifts, clients and reports in a single tool, built around the way you already work instead of forcing your organization into a standard product.",
+        ? "Ordini, magazzino, turni, clienti e report raccolti in un unico strumento, collegato ai programmi che usate già."
+        : "Orders, inventory, shifts, clients and reports in a single tool, connected to the software you already use.",
       image: gestionaliFrames[0],
       animationFrames: gestionaliFrames,
     },
@@ -86,11 +86,11 @@ export default function GestionaliPage() {
       ? [
           {
             heading: "Quando conviene un gestionale su misura",
-            body: "Quando il team passa ore a copiare dati da un foglio all'altro, le informazioni stanno in tre posti diversi e ognuno segue una procedura sua, di solito manca uno strumento pensato per quel lavoro.\n\nPrima di scrivere codice ci sediamo con chi fa il lavoro ogni giorno e guardiamo come procede oggi un ordine, un turno o una consegna, dove si blocca e quali eccezioni capitano nella pratica.\n\nDa questo lavoro nasce un piano con poche priorità, in cui entrano solo i moduli che tolgono davvero lavoro manuale a qualcuno del team.",
+            body: "Quando il team passa ore a copiare dati da un foglio all'altro, le informazioni stanno in tre posti diversi e ognuno segue una procedura sua, di solito manca uno strumento pensato per quel lavoro.\n\nPrima di scrivere codice ci sediamo con chi fa il lavoro ogni giorno e guardiamo come procede oggi un ordine, un turno o una consegna, dove si blocca e quali eccezioni capitano nella pratica.\n\nNe ricaviamo un piano con poche priorità, che comprende solo i moduli che tolgono lavoro manuale al team.",
           },
           {
             heading: "Cosa costruiamo",
-            body: "Di solito si parte da ordini, magazzino, turni e report, e il gestionale si collega agli strumenti che usate già, come POS, fatturazione, email, calendari ed export per il commercialista.\n\nRuoli e permessi, registro delle operazioni e backup automatici fanno parte del progetto fin dalla prima versione e sono compresi nel preventivo. Alla consegna trovate il software in produzione, la documentazione e una formazione per le persone che lo useranno.\n\nRilasciamo per gradi, partendo da una versione utilizzabile e aggiungendo poi i miglioramenti che emergono dall'uso quotidiano del team.",
+            body: "Di solito si parte da ordini, magazzino, turni e report, e il gestionale si collega agli strumenti che usate già, come POS, fatturazione, email, calendari ed export per il commercialista.\n\nRuoli e permessi, registro delle operazioni e backup automatici fanno parte del progetto fin dalla prima versione e sono compresi nel preventivo. Alla consegna trovate il software in produzione, la documentazione e una formazione per le persone che lo useranno.",
           },
           {
             heading: "Come capiamo se funziona",
@@ -100,11 +100,11 @@ export default function GestionaliPage() {
       : [
           {
             heading: "When custom software makes sense",
-            body: "When your team spends hours copying data between spreadsheets, information lives in three places and everyone follows their own procedure, what is usually missing is a tool designed for that work.\n\nBefore writing any code we sit down with the people who do the work every day and look at how an order, a shift or a delivery moves today, where it gets stuck and which exceptions come up in practice.\n\nThe result is a plan with a few priorities, which includes only the modules that remove manual work from someone on the team.",
+            body: "When your team spends hours copying data between spreadsheets, information lives in three places and everyone follows their own procedure, what is usually missing is a tool designed for that work.\n\nBefore writing any code we sit down with the people who do the work every day and look at how an order, a shift or a delivery moves today, where it gets stuck and which exceptions come up in practice.\n\nFrom this we draw up a plan with a few priorities, including only the modules that remove manual work from the team.",
           },
           {
             heading: "What we build",
-            body: "We usually start with orders, inventory, shifts and reports, and the software connects to the tools you already use, such as POS, invoicing, email, calendars and exports for your accountant.\n\nRoles and permissions, an activity log and automatic backups are part of the project from the first version and are included in the quote. At handover you get the software in production, documentation and training for the people who will use it.\n\nWe release in stages, starting with a usable version and then adding the improvements that come out of your team's daily use.",
+            body: "We usually start with orders, inventory, shifts and reports, and the software connects to the tools you already use, such as POS, invoicing, email, calendars and exports for your accountant.\n\nRoles and permissions, an activity log and automatic backups are part of the project from the first version and are included in the quote. At handover you get the software in production, documentation and training for the people who will use it.",
           },
           {
             heading: "How we know it works",
@@ -192,7 +192,7 @@ export default function GestionaliPage() {
             {
               number: "02",
               title: "Prima versione",
-              desc: "Costruiamo i flussi principali e il team inizia a usarli su dati veri, così le modifiche partono dai commenti di chi lavora con il gestionale.",
+              desc: "Costruiamo i flussi principali e il team inizia a usarli su dati veri, segnalandoci cosa cambiare.",
               deliverable: "Gestionale funzionante da provare",
             },
             {
@@ -204,7 +204,7 @@ export default function GestionaliPage() {
             {
               number: "04",
               title: "Assistenza",
-              desc: "Correggiamo, aggiorniamo e aggiungiamo funzioni quando servono, in base a come il gestionale viene usato.",
+              desc: "Correggiamo gli errori, aggiorniamo il software e aggiungiamo le funzioni che vi servono.",
               deliverable: "Manutenzione e nuove funzioni",
             },
           ]
@@ -218,7 +218,7 @@ export default function GestionaliPage() {
             {
               number: "02",
               title: "First version",
-              desc: "We build the main workflows and your team starts using them on real data, so the changes come from the feedback of the people working with the software.",
+              desc: "We build the main workflows and your team starts using them on real data and tells us what to change.",
               deliverable: "Working software to try out",
             },
             {
@@ -230,7 +230,7 @@ export default function GestionaliPage() {
             {
               number: "04",
               title: "Support",
-              desc: "We fix, update and add features when needed, based on how the software is used.",
+              desc: "We fix bugs, update the software and add the features you need.",
               deliverable: "Maintenance and new features",
             },
           ],
@@ -262,7 +262,7 @@ export default function GestionaliPage() {
             {
               title: "Chi gestisce la manutenzione?",
               content:
-                "Possiamo occuparci noi della manutenzione, con monitoraggio continuo, oppure consegnarvi il progetto con documentazione e formazione, in base a quanto volete essere autonomi.",
+                "Possiamo occuparci noi della manutenzione, con monitoraggio continuo, oppure consegnarvi il progetto con documentazione e formazione perché lo gestisca il vostro team.",
             },
             {
               title: "Funziona anche da mobile?",
@@ -289,7 +289,7 @@ export default function GestionaliPage() {
             {
               title: "Who handles maintenance?",
               content:
-                "We can take care of maintenance with ongoing monitoring, or hand the project over to you with documentation and training, depending on how independent you want to be.",
+                "We can take care of maintenance with ongoing monitoring, or hand the project over with documentation and training so your team can run it.",
             },
             {
               title: "Does it work on mobile?",

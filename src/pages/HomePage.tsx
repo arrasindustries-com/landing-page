@@ -110,7 +110,7 @@ export default function HomePage() {
         titleA: "Progettiamo e sviluppiamo il software che ",
         titleAccent: "fa lavorare meglio",
         titleB: " la vostra azienda.",
-        body: "Sviluppiamo gestionali su misura, siti web e integrazioni blockchain, e poiché siamo un team di ingegneri parlate direttamente con chi scrive il codice, dall'analisi fino al rilascio.",
+        body: "Sviluppiamo gestionali su misura, siti web e integrazioni blockchain per aziende, e parlate direttamente con gli ingegneri che scrivono il codice.",
         primary: "Prenota una call gratuita",
         secondary: "Guarda i progetti",
       }
@@ -118,7 +118,7 @@ export default function HomePage() {
         titleA: "We design and build the software that ",
         titleAccent: "makes your business",
         titleB: " run better.",
-        body: "We build custom management software, websites and blockchain integrations, and because we are a team of engineers you talk directly to the people writing the code, from analysis to release.",
+        body: "We build custom management software, websites and blockchain integrations for companies, and you talk directly to the engineers who write the code.",
         primary: "Book a free call",
         secondary: "See our work",
       };
@@ -175,29 +175,29 @@ export default function HomePage() {
     ? [
         {
           title: "Nessun intermediario",
-          desc: "Tra voi e chi sviluppa non ci sono account manager né passaggi di consegne: la persona che ascolta il problema è la stessa che progetta e scrive la soluzione.",
+          desc: "Non ci sono account manager: chi raccoglie le vostre richieste è la stessa persona che progetta e scrive il software.",
         },
         {
-          title: "Basi solide",
-          desc: "Il nostro tech lead ha un dottorato su blockchain e DLT e pubblichiamo su riviste e conferenze, quindi applichiamo ai progetti dei clienti gli stessi metodi che usiamo nella ricerca.",
+          title: "Formazione e ricerca",
+          desc: "Il nostro tech lead ha un dottorato su blockchain e DLT, e le nostre pubblicazioni su riviste e conferenze sono elencate nel portfolio.",
         },
         {
           title: "Sicurezza fin dall'inizio",
-          desc: "Due di noi sono specializzati in cybersecurity, quindi i requisiti di sicurezza entrano nel progetto già in fase di analisi e vengono controllati a ogni rilascio.",
+          desc: "Due di noi hanno una laurea magistrale in cybersecurity e definiscono i requisiti di sicurezza già in fase di analisi.",
         },
       ]
     : [
         {
           title: "No middlemen",
-          desc: "There are no account managers or hand-offs between you and the developers: the person who listens to the problem is the one who designs and writes the solution.",
+          desc: "There are no account managers: the person who takes your requests is the one who designs and writes the software.",
         },
         {
-          title: "Solid foundations",
-          desc: "Our tech lead holds a PhD in blockchain and DLT and we publish in journals and conferences, so we apply the same methods we use in research to client projects.",
+          title: "Education and research",
+          desc: "Our tech lead holds a PhD in blockchain and DLT, and our journal and conference papers are listed in the portfolio.",
         },
         {
           title: "Security from day one",
-          desc: "Two of us specialize in cybersecurity, so security requirements enter the project during analysis and are checked at every release.",
+          desc: "Two of us hold a master's degree in cybersecurity and define the security requirements during analysis.",
         },
       ];
 
@@ -310,8 +310,8 @@ export default function HomePage() {
             }
             aside={
               isItalian
-                ? "Ogni progetto parte da come lavorate oggi, e scegliamo la tecnologia solo dopo aver capito di cosa avete bisogno."
-                : "Every project starts from how you work today, and we choose the technology only once we understand what you need."
+                ? "Ogni progetto passa per le stesse quattro fasi: analisi, prima versione, messa in produzione e assistenza."
+                : "Every project goes through the same four phases: analysis, first version, go-live and support."
             }
           />
         </motion.div>
@@ -377,8 +377,8 @@ export default function HomePage() {
             </h2>
             <p className="mt-6 max-w-md text-[15px] leading-7 text-[var(--text-muted)]">
               {isItalian
-                ? "Siamo un piccolo team di ingegneri informatici e seguiamo pochi progetti alla volta, dall'analisi iniziale fino all'assistenza dopo il rilascio."
-                : "We are a small team of software engineers and take on a few projects at a time, from the first analysis to support after release."}
+                ? "Siamo tre ingegneri e seguiamo pochi progetti alla volta, dall'analisi all'assistenza dopo il rilascio."
+                : "We are three engineers and take on a few projects at a time, from analysis to support after release."}
             </p>
             <div className="mt-8 flex items-center gap-5">
               <div className="flex -space-x-3">
@@ -445,8 +445,8 @@ export default function HomePage() {
               }
               aside={
                 isItalian
-                  ? "Ogni fase si chiude con qualcosa che potete vedere e provare, e passiamo alla successiva solo quando siete d'accordo."
-                  : "Each phase ends with something you can see and try, and we move on to the next one only when you are happy with it."
+                  ? "Ogni fase si chiude con una consegna, e passiamo alla successiva solo quando siete d'accordo."
+                  : "Each phase ends with a deliverable, and we move on to the next one only when you agree."
               }
             />
           </motion.div>

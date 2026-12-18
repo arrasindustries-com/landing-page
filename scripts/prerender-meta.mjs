@@ -69,7 +69,7 @@ const pages = [
     title: "Chi siamo | Arras Industries",
     h1: "Chi siamo",
     description:
-      "Arras Industries è un team di tre ingegneri che unisce architettura software, blockchain e cybersecurity per sviluppare gestionali, siti web e integrazioni web3.",
+      "Arras Industries è un team di tre ingegneri, con competenze in architettura software, blockchain e cybersecurity, che sviluppa gestionali, siti web e integrazioni web3.",
     keywords:
       "team arras industries, silvio meneguzzo, silvio meneguzzo blockchain dlt, società sviluppo software Italia, software architect italy, team cybersecurity e sviluppo web, sviluppo gestionali e siti web",
     ogImage: "/images/og/about.jpg",
@@ -92,7 +92,7 @@ const pages = [
     title: "Creazione Siti Web per Aziende e PMI | Arras Industries",
     h1: "Creazione siti web per aziende e PMI",
     description:
-      "Realizziamo siti web per aziende e PMI, veloci, curati e impostati per la SEO tecnica, con moduli di contatto e analytics configurati prima della pubblicazione.",
+      "Realizziamo siti web per aziende e PMI, veloci e impostati per la SEO tecnica, con moduli di contatto e analytics configurati prima della pubblicazione.",
     keywords:
       "realizzazione siti web aziendali, sviluppo siti web aziendali, agenzia web per PMI, seo tecnica per siti web, sviluppatore web Italia, ottimizzazione conversioni sito, lead generation sito aziendale",
     ogImage: "/images/og/siti-web.jpg",

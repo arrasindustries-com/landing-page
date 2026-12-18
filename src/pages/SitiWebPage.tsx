@@ -21,9 +21,9 @@ export default function SitiWebPage() {
       titleIt: "Creazione Siti Web per Aziende e PMI | Arras Industries",
       titleEn: "Business Website Design & Development | Arras Industries",
       descriptionIt:
-        "Realizziamo siti web per aziende e PMI, veloci, curati e impostati per la SEO tecnica, con moduli di contatto e analytics configurati prima della pubblicazione.",
+        "Realizziamo siti web per aziende e PMI, veloci e impostati per la SEO tecnica, con moduli di contatto e analytics configurati prima della pubblicazione.",
       descriptionEn:
-        "We build fast, well-crafted websites for businesses and SMBs, with technical SEO, contact forms and analytics set up before launch.",
+        "We build fast websites for businesses and SMBs, with technical SEO, contact forms and analytics set up before launch.",
       keywordsIt: [
         "realizzazione siti web aziendali",
         "sviluppo siti web aziendali",
@@ -71,8 +71,8 @@ export default function SitiWebPage() {
         ? "Siti web pensati per farvi ricevere richieste di contatto e preventivi."
         : "Websites designed to bring you contact requests and quote inquiries.",
       subtitle: isIt
-        ? "Realizziamo siti veloci e curati, facili da trovare su Google, che spiegano subito cosa fate e rendono semplice contattarvi a chi è interessato."
-        : "We build fast, well-crafted websites that are easy to find on Google, explain what you do at a glance and make it simple for interested people to get in touch.",
+        ? "Realizziamo siti veloci, impostati per la SEO tecnica e con moduli di contatto e analytics già configurati."
+        : "We build fast websites with technical SEO, contact forms and analytics already set up.",
       image: websitesFrames[0],
       animationFrames: websitesFrames,
     },
@@ -80,29 +80,29 @@ export default function SitiWebPage() {
       ? [
           {
             heading: "A cosa serve il sito",
-            body: "Un sito aziendale ha un compito preciso, che può essere portare richieste di preventivo, prenotazioni o contatti qualificati, e va deciso prima di disegnare qualsiasi pagina.\n\nPer questo partiamo dal percorso di chi visita il sito, cioè da dove arriva, cosa cerca e cosa lo convince a scrivervi, e organizziamo le pagine in modo che ciascuna porti al passo successivo.\n\nPrima di sviluppare definiamo a chi vi rivolgete, cosa cercano su Google e quali contenuti servono, così il sito resta snello e ogni pagina ha una funzione.",
+            body: "Prima di disegnare le pagine decidiamo con voi cosa deve portare il sito: richieste di preventivo, prenotazioni o contatti.\n\nPoi definiamo a chi vi rivolgete, cosa cercano su Google e quali contenuti servono, e da qui ricaviamo la struttura delle pagine.",
           },
           {
             heading: "Cosa ricevete",
-            body: "Ricevete un sito veloce e curato su telefono e computer, con la struttura tecnica che serve a Google, cioè meta tag, sitemap, dati strutturati e pagine dei servizi costruite attorno alle ricerche dei vostri clienti.\n\nModuli di contatto, analytics e tracciamento delle conversioni sono configurati prima della pubblicazione, e se fate campagne pubblicitarie aggiungiamo landing page dedicate.\n\nPrima di mettere il sito online verifichiamo i tempi di caricamento e i Core Web Vitals.",
+            body: "Ricevete un sito che funziona su telefono e computer, con meta tag, sitemap, dati strutturati e pagine dei servizi costruite attorno alle ricerche dei vostri clienti.\n\nModuli di contatto, analytics e tracciamento delle conversioni sono configurati prima della pubblicazione, e se fate campagne pubblicitarie aggiungiamo landing page dedicate.\n\nPrima di mettere il sito online verifichiamo i tempi di caricamento e i Core Web Vitals.",
           },
           {
             heading: "Come capiamo se funziona",
-            body: "Teniamo sotto controllo pochi numeri, cioè le visite da Google sulle ricerche che vi interessano, le richieste ricevute e la qualità dei contatti.\n\nConfrontando il prima e il dopo su periodi simili si vede cosa ha funzionato e dove conviene intervenire.",
+            body: "Teniamo sotto controllo pochi numeri, cioè le visite da Google sulle ricerche che vi interessano, le richieste ricevute e la qualità dei contatti.\n\nConfrontiamo questi numeri prima e dopo la pubblicazione, su periodi simili, per decidere dove intervenire.",
           },
         ]
       : [
           {
             heading: "What the website is for",
-            body: "A business website has a specific job, such as bringing in quote requests, bookings or qualified inquiries, and that job has to be decided before any page is designed.\n\nThat is why we start from the visitor's path, meaning where they come from, what they are looking for and what convinces them to get in touch, and we organize the pages so that each one leads to the next step.\n\nBefore building we define who you are talking to, what they search for on Google and which content is needed, so the site stays lean and every page has a purpose.",
+            body: "Before designing any page we agree with you on what the site should bring in: quote requests, bookings or inquiries.\n\nWe then define who you are talking to, what they search for on Google and which content is needed, and from this we derive the page structure.",
           },
           {
             heading: "What you get",
-            body: "You get a fast, well-crafted site on phone and desktop, with the technical structure Google needs, meaning metadata, sitemap, structured data and service pages built around what your customers search for.\n\nContact forms, analytics and conversion tracking are set up before launch, and if you run ad campaigns we add dedicated landing pages.\n\nBefore the site goes live we check loading times and Core Web Vitals.",
+            body: "You get a site that works on phone and desktop, with metadata, sitemap, structured data and service pages built around what your customers search for.\n\nContact forms, analytics and conversion tracking are set up before launch, and if you run ad campaigns we add dedicated landing pages.\n\nBefore the site goes live we check loading times and Core Web Vitals.",
           },
           {
             heading: "How we know it works",
-            body: "We keep an eye on a few numbers, namely Google traffic on the searches that matter to you, the inquiries received and the quality of the leads.\n\nComparing before and after over similar periods shows what worked and where it is worth making changes.",
+            body: "We keep an eye on a few numbers, namely Google traffic on the searches that matter to you, the inquiries received and the quality of the leads.\n\nWe compare these numbers before and after launch, over similar periods, to decide where to make changes.",
           },
         ],
     useCases: {
@@ -122,7 +122,7 @@ export default function SitiWebPage() {
             {
               title: "Professionisti",
               description:
-                "Portfolio online e sistema di prenotazione per presentare il proprio lavoro e ricevere appuntamenti.",
+                "Portfolio online e sistema di prenotazione degli appuntamenti.",
             },
             {
               title: "Startup e nuovi brand",
@@ -154,7 +154,7 @@ export default function SitiWebPage() {
             {
               title: "Professionals",
               description:
-                "An online portfolio and booking system to present your work and receive appointments.",
+                "An online portfolio and an appointment booking system.",
             },
             {
               title: "Startups & new brands",
@@ -186,7 +186,7 @@ export default function SitiWebPage() {
             {
               number: "02",
               title: "Design e sviluppo",
-              desc: "Disegniamo le pagine e le sviluppiamo in modo che siano veloci e leggibili su telefono e computer, e potete seguire il lavoro mentre avanza.",
+              desc: "Disegniamo e sviluppiamo le pagine, e potete seguire il lavoro su un sito di prova.",
               deliverable: "Sito di prova da rivedere",
             },
             {
@@ -212,7 +212,7 @@ export default function SitiWebPage() {
             {
               number: "02",
               title: "Design and build",
-              desc: "We design the pages and build them to be fast and readable on phone and desktop, and you can follow the work as it progresses.",
+              desc: "We design and build the pages, and you can follow the work on a preview site.",
               deliverable: "Preview site to review",
             },
             {

@@ -77,8 +77,8 @@ export default function Web3Page() {
         ? "Blockchain per i processi in cui serve una prova verificabile."
         : "Blockchain for processes that need verifiable proof.",
       subtitle: isIt
-        ? "Ci occupiamo di notarizzazione, tracciabilità e smart contract, e poiché il nostro tech lead ha un dottorato su blockchain e DLT vi diciamo con chiarezza anche quando la blockchain non conviene."
-        : "We work on notarization, traceability and smart contracts, and since our tech lead holds a PhD in blockchain and DLT we will also tell you clearly when blockchain is not worth it.",
+        ? "Ci occupiamo di notarizzazione, tracciabilità e smart contract, collegati ai sistemi che avete già. Il nostro tech lead ha un dottorato su blockchain e DLT."
+        : "We work on notarization, traceability and smart contracts, connected to the systems you already have. Our tech lead holds a PhD in blockchain and DLT.",
       image: blockchainFrames[0],
       animationFrames: blockchainFrames,
     },
@@ -90,11 +90,11 @@ export default function Web3Page() {
           },
           {
             heading: "Cosa facciamo",
-            body: "Lavoriamo su notarizzazione, tracciabilità di eventi, identità digitale e controllo degli accessi, e integriamo wallet e pagamenti in criptovaluta quando c'è un motivo concreto per farlo.\n\nPer ogni progetto definiamo cosa va registrato on-chain e cosa resta fuori, quale rete usare, quanto costerà ogni transazione e come il sistema si collega a quelli che avete già.\n\nFormiamo anche il vostro team, in modo che sappia leggere e verificare le prove registrate e gestire i casi particolari.",
+            body: "Lavoriamo su notarizzazione, tracciabilità di eventi, identità digitale e controllo degli accessi, e integriamo wallet e pagamenti in criptovaluta.\n\nPer ogni progetto definiamo cosa va registrato on-chain e cosa resta fuori, quale rete usare, quanto costerà ogni transazione e come il sistema si collega a quelli che avete già.\n\nFormiamo anche il vostro team, in modo che sappia leggere e verificare le prove registrate e gestire i casi particolari.",
           },
           {
             heading: "Come valutiamo un progetto",
-            body: "Prima di sviluppare verifichiamo se esiste un obbligo legale o di audit, quanti soggetti sono coinvolti, quante registrazioni servono ogni giorno, quale costo per transazione è accettabile e quali dati devono restare privati.\n\nAlla consegna trovate documentazione tecnica, monitoraggio e un piano di manutenzione, così il sistema resta gestibile anche dopo il rilascio.",
+            body: "Prima di sviluppare verifichiamo se esiste un obbligo legale o di audit, quanti soggetti sono coinvolti, quante registrazioni servono ogni giorno, quale costo per transazione è accettabile e quali dati devono restare privati.\n\nAlla consegna trovate documentazione tecnica, monitoraggio e un piano di manutenzione.",
           },
         ]
       : [
@@ -104,11 +104,11 @@ export default function Web3Page() {
           },
           {
             heading: "What we do",
-            body: "We work on notarization, event traceability, digital identity and access control, and we integrate wallets and crypto payments when there is a concrete reason to do so.\n\nFor each project we define what goes on-chain and what stays off it, which network to use, what each transaction will cost and how the system connects to the ones you already have.\n\nWe also train your team, so that they can read and verify the recorded proofs and handle edge cases.",
+            body: "We work on notarization, event traceability, digital identity and access control, and we integrate wallets and crypto payments.\n\nFor each project we define what goes on-chain and what stays off it, which network to use, what each transaction will cost and how the system connects to the ones you already have.\n\nWe also train your team, so that they can read and verify the recorded proofs and handle edge cases.",
           },
           {
             heading: "How we assess a project",
-            body: "Before building we check whether there is a legal or audit requirement, how many parties are involved, how many records are written each day, what cost per transaction is acceptable and which data must stay private.\n\nAt handover you get technical documentation, monitoring and a maintenance plan, so the system stays manageable after release.",
+            body: "Before building we check whether there is a legal or audit requirement, how many parties are involved, how many records are written each day, what cost per transaction is acceptable and which data must stay private.\n\nAt handover you get technical documentation, monitoring and a maintenance plan.",
           },
         ],
     useCases: {
@@ -186,7 +186,7 @@ export default function Web3Page() {
             {
               number: "01",
               title: "Valutazione",
-              desc: "Verifichiamo se la blockchain serve davvero al vostro caso, e se non serve ve lo diciamo e proponiamo un'alternativa.",
+              desc: "Verifichiamo se la blockchain serve al vostro caso e, se non serve, proponiamo un'alternativa.",
               deliverable: "Analisi di fattibilità",
             },
             {
@@ -212,7 +212,7 @@ export default function Web3Page() {
             {
               number: "01",
               title: "Assessment",
-              desc: "We check whether blockchain fits your case, and if it does not we tell you and propose an alternative.",
+              desc: "We check whether blockchain fits your case and, if it does not, propose an alternative.",
               deliverable: "Feasibility analysis",
             },
             {
@@ -267,7 +267,7 @@ export default function Web3Page() {
             {
               title: "È sicuro?",
               content:
-                "La sicurezza dipende soprattutto da come viene scritto il codice degli smart contract e da come vengono custodite le chiavi, per questo seguiamo pratiche di sviluppo sicuro e sottoponiamo il codice a revisione prima del rilascio.",
+                "La sicurezza dipende soprattutto da come viene scritto il codice degli smart contract e da come vengono custodite le chiavi, per questo sottoponiamo il codice a revisione prima del rilascio.",
             },
           ]
         : [
@@ -294,7 +294,7 @@ export default function Web3Page() {
             {
               title: "Is it secure?",
               content:
-                "Security depends mostly on how the smart contract code is written and how keys are stored, so we follow secure development practices and review the code before release.",
+                "Security depends mostly on how the smart contract code is written and how keys are stored, so we review the code before release.",
             },
           ],
     },
