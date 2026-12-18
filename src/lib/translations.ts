@@ -84,7 +84,6 @@ export const translations = {
       title: "Raccontateci il vostro progetto.",
       subtitle:
         "In una call gratuita di 20 minuti ci spiegate di cosa avete bisogno, e vi diciamo con franchezza se e come possiamo aiutarvi.",
-      responseTime: "Rispondiamo entro 1-2 giorni lavorativi.",
       formLabels: {
         name: "Nome",
         activity: "Azienda o settore",
@@ -216,7 +215,6 @@ export const translations = {
       title: "Tell us about your project.",
       subtitle:
         "In a free 20-minute call you tell us what you need, and we tell you honestly whether and how we can help.",
-      responseTime: "We reply within 1-2 business days.",
       formLabels: {
         name: "Name",
         activity: "Company or industry",

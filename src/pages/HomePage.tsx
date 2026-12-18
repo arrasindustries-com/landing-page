@@ -125,14 +125,14 @@ export default function HomePage() {
 
   const credentials = isItalian
     ? [
-        { value: "PhD", label: "in Blockchain e DLT" },
-        { value: "2 MSc", label: "in Cybersecurity" },
+        { value: "PhD", label: "in blockchain e DLT" },
+        { value: "2", label: "lauree magistrali in cybersecurity" },
         { value: String(publications.length), label: "pubblicazioni scientifiche" },
         { value: String(projects.length), label: "progetti open source" },
       ]
     : [
-        { value: "PhD", label: "in Blockchain & DLT" },
-        { value: "2 MSc", label: "in Cybersecurity" },
+        { value: "PhD", label: "in blockchain and DLT" },
+        { value: "2", label: "master's degrees in cybersecurity" },
         { value: String(publications.length), label: "scientific publications" },
         { value: String(projects.length), label: "open-source projects" },
       ];
@@ -260,7 +260,7 @@ export default function HomePage() {
                     className="mx-6 inline-flex items-center gap-6 whitespace-nowrap text-[15px] font-medium text-[#e2e8f0] md:mx-8 md:gap-8 md:text-base"
                   >
                     {item}
-                    <span className="h-px w-5 bg-[#d69e2e]" aria-hidden />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#d69e2e]" aria-hidden />
                   </span>
                 ))}
               </Marquee>
@@ -276,17 +276,18 @@ export default function HomePage() {
             <div
               key={item.label}
               className={[
-                "py-7 pr-4",
+                "flex flex-col-reverse py-7 pr-4",
                 index % 2 === 1 ? "pl-6 border-l border-[var(--border)]" : "",
                 index >= 2 ? "border-t border-[var(--border)] md:border-t-0" : "",
                 index === 2 ? "md:pl-6 md:border-l" : "",
               ].join(" ")}
             >
-              <dt className="sr-only">{item.label}</dt>
+              {/* Label first in the DOM so it is read and copied once, value
+                  shown on top through flex-col-reverse. */}
+              <dt className="mt-2 text-sm text-[var(--text-muted)]">{item.label}</dt>
               <dd className="num font-display text-4xl font-semibold tracking-[var(--tk-display)] md:text-5xl">
                 {item.value}
               </dd>
-              <dd className="mt-2 text-sm text-[var(--text-muted)]">{item.label}</dd>
             </div>
           ))}
         </motion.dl>
@@ -596,14 +597,6 @@ export default function HomePage() {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-soft)] transition-colors group-hover:text-[var(--accent)]" />
               </button>
             </div>
-
-            <p className="mt-6 inline-flex items-center gap-2.5 text-sm text-[var(--text-muted)]">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              {t.contact.responseTime}
-            </p>
           </motion.div>
 
           <motion.div
