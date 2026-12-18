@@ -5,14 +5,14 @@ import ServicePageLayout, {
 } from "./ServicePageLayout";
 
 const gestionaliFrames = [
-  "/assets/gestionali/Gestionali_1.png",
-  "/assets/gestionali/Gestionali_2.png",
-  "/assets/gestionali/Gestionali_3.png",
-  "/assets/gestionali/Gestionali_4.png",
-  "/assets/gestionali/Gestionali_5.png",
-  "/assets/gestionali/Gestionali_6.png",
-  "/assets/gestionali/Gestionali_7.png",
-  "/assets/gestionali/Gestionali_8.png",
+  "/assets/gestionali/Gestionali_1.webp",
+  "/assets/gestionali/Gestionali_2.webp",
+  "/assets/gestionali/Gestionali_3.webp",
+  "/assets/gestionali/Gestionali_4.webp",
+  "/assets/gestionali/Gestionali_5.webp",
+  "/assets/gestionali/Gestionali_6.webp",
+  "/assets/gestionali/Gestionali_7.webp",
+  "/assets/gestionali/Gestionali_8.webp",
 ];
 
 export default function GestionaliPage() {
@@ -26,9 +26,9 @@ export default function GestionaliPage() {
       titleEn:
         "Custom Management Software for SMBs | Arras Industries",
       descriptionIt:
-        "Sviluppiamo software gestionali personalizzati per PMI italiane: backoffice, ordini, turni, scorte e dashboard operative. Risultati misurabili in 2-6 settimane.",
+        "Sviluppiamo gestionali su misura per PMI: ordini, magazzino, turni, clienti e report in un unico strumento, con una prima versione utilizzabile in 2-6 settimane.",
       descriptionEn:
-        "We build custom management software for SMBs: backoffice, orders, shifts, inventory, and operational dashboards. Measurable results in 2-6 weeks.",
+        "We build custom management software for SMBs: orders, inventory, shifts, clients and reports in one tool, with a first usable version in 2-6 weeks.",
       keywordsIt: [
         "software gestionale su misura",
         "gestionale per PMI",
@@ -47,7 +47,7 @@ export default function GestionaliPage() {
         "management software development agency",
       ],
       path: "/gestionali",
-      ogImagePath: "/images/hero.jpg",
+      ogImagePath: "/images/og/gestionali.jpg",
       jsonLd: [
         {
           "@type": "Service",
@@ -70,51 +70,45 @@ export default function GestionaliPage() {
         },
       ],
     },
-    theme: {
-      accent: "#3B82F6",
-      accentLight: "#60A5FA",
-      accentGlow: "rgba(59,130,246,0.35)",
-    },
     hero: {
       icon: <Laptop className="h-4 w-4" />,
-      eyebrow: isIt ? "Gestionali" : "Management software",
+      breadcrumb: isIt ? "Gestionali" : "Management software",
       title: isIt
-        ? "Un gestionale costruito su come lavorate voi."
-        : "Management software built around how you actually work.",
+        ? "Un gestionale costruito attorno al modo in cui lavorate."
+        : "Management software built around the way you work.",
       subtitle: isIt
-        ? "Ordini, magazzino, turni, clienti e report in un unico strumento. Partiamo dai vostri processi, non da un software preconfezionato da adattare a forza."
-        : "Orders, inventory, shifts, clients and reports in a single tool. We start from your processes, not from off-the-shelf software you have to bend to fit.",
+        ? "Ordini, magazzino, turni, clienti e report raccolti in un unico strumento, collegato ai programmi che usate già."
+        : "Orders, inventory, shifts, clients and reports in a single tool, connected to the software you already use.",
       image: gestionaliFrames[0],
       animationFrames: gestionaliFrames,
-      visual: "operations",
     },
     sections: isIt
       ? [
           {
             heading: "Quando conviene un gestionale su misura",
-            body: "Se il team passa ore a copiare dati da un foglio all'altro, se le informazioni vivono in tre posti diversi o se ogni persona segue una procedura sua, il problema non è la buona volontà. Mancano gli strumenti giusti.\n\nPrima di scrivere codice ci sediamo con chi fa il lavoro ogni giorno. Guardiamo come gira oggi un ordine, un turno o una consegna, dove si inceppa e quali eccezioni capitano davvero.\n\nNe esce un piano con poche priorità chiare. Ogni modulo entra nel progetto solo se toglie lavoro a qualcuno.",
+            body: "Quando il team passa ore a copiare dati da un foglio all'altro, le informazioni stanno in tre posti diversi e ognuno segue una procedura sua, di solito manca uno strumento pensato per quel lavoro.\n\nPrima di scrivere codice ci sediamo con chi fa il lavoro ogni giorno e guardiamo come procede oggi un ordine, un turno o una consegna, dove si blocca e quali eccezioni capitano nella pratica.\n\nNe ricaviamo un piano con poche priorità, che comprende solo i moduli che tolgono lavoro manuale al team.",
           },
           {
             heading: "Cosa costruiamo",
-            body: "Di solito si parte da ordini, magazzino, turni e report. Il gestionale si collega agli strumenti che usate già: POS, fatturazione, email, calendari, export verso il commercialista.\n\nRuoli e permessi, registro delle operazioni e backup automatici sono inclusi fin dall'inizio, non venduti a parte. Alla consegna trovate il software in produzione, la documentazione e una formazione per chi lo userà.\n\nRilasciamo per gradi: prima una versione che si può usare, poi miglioramenti basati su come il team la usa davvero.",
+            body: "Di solito si parte da ordini, magazzino, turni e report, e il gestionale si collega agli strumenti che usate già, come POS, fatturazione, email, calendari ed export per il commercialista.\n\nRuoli e permessi, registro delle operazioni e backup automatici fanno parte del progetto fin dalla prima versione e sono compresi nel preventivo. Alla consegna trovate il software in produzione, la documentazione e una formazione per le persone che lo useranno.",
           },
           {
             heading: "Come capiamo se funziona",
-            body: "Prima del rilascio scegliamo insieme pochi numeri da tenere d'occhio: ore spese in attività manuali, errori di inserimento, tempo medio per evadere un ordine.\n\nDopo l'avvio li confrontiamo con la situazione di partenza. Così le modifiche successive si decidono guardando i dati, non a sensazione.",
+            body: "Prima del rilascio scegliamo insieme pochi numeri da tenere sotto controllo, come le ore spese in attività manuali, gli errori di inserimento e il tempo medio per evadere un ordine.\n\nDopo l'avvio li confrontiamo con la situazione di partenza, e le modifiche successive si decidono guardando questi dati.",
           },
         ]
       : [
           {
             heading: "When custom software makes sense",
-            body: "If your team spends hours copying data between spreadsheets, if information lives in three different places, or if everyone follows their own procedure, the problem is not effort. The right tools are missing.\n\nBefore writing any code we sit down with the people doing the work every day. We look at how an order, a shift or a delivery flows today, where it gets stuck and which exceptions really happen.\n\nThe result is a plan with a few clear priorities. A module makes it into the project only if it takes work off someone's plate.",
+            body: "When your team spends hours copying data between spreadsheets, information lives in three places and everyone follows their own procedure, what is usually missing is a tool designed for that work.\n\nBefore writing any code we sit down with the people who do the work every day and look at how an order, a shift or a delivery moves today, where it gets stuck and which exceptions come up in practice.\n\nFrom this we draw up a plan with a few priorities, including only the modules that remove manual work from the team.",
           },
           {
             heading: "What we build",
-            body: "We usually start with orders, inventory, shifts and reports. The software connects to the tools you already use: POS, invoicing, email, calendars, exports for your accountant.\n\nRoles and permissions, an activity log and automatic backups are included from the start, not sold as extras. At handover you get the software in production, documentation and training for the people who will use it.\n\nWe release in stages: first a version you can use, then improvements based on how your team actually uses it.",
+            body: "We usually start with orders, inventory, shifts and reports, and the software connects to the tools you already use, such as POS, invoicing, email, calendars and exports for your accountant.\n\nRoles and permissions, an activity log and automatic backups are part of the project from the first version and are included in the quote. At handover you get the software in production, documentation and training for the people who will use it.",
           },
           {
             heading: "How we know it works",
-            body: "Before release we agree on a few numbers to watch: hours spent on manual tasks, data-entry errors, average time to process an order.\n\nAfter go-live we compare them with the starting point. Later changes are decided by looking at the data, not by gut feeling.",
+            body: "Before release we agree on a few numbers to watch, such as hours spent on manual tasks, data-entry errors and the average time to process an order.\n\nAfter go-live we compare them with the starting point and use that data to decide later changes.",
           },
         ],
     useCases: {
@@ -159,7 +153,7 @@ export default function GestionaliPage() {
                 "Booking management, staff shifts, inventory tracking, and supplier orders in a single dashboard.",
             },
             {
-              title: "Professional studios",
+              title: "Professional practices",
               description:
                 "Shared calendar, client management, invoicing, and documents with role-based access control.",
             },
@@ -192,13 +186,13 @@ export default function GestionaliPage() {
             {
               number: "01",
               title: "Analisi",
-              desc: "Passiamo del tempo con chi lavora ogni giorno su ordini, turni e magazzino. Capiamo cosa rallenta e cosa serve davvero.",
+              desc: "Passiamo del tempo con chi gestisce ogni giorno ordini, turni e magazzino, per capire quali passaggi rallentano il lavoro e cosa deve fare il gestionale.",
               deliverable: "Mappa dei processi e preventivo",
             },
             {
               number: "02",
               title: "Prima versione",
-              desc: "Costruiamo i flussi principali e il team inizia a usarli su dati veri. I commenti di chi lo usa guidano le modifiche.",
+              desc: "Costruiamo i flussi principali e il team inizia a usarli su dati veri, segnalandoci cosa cambiare.",
               deliverable: "Gestionale funzionante da provare",
             },
             {
@@ -210,7 +204,7 @@ export default function GestionaliPage() {
             {
               number: "04",
               title: "Assistenza",
-              desc: "Correggiamo, aggiorniamo e aggiungiamo funzioni quando servono, in base a come il gestionale viene usato.",
+              desc: "Correggiamo gli errori, aggiorniamo il software e aggiungiamo le funzioni che vi servono.",
               deliverable: "Manutenzione e nuove funzioni",
             },
           ]
@@ -218,13 +212,13 @@ export default function GestionaliPage() {
             {
               number: "01",
               title: "Analysis",
-              desc: "We spend time with the people who handle orders, shifts and stock every day. We find out what slows them down and what is really needed.",
+              desc: "We spend time with the people who handle orders, shifts and stock every day, to understand which steps slow the work down and what the software needs to do.",
               deliverable: "Process map and quote",
             },
             {
               number: "02",
               title: "First version",
-              desc: "We build the main workflows and your team starts using them on real data. Feedback from the people using it drives the changes.",
+              desc: "We build the main workflows and your team starts using them on real data and tells us what to change.",
               deliverable: "Working software to try out",
             },
             {
@@ -236,7 +230,7 @@ export default function GestionaliPage() {
             {
               number: "04",
               title: "Support",
-              desc: "We fix, update and add features when needed, based on how the software is actually used.",
+              desc: "We fix bugs, update the software and add the features you need.",
               deliverable: "Maintenance and new features",
             },
           ],
@@ -246,67 +240,67 @@ export default function GestionaliPage() {
         ? "Domande frequenti sui gestionali"
         : "Management software FAQ",
       subtitle: isIt
-        ? "Quello che ci chiedono più spesso prima di iniziare."
-        : "What people ask us most before getting started.",
+        ? "Le domande che ci fanno più spesso prima di iniziare un progetto."
+        : "The questions we are asked most often before a project starts.",
       items: isIt
         ? [
             {
               title: "Quanto costa un gestionale su misura?",
               content:
-                "Dipende dalla complessità. Partiamo da una call gratuita per capire le esigenze, poi forniamo un preventivo dettagliato con prezzo fisso per ogni fase. Nessuna sorpresa.",
+                "Dipende dalla complessità: partiamo da una call gratuita per capire le esigenze e poi vi mandiamo un preventivo dettagliato, con un prezzo fisso per ogni fase.",
             },
             {
-              title: "Posso integrarlo con il mio POS / ERP attuale?",
+              title: "Si può collegare al POS o all'ERP che usiamo già?",
               content:
-                "Sì. Progettiamo il gestionale per integrarsi con gli strumenti esistenti: POS, sistemi di fatturazione, email, calendari e qualsiasi servizio con API disponibile.",
+                "Sì, progettiamo il gestionale in modo che si colleghi agli strumenti che già usate, come POS, sistemi di fatturazione, email e calendari, e in generale ai servizi che mettono a disposizione un'API.",
             },
             {
               title: "Quanto tempo serve per avere il gestionale funzionante?",
               content:
-                "Il primo MVP usabile è pronto in 2-6 settimane, a seconda della complessità. Il team inizia a usarlo subito e iteriamo sulla base dei dati reali.",
+                "Una prima versione utilizzabile è pronta in 2-6 settimane, a seconda della complessità, e da lì il team inizia a usarla mentre noi la miglioriamo in base all'uso reale.",
             },
             {
               title: "Chi gestisce la manutenzione?",
               content:
-                "Offriamo manutenzione continuativa con monitoraggio, oppure handover completo con documentazione e formazione. La scelta è vostra.",
+                "Possiamo occuparci noi della manutenzione, con monitoraggio continuo, oppure consegnarvi il progetto con documentazione e formazione perché lo gestisca il vostro team.",
             },
             {
               title: "Funziona anche da mobile?",
               content:
-                "Sì. Tutti i nostri gestionali sono responsive e funzionano su qualsiasi dispositivo: desktop, tablet e smartphone.",
+                "Sì, i gestionali che sviluppiamo si adattano allo schermo e si usano da computer, tablet e smartphone.",
             },
           ]
         : [
             {
               title: "How much does custom management software cost?",
               content:
-                "It depends on complexity. We start with a free call to understand needs, then provide a detailed quote with fixed pricing per phase. No surprises.",
+                "It depends on complexity: we start with a free call to understand your needs and then send you a detailed quote, with a fixed price for each phase.",
             },
             {
-              title: "Can I integrate it with my current POS / ERP?",
+              title: "Can it connect to the POS or ERP we already use?",
               content:
-                "Yes. We design the system to integrate with existing tools: POS, billing systems, email, calendars, and any service with an available API.",
+                "Yes, we design the software to connect to the tools you already use, such as POS, invoicing systems, email and calendars, and in general to services that offer an API.",
             },
             {
               title: "How long until the software is ready?",
               content:
-                "The first usable MVP is ready in 2-6 weeks depending on complexity. Your team starts using it immediately, and we iterate based on real data.",
+                "A first usable version is ready in 2-6 weeks depending on complexity, and your team starts using it while we improve it based on real use.",
             },
             {
               title: "Who handles maintenance?",
               content:
-                "We offer ongoing maintenance with monitoring, or complete handover with documentation and training. Your choice.",
+                "We can take care of maintenance with ongoing monitoring, or hand the project over with documentation and training so your team can run it.",
             },
             {
               title: "Does it work on mobile?",
               content:
-                "Yes. All our management systems are responsive and work on any device: desktop, tablet, and smartphone.",
+                "Yes, the software we build adapts to the screen and works on desktop, tablet and smartphone.",
             },
           ],
     },
     cta: {
       title: isIt
-        ? "Parliamo del tuo gestionale."
+        ? "Parliamo del vostro gestionale."
         : "Let's talk about your software.",
       subtitle: isIt
         ? "In 20 minuti capiamo come lavorate oggi, quali strumenti usate e da dove conviene partire."

@@ -12,9 +12,9 @@ export default function SupportPage() {
     titleIt: "Supporto | Arras Industries",
     titleEn: "Support | Arras Industries",
     descriptionIt:
-      "Una pagina dedicata a chi vuole supportare la sperimentazione e lo sviluppo di strumenti più aperti, veloci e verificabili.",
+      "Se il nostro lavoro open source e di ricerca vi è utile, potete sostenerlo con una donazione in criptovaluta o via PayPal.",
     descriptionEn:
-      "A dedicated page for anyone who wants to support experimentation and the development of more open, faster, and verifiable tools.",
+      "If our open-source and research work is useful to you, you can support it with a crypto or PayPal donation.",
     keywordsIt: [
       "supporto arras industries",
       "donazioni sviluppo software",
@@ -34,29 +34,21 @@ export default function SupportPage() {
       <section className="mx-auto max-w-7xl px-4 pt-14 md:px-6 md:pt-20">
         <div className="border-b border-[var(--border)] pb-16 md:pb-20">
           <PageHero
-            eyebrow={isItalian ? "Supporto" : "Support"}
             title={
               isItalian ? (
                 <>
-                  Sostieni la ricerca <span className="hl">che facciamo.</span>
+                  Sostieni la nostra <span className="hl">ricerca.</span>
                 </>
               ) : (
                 <>
-                  Support the research <span className="hl">we do.</span>
+                  Support our <span className="hl">research.</span>
                 </>
               )
             }
             description={
-              <>
-                {isItalian
-                  ? "Pubblichiamo codice e articoli, e costruiamo prototipi che non sempre hanno un cliente dietro. Se ti è utile ciò che facciamo, puoi darci una mano."
-                  : "We publish code and papers, and build prototypes that do not always have a client behind them. If our work is useful to you, you can lend a hand."}
-                <span className="mt-4 block text-sm leading-6 text-[var(--text-soft)]">
-                  {isItalian
-                    ? "Le donazioni sono facoltative e non sostituiscono i progetti per i clienti."
-                    : "Donations are optional and do not replace client work."}
-                </span>
-              </>
+              isItalian
+                ? "Pubblichiamo codice open source e articoli scientifici, e sviluppiamo prototipi anche al di fuori dei progetti per i clienti."
+                : "We publish open-source code and scientific papers, and build prototypes outside client projects as well."
             }
           />
         </div>

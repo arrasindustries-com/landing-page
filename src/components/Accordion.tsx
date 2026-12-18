@@ -27,9 +27,6 @@ export function Accordion({
               aria-expanded={isOpen}
             >
               <span className="flex gap-5">
-                <span className="mt-1 font-mono text-xs text-[var(--text-soft)]">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
                 <span className="font-display text-lg font-medium leading-7 tracking-[var(--tk-title)] md:text-xl">
                   {it.title}
                 </span>
@@ -54,10 +51,10 @@ export function Accordion({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="max-w-2xl pb-7 pl-9 text-[15px] leading-7 text-[var(--text-muted)]">
+                  <div className="max-w-2xl pb-7 text-[15px] leading-7 text-[var(--text-muted)]">
                     {it.content}
                   </div>
                 </motion.div>

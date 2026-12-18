@@ -8,14 +8,14 @@ export default function Web3Page() {
   const { language } = useLanguage();
   const isIt = language === "it";
   const blockchainFrames = [
-    "/assets/blockchain/Blockchain_1.png",
-    "/assets/blockchain/Blockchain_2.png",
-    "/assets/blockchain/Blockchain_3.png",
-    "/assets/blockchain/Blockchain_4.png",
-    "/assets/blockchain/Blockchain_5.png",
-    "/assets/blockchain/Blockchain_6.png",
-    "/assets/blockchain/Blockchain_7.png",
-    "/assets/blockchain/Blockchain_8.png",
+    "/assets/blockchain/Blockchain_1.webp",
+    "/assets/blockchain/Blockchain_2.webp",
+    "/assets/blockchain/Blockchain_3.webp",
+    "/assets/blockchain/Blockchain_4.webp",
+    "/assets/blockchain/Blockchain_5.webp",
+    "/assets/blockchain/Blockchain_6.webp",
+    "/assets/blockchain/Blockchain_7.webp",
+    "/assets/blockchain/Blockchain_8.webp",
   ];
 
   const content: ServicePageContent = {
@@ -25,9 +25,9 @@ export default function Web3Page() {
       titleEn:
         "Blockchain & Web3 Solutions for Business | Arras Industries",
       descriptionIt:
-        "Integriamo blockchain e web3 nelle aziende italiane: tracciabilità di filiera, notarizzazione documenti, identità digitale e automazioni verificabili.",
+        "Integriamo la blockchain nei processi aziendali in cui serve una prova verificabile, come la tracciabilità di filiera, la notarizzazione di documenti, l'identità digitale e le regole eseguite da smart contract.",
       descriptionEn:
-        "We integrate blockchain and web3 into businesses: supply chain traceability, document notarization, digital identity, and verifiable automations.",
+        "We integrate blockchain into business processes that need verifiable proof, such as supply-chain traceability, document notarization, digital identity and rules executed by smart contracts.",
       keywordsIt: [
         "soluzioni blockchain per aziende",
         "integrazioni web3 per imprese",
@@ -47,7 +47,7 @@ export default function Web3Page() {
         "wallet integration for platforms",
       ],
       path: "/web3",
-      ogImagePath: blockchainFrames[0],
+      ogImagePath: "/images/og/web3.jpg",
       jsonLd: [
         {
           "@type": "Service",
@@ -70,118 +70,112 @@ export default function Web3Page() {
         },
       ],
     },
-    theme: {
-      accent: "#8B5CF6",
-      accentLight: "#A78BFA",
-      accentGlow: "rgba(139,92,246,0.35)",
-    },
     hero: {
       icon: <Sparkles className="h-4 w-4" />,
-      eyebrow: isIt ? "Blockchain & Web3" : "Blockchain & Web3",
+      breadcrumb: isIt ? "Blockchain & Web3" : "Blockchain & Web3",
       title: isIt
-        ? "Blockchain dove serve una prova, e solo lì."
-        : "Blockchain where you need proof, and only there.",
+        ? "Blockchain per i processi in cui serve una prova verificabile."
+        : "Blockchain for processes that need verifiable proof.",
       subtitle: isIt
-        ? "Notarizzazione, tracciabilità, smart contract. Il nostro tech lead ha un dottorato su blockchain e DLT: ti diciamo anche quando non conviene usarla."
-        : "Notarization, traceability, smart contracts. Our tech lead holds a PhD in blockchain and DLT, so we will also tell you when it is not worth using.",
+        ? "Ci occupiamo di notarizzazione, tracciabilità e smart contract, collegati ai sistemi che avete già. Il nostro tech lead ha un dottorato su blockchain e DLT."
+        : "We work on notarization, traceability and smart contracts, connected to the systems you already have. Our tech lead holds a PhD in blockchain and DLT.",
       image: blockchainFrames[0],
       animationFrames: blockchainFrames,
-      visual: "verification",
     },
     sections: isIt
       ? [
           {
             heading: "Quando la blockchain ha senso",
-            body: "La blockchain non è un database migliore. Serve quando più parti devono fidarsi degli stessi dati senza fidarsi l'una dell'altra, o quando bisogna dimostrare che un documento non è stato modificato.\n\nI casi più comuni: tracciabilità di filiera, notarizzazione di documenti con data certa, registri di audit per la conformità, regole eseguite automaticamente da uno smart contract.\n\nSe il vostro caso non ha queste esigenze, ve lo diciamo e proponiamo una soluzione tradizionale, più semplice ed economica.",
+            body: "La blockchain è utile quando più parti devono basarsi sugli stessi dati senza doversi fidare l'una dell'altra, oppure quando bisogna dimostrare che un documento non è stato modificato.\n\nI casi che incontriamo più spesso sono la tracciabilità di filiera, la notarizzazione di documenti con data certa, i registri di audit per la conformità e le regole eseguite in automatico da uno smart contract.\n\nSe il vostro caso non ha queste esigenze ve lo diciamo, e vi proponiamo una soluzione tradizionale, più semplice ed economica.",
           },
           {
             heading: "Cosa facciamo",
-            body: "Notarizzazione, tracciabilità di eventi, identità digitale e controllo degli accessi. Integriamo wallet e pagamenti in crypto quando c'è un motivo concreto.\n\nPer ogni progetto definiamo cosa va registrato on-chain e cosa resta fuori, quale rete usare, quanto costerà ogni transazione e come si collega ai sistemi che avete già.\n\nFormiamo anche il vostro team: come leggere e verificare le prove registrate, e come gestire i casi particolari.",
+            body: "Lavoriamo su notarizzazione, tracciabilità di eventi, identità digitale e controllo degli accessi, e integriamo wallet e pagamenti in criptovaluta.\n\nPer ogni progetto definiamo cosa va registrato on-chain e cosa resta fuori, quale rete usare, quanto costerà ogni transazione e come il sistema si collega a quelli che avete già.\n\nFormiamo anche il vostro team, in modo che sappia leggere e verificare le prove registrate e gestire i casi particolari.",
           },
           {
             heading: "Come valutiamo un progetto",
-            body: "Prima di sviluppare rispondiamo ad alcune domande: c'è un obbligo legale o di audit? Quanti soggetti sono coinvolti? Quante scritture al giorno? Qual è il costo massimo accettabile per transazione? Quali dati devono restare privati?\n\nAlla consegna trovate documentazione tecnica, monitoraggio e un piano di manutenzione, così il sistema resta gestibile anche dopo il rilascio.",
+            body: "Prima di sviluppare verifichiamo se esiste un obbligo legale o di audit, quanti soggetti sono coinvolti, quante registrazioni servono ogni giorno, quale costo per transazione è accettabile e quali dati devono restare privati.\n\nAlla consegna trovate documentazione tecnica, monitoraggio e un piano di manutenzione.",
           },
         ]
       : [
           {
             heading: "When blockchain makes sense",
-            body: "Blockchain is not a better database. It is useful when several parties need to trust the same data without trusting each other, or when you must prove a document has not been altered.\n\nThe most common cases: supply-chain traceability, document notarization with a reliable timestamp, audit trails for compliance, and rules executed automatically by a smart contract.\n\nIf your case does not need any of this, we will tell you and propose a traditional solution that is simpler and cheaper.",
+            body: "Blockchain is useful when several parties need to rely on the same data without having to trust each other, or when you need to prove that a document has not been altered.\n\nThe cases we meet most often are supply-chain traceability, document notarization with a reliable timestamp, audit trails for compliance and rules executed automatically by a smart contract.\n\nIf your case has none of these needs we will tell you, and propose a traditional solution that is simpler and cheaper.",
           },
           {
             heading: "What we do",
-            body: "Notarization, event traceability, digital identity and access control. We integrate wallets and crypto payments when there is a concrete reason.\n\nFor each project we define what goes on-chain and what stays off it, which network to use, what each transaction will cost and how it connects to the systems you already have.\n\nWe also train your team: how to read and verify the recorded proofs, and how to handle edge cases.",
+            body: "We work on notarization, event traceability, digital identity and access control, and we integrate wallets and crypto payments.\n\nFor each project we define what goes on-chain and what stays off it, which network to use, what each transaction will cost and how the system connects to the ones you already have.\n\nWe also train your team, so that they can read and verify the recorded proofs and handle edge cases.",
           },
           {
             heading: "How we assess a project",
-            body: "Before building we answer a few questions: is there a legal or audit requirement? How many parties are involved? How many writes per day? What is the maximum acceptable cost per transaction? Which data must stay private?\n\nAt handover you get technical documentation, monitoring and a maintenance plan, so the system stays manageable after release.",
+            body: "Before building we check whether there is a legal or audit requirement, how many parties are involved, how many records are written each day, what cost per transaction is acceptable and which data must stay private.\n\nAt handover you get technical documentation, monitoring and a maintenance plan.",
           },
         ],
     useCases: {
-      title: isIt ? "Casi d'uso concreti" : "Concrete use cases",
+      title: isIt ? "Casi d'uso" : "Use cases",
       items: isIt
         ? [
             {
               title: "Tracciabilità agroalimentare",
               description:
-                "Dal campo alla tavola: ogni passaggio registrato e verificabile dal consumatore finale.",
+                "Ogni passaggio della filiera viene registrato e può essere verificato anche dal consumatore finale.",
             },
             {
               title: "Notarizzazione contratti",
               description:
-                "Timestamp immutabile per contratti, accordi e documenti legali con valore probatorio.",
+                "Registrazione con data certa di contratti, accordi e documenti, utile come prova che il contenuto non è stato modificato.",
             },
             {
               title: "Supply chain manifatturiera",
               description:
-                "Tracciamento componenti, certificazioni di origine e conformità lungo tutta la catena.",
+                "Tracciamento dei componenti, delle certificazioni di origine e della conformità lungo tutta la catena di fornitura.",
             },
             {
               title: "Audit e conformità",
               description:
-                "Trail immutabile per audit regolamentari, compliance e verifiche esterne.",
+                "Registro non modificabile delle operazioni per audit, conformità e verifiche esterne.",
             },
             {
               title: "Identità digitale",
               description:
-                "Sistemi di accesso verificabili dove ogni azione è attribuibile e dimostrabile.",
+                "Sistemi di accesso verificabili, in cui ogni azione può essere attribuita a chi l'ha compiuta.",
             },
             {
               title: "Pagamenti internazionali",
               description:
-                "Wallet crypto per transazioni globali senza barriere valutarie, con ricevute on-chain.",
+                "Pagamenti con wallet crypto per clienti esteri, con ricevuta registrata on-chain.",
             },
           ]
         : [
             {
               title: "Food & agriculture traceability",
               description:
-                "From field to table: every step recorded and verifiable by the end consumer.",
+                "Every step in the supply chain is recorded and can be verified by the end consumer too.",
             },
             {
               title: "Contract notarization",
               description:
-                "Immutable timestamp for contracts, agreements, and legal documents with evidential value.",
+                "Timestamped records of contracts, agreements and documents, useful as proof that the content has not been changed.",
             },
             {
               title: "Manufacturing supply chain",
               description:
-                "Component tracking, origin certifications, and compliance along the entire chain.",
+                "Tracking of components, certificates of origin and compliance along the whole supply chain.",
             },
             {
               title: "Audit & compliance",
               description:
-                "Immutable trail for regulatory audits, compliance, and external verifications.",
+                "A tamper-proof log of operations for audits, compliance and external checks.",
             },
             {
               title: "Digital identity",
               description:
-                "Verifiable access systems where every action is attributable and provable.",
+                "Verifiable access systems, in which every action can be traced to the person who performed it.",
             },
             {
               title: "International payments",
               description:
-                "Crypto wallets for global transactions without currency barriers, with on-chain receipts.",
+                "Crypto wallet payments for international clients, with an on-chain receipt.",
             },
           ],
     },
@@ -192,13 +186,13 @@ export default function Web3Page() {
             {
               number: "01",
               title: "Valutazione",
-              desc: "Capiamo se la blockchain serve davvero al vostro caso. Se non serve, ve lo diciamo e proponiamo un'alternativa.",
+              desc: "Verifichiamo se la blockchain serve al vostro caso e, se non serve, proponiamo un'alternativa.",
               deliverable: "Analisi di fattibilità",
             },
             {
               number: "02",
               title: "Prototipo",
-              desc: "Realizziamo una prima versione su una rete di test, per provare il flusso senza costi reali.",
+              desc: "Realizziamo una prima versione su una rete di test, così il flusso si può provare senza costi reali.",
               deliverable: "Prototipo funzionante su testnet",
             },
             {
@@ -218,7 +212,7 @@ export default function Web3Page() {
             {
               number: "01",
               title: "Assessment",
-              desc: "We find out whether blockchain really fits your case. If it does not, we tell you and propose an alternative.",
+              desc: "We check whether blockchain fits your case and, if it does not, propose an alternative.",
               deliverable: "Feasibility analysis",
             },
             {
@@ -236,7 +230,7 @@ export default function Web3Page() {
             {
               number: "04",
               title: "Monitoring",
-              desc: "We keep an eye on transactions, costs and behaviour, and step in when needed.",
+              desc: "We keep an eye on transactions, costs and system behavior, and step in when needed.",
               deliverable: "Monitoring and support",
             },
           ],
@@ -246,71 +240,71 @@ export default function Web3Page() {
         ? "Domande frequenti su blockchain e web3"
         : "Blockchain & Web3 FAQ",
       subtitle: isIt
-        ? "Risposte dirette su requisiti, costi e limiti."
-        : "Direct answers on requirements, costs, and limits.",
+        ? "Le domande che ci fanno più spesso su requisiti, costi e limiti della blockchain."
+        : "The questions we are asked most often about the requirements, costs and limits of blockchain.",
       items: isIt
         ? [
             {
-              title: "Serve davvero la blockchain per la mia azienda?",
+              title: "La mia azienda ha bisogno della blockchain?",
               content:
-                "Forse no. La blockchain ha senso solo per tracciabilità, notarizzazione o auditabilità. Se il problema si risolve con un database tradizionale, lo diciamo subito.",
+                "Spesso non serve: la blockchain ha senso quando servono tracciabilità, notarizzazione o verificabilità da parte di terzi, e se il problema si risolve con un database tradizionale ve lo diciamo subito.",
             },
             {
               title: "Quanto costa integrare la blockchain?",
               content:
-                "Dipende dal caso d'uso. Un proof of concept parte da poche settimane di lavoro. Forniamo preventivo dettagliato dopo una call gratuita di valutazione.",
+                "Dipende dal caso d'uso: un proof of concept richiede di solito qualche settimana di lavoro, e dopo una call gratuita di valutazione vi mandiamo un preventivo dettagliato.",
             },
             {
               title: "Quale blockchain usate?",
               content:
-                "Scegliamo la chain più adatta al caso: Ethereum per massima sicurezza, Polygon o Arbitrum per costi ridotti, chain private per dati sensibili. La scelta è motivata, non ideologica.",
+                "Scegliamo la rete in base al caso: Ethereum quando conta la massima sicurezza, Polygon o Arbitrum per contenere i costi, reti private quando i dati sono sensibili, e vi spieghiamo sempre il motivo della scelta.",
             },
             {
               title: "I miei clienti devono avere un wallet crypto?",
               content:
-                "Non necessariamente. Possiamo astrarre la complessità blockchain dietro interfacce familiari. I tuoi clienti usano il sistema senza sapere che c'è una blockchain sotto.",
+                "Non necessariamente, perché possiamo nascondere la parte blockchain dietro un'interfaccia tradizionale e i vostri clienti usano il sistema senza dover gestire un wallet.",
             },
             {
               title: "È sicuro?",
               content:
-                "La blockchain è intrinsecamente sicura per design. Ma come qualsiasi tecnologia, richiede implementazione corretta. Seguiamo best practice di sicurezza e facciamo audit del codice.",
+                "La sicurezza dipende soprattutto da come viene scritto il codice degli smart contract e da come vengono custodite le chiavi, per questo sottoponiamo il codice a revisione prima del rilascio.",
             },
           ]
         : [
             {
-              title: "Does my business really need blockchain?",
+              title: "Does my business need blockchain?",
               content:
-                "Maybe not. Blockchain makes sense only for traceability, notarization, or auditability. If the problem can be solved with a traditional database, we say so upfront.",
+                "Often it does not: blockchain makes sense when you need traceability, notarization or third-party verifiability, and if a traditional database solves the problem we tell you straight away.",
             },
             {
               title: "How much does blockchain integration cost?",
               content:
-                "It depends on the use case. A proof of concept starts at a few weeks of work. We provide a detailed quote after a free assessment call.",
+                "It depends on the use case: a proof of concept usually takes a few weeks of work, and after a free assessment call we send you a detailed quote.",
             },
             {
               title: "Which blockchain do you use?",
               content:
-                "We choose the most suitable chain for the case: Ethereum for maximum security, Polygon or Arbitrum for reduced costs, private chains for sensitive data. The choice is motivated, not ideological.",
+                "We choose the network for the case: Ethereum when security matters most, Polygon or Arbitrum to keep costs down, private networks for sensitive data, and we always explain why.",
             },
             {
               title: "Do my clients need a crypto wallet?",
               content:
-                "Not necessarily. We can abstract blockchain complexity behind familiar interfaces. Your clients use the system without knowing there's a blockchain underneath.",
+                "Not necessarily, because we can hide the blockchain layer behind a conventional interface, so your clients use the system without having to manage a wallet.",
             },
             {
               title: "Is it secure?",
               content:
-                "Blockchain is inherently secure by design. But like any technology, it requires correct implementation. We follow security best practices and audit the code.",
+                "Security depends mostly on how the smart contract code is written and how keys are stored, so we review the code before release.",
             },
           ],
     },
     cta: {
       title: isIt
-        ? "Valutiamo insieme il tuo caso."
+        ? "Valutiamo insieme il vostro caso."
         : "Let's look at your use case.",
       subtitle: isIt
-        ? "In 20 minuti capiamo se la blockchain risolve davvero il tuo problema, o se esiste una strada più semplice."
-        : "In 20 minutes we work out whether blockchain really solves your problem, or whether there is a simpler route.",
+        ? "In 20 minuti capiamo se la blockchain risolve il vostro problema o se esiste una strada più semplice."
+        : "In 20 minutes we work out whether blockchain solves your problem or whether there is a simpler route.",
       buttonText: isIt ? "Prenota una call gratuita" : "Book a free call",
     },
   };

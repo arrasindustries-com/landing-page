@@ -232,7 +232,7 @@ export const publications: Publication[] = [
       "Alfredo Favenza",
       "D. Bazzanella",
     ],
-    venue: "DLT2026 – 8th Distributed Ledger Technology Workshop",
+    venue: "DLT2026 - 8th Distributed Ledger Technology Workshop",
     year: 2026,
     type: "workshop",
     url: "https://convegni.unica.it/dlt2026/",

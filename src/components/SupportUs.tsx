@@ -1,10 +1,10 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { AnimatePresence, motion } from "framer-motion";
 import { CircleDollarSign, Info, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/Button/Button";
-import { Eyebrow } from "@/components/Ui";
+import { SITE } from "@/config/site";
 
 type Eip1193Provider = {
   request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
@@ -28,11 +28,11 @@ function SelectField({
 }) {
   return (
     <label className="block">
-      <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-soft)]">
+      <div className="mb-2 text-[13px] font-medium text-[var(--text-muted)]">
         {label}
       </div>
       <select
-        className="support-select h-11 w-full border border-[var(--border)] bg-[var(--surface-strong)] px-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--border-strong)] focus:ring-2 focus:ring-[var(--accent-ring)]"
+        className="support-select h-11 w-full border border-[var(--input-border)] bg-[var(--surface-strong)] px-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >
@@ -48,28 +48,11 @@ function SelectField({
 
 export function SupportSection() {
   const { t, language } = useLanguage();
-  const walletAddress = "0x8B14a2d2F7f8FFD7152A9b9e9F5Ab2DAB51e6D3a";
-  const onchainAddresses = [
-    {
-      label: "Ethereum",
-      address: walletAddress,
-    },
-    {
-      label: "Bitcoin",
-      address: "bc1qehupc5fjlz6mgq93duthgal8zvxsj2jsrtt6nk",
-    },
-    {
-      label: "Solana",
-      address: "GBZdJkWQrKZz44DP1TnEcQ26mf7Kh1r5DXGjRjcTtydF",
-    },
-    {
-      label: "Tron",
-      address: "TR5iwtT3LVqMjRaZnt1jAjwEHrpzwfWrKw",
-    },
-  ];
+  const walletAddress = SITE.donations.evmAddress;
+  const onchainAddresses = SITE.donations.wallets;
   const paypalDonationBase =
     (import.meta.env.VITE_PAYPAL_DONATION_URL as string | undefined)?.trim() ||
-    "https://www.paypal.com/donate/?business=meneguzzosilvio%40gmail.com&currency_code=EUR";
+    SITE.donations.paypalFallbackUrl;
   const networks = [
     {
       label: "Ethereum Mainnet",
@@ -113,19 +96,14 @@ export function SupportSection() {
       chainId: "0x89",
       chainName: "Polygon Mainnet",
       rpcUrls: ["https://polygon-rpc.com"],
-      nativeCurrency: { name: "MATIC", symbol: "MATIC", decimals: 18 },
+      nativeCurrency: { name: "POL", symbol: "POL", decimals: 18 },
       blockExplorerUrls: ["https://polygonscan.com"],
     },
   ];
-  const tokens = [
-    { label: "ETH", value: "ETH" },
-    { label: "USDC", value: "USDC" },
-    { label: "USDT", value: "USDT" },
-    { label: "DAI", value: "DAI" },
-  ];
-
-  const [amount, setAmount] = useState("0.05");
-  const [token, setToken] = useState(tokens[0].value);
+  // PayPal amounts are in EUR, wallet amounts in the network's native coin,
+  // so each method keeps its own value.
+  const [paypalAmount, setPaypalAmount] = useState("10");
+  const [walletAmount, setWalletAmount] = useState("0.05");
   const [network, setNetwork] = useState(networks[0].value);
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -133,6 +111,50 @@ export function SupportSection() {
     "paypal",
   );
   const [showTransparencyCard, setShowTransparencyCard] = useState(false);
+  const statusTimeoutRef = useRef<number | undefined>(undefined);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const dialogTitleId = useId();
+
+  useEffect(() => () => window.clearTimeout(statusTimeoutRef.current), []);
+
+  // Transparency dialog: focus the close button on open, keep Tab inside,
+  // close on Escape, lock page scroll and give focus back to the opener.
+  useEffect(() => {
+    if (!showTransparencyCard) return;
+    const opener = openerRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowTransparencyCard(false);
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      opener?.focus();
+    };
+  }, [showTransparencyCard]);
 
   const selectedNetwork =
     networks.find((entry) => entry.value === network) ?? networks[0];
@@ -205,11 +227,7 @@ export function SupportSection() {
       setStatus(t.support.errors.noMetaMask);
       return;
     }
-    if (token !== "ETH") {
-      setStatus(t.support.errors.ethOnly);
-      return;
-    }
-    const wei = parseEther(amount);
+    const wei = parseEther(walletAmount);
     if (!wei || wei <= 0) {
       setStatus(t.support.errors.invalidAmount);
       return;
@@ -245,7 +263,7 @@ export function SupportSection() {
   };
 
   const handlePayPal = () => {
-    const normalizedAmount = normalizeAmount(amount);
+    const normalizedAmount = normalizeAmount(paypalAmount);
     if (!normalizedAmount) {
       setStatus(t.support.errors.invalidAmount);
       return;
@@ -292,7 +310,8 @@ export function SupportSection() {
       return;
     }
     setStatus(t.support.errors.paypalRedirect);
-    setTimeout(() => setStatus(null), 4000);
+    window.clearTimeout(statusTimeoutRef.current);
+    statusTimeoutRef.current = window.setTimeout(() => setStatus(null), 4000);
   };
 
   return (
@@ -305,8 +324,7 @@ export function SupportSection() {
         className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-20"
       >
         <div className="lg:pr-8">
-          <Eyebrow>{language === "it" ? "Ricerca e open source" : "Research & open source"}</Eyebrow>
-          <h2 className="mt-5 max-w-xl text-[2rem] leading-[1.05] md:text-[2.75rem]">
+          <h2 className="max-w-xl text-[2rem] leading-[1.12] md:text-[2.6rem] md:leading-[1.1]">
             {t.support.title}
           </h2>
           <p className="mt-5 max-w-md text-[15px] leading-7 text-[var(--text-muted)]">
@@ -315,24 +333,26 @@ export function SupportSection() {
 
           <div className="mt-8 border-t border-[var(--border)]">
             <div className="border-b border-[var(--border)] py-5">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-soft)]">
+              <div className="text-[15px] font-semibold text-[var(--text)]">
                 {language === "it" ? "Dove vanno i fondi" : "Where funds go"}
               </div>
               <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">
                 {language === "it"
-                  ? "Prototipi, test e strumenti open source. Molto di quello che sperimentiamo finisce poi nei progetti per i clienti."
-                  : "Prototypes, testing and open-source tools. Much of what we experiment with ends up in client projects."}
+                  ? "I fondi coprono prototipi, test e strumenti open source."
+                  : "Funds cover prototypes, testing and open-source tools."}
               </p>
             </div>
             <div className="border-b border-[var(--border)] py-5">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-soft)]">
+              <div className="text-[15px] font-semibold text-[var(--text)]">
                 {t.support.transparency}
               </div>
               <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">
                 {t.support.transparencyDesc}
               </p>
               <button
+                ref={openerRef}
                 type="button"
+                aria-haspopup="dialog"
                 onClick={() => setShowTransparencyCard(true)}
                 className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-bright)]"
               >
@@ -416,14 +436,16 @@ export function SupportSection() {
               >
                 <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
                   <label className="block">
-                    <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-soft)]">
+                    <div className="mb-2 text-[13px] font-medium text-[var(--text-muted)]">
                       {t.support.amount}
                     </div>
                     <input
-                      value={amount}
-                      onChange={(event) => setAmount(event.target.value)}
+                      value={paypalAmount}
+                      onChange={(event) => setPaypalAmount(event.target.value)}
+                      inputMode="decimal"
+                      autoComplete="off"
                       placeholder="10.00"
-                      className="h-11 w-full border border-[var(--border)] bg-[var(--page-bg)] px-3 text-[15px] text-[var(--text)] outline-none transition focus:border-[var(--accent-bright)] focus:ring-4 focus:ring-[var(--accent-soft)]"
+                      className="h-11 w-full border border-[var(--input-border)] bg-[var(--page-bg)] px-3 text-[15px] text-[var(--text)] outline-none transition focus:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
                     />
                   </label>
                   <button
@@ -440,11 +462,6 @@ export function SupportSection() {
                   {t.support.paypalCurrency}
                 </div>
 
-                {status ? (
-                  <div className="mt-4 border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm leading-6 text-[var(--text-muted)]">
-                    {status}
-                  </div>
-                ) : null}
               </motion.div>
             ) : (
               <motion.div
@@ -455,16 +472,18 @@ export function SupportSection() {
                 transition={{ duration: 0.2 }}
                 className="pt-5"
               >
-                <div className="grid gap-4 md:grid-cols-3">
+                <div className="grid gap-4 md:grid-cols-2">
                   <label className="block">
-                    <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-soft)]">
-                      {t.support.amount}
+                    <div className="mb-2 text-[13px] font-medium text-[var(--text-muted)]">
+                      {t.support.amount} ({selectedNetwork.nativeCurrency.symbol})
                     </div>
                     <input
-                      value={amount}
-                      onChange={(event) => setAmount(event.target.value)}
+                      value={walletAmount}
+                      onChange={(event) => setWalletAmount(event.target.value)}
+                      inputMode="decimal"
+                      autoComplete="off"
                       placeholder="0.05"
-                      className="h-11 w-full border border-[var(--border)] bg-[var(--page-bg)] px-3 text-[15px] text-[var(--text)] outline-none transition focus:border-[var(--accent-bright)] focus:ring-4 focus:ring-[var(--accent-soft)]"
+                      className="h-11 w-full border border-[var(--input-border)] bg-[var(--page-bg)] px-3 text-[15px] text-[var(--text)] outline-none transition focus:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
                     />
                   </label>
 
@@ -473,13 +492,6 @@ export function SupportSection() {
                     value={network}
                     options={networks}
                     onChange={setNetwork}
-                  />
-
-                  <SelectField
-                    label={t.support.token}
-                    value={token}
-                    options={tokens}
-                    onChange={setToken}
                   />
                 </div>
 
@@ -496,19 +508,18 @@ export function SupportSection() {
                   </Button>
                 </div>
 
-                {status ? (
-                  <div className="mt-4 border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm leading-6 text-[var(--text-muted)]">
-                    {status}
-                  </div>
-                ) : null}
               </motion.div>
             )}
           </AnimatePresence>
 
-          <div className="mt-6 border-t border-[var(--border)] pt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-soft)]">
-            {language === "it"
-              ? "Supporto trasparente e verificabile"
-              : "Transparent and verifiable support"}
+          {/* One persistent live region for both methods, so screen readers
+              announce errors and progress (WCAG 4.1.3). */}
+          <div role="status" aria-live="polite">
+            {status ? (
+              <div className="mt-4 border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm leading-6 text-[var(--text-muted)]">
+                {status}
+              </div>
+            ) : null}
           </div>
         </div>
       </motion.div>
@@ -520,10 +531,14 @@ export function SupportSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[80] flex items-center justify-center bg-black/45 p-4"
+              className="fixed inset-0 z-[80] flex items-center justify-center bg-[rgba(26,32,44,0.55)] p-4"
               onClick={() => setShowTransparencyCard(false)}
             >
               <motion.div
+                ref={dialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={dialogTitleId}
                 initial={{ opacity: 0, y: 12, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -532,18 +547,16 @@ export function SupportSection() {
                 onClick={(event) => event.stopPropagation()}
               >
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setShowTransparencyCard(false)}
                   className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center border border-[var(--border)] bg-[var(--surface-strong)] text-[var(--text-muted)] transition hover:text-[var(--text)]"
-                  aria-label="Close transparency details"
+                  aria-label={language === "it" ? "Chiudi gli indirizzi" : "Close the addresses"}
                 >
                   <X className="h-4 w-4" />
                 </button>
 
-                <p className="eyebrow">
-                  {t.support.transparency}
-                </p>
-                <h3 className="mt-4 text-3xl text-[var(--text)]">
+                <h3 id={dialogTitleId} className="pr-12 text-3xl text-[var(--text)]">
                   {t.support.destinationWallet}
                 </h3>
                 <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--text-muted)]">
@@ -556,7 +569,7 @@ export function SupportSection() {
                       key={`${entry.label}-${entry.address}`}
                       className="border border-[var(--border)] bg-[var(--surface-strong)] px-4 py-4"
                     >
-                      <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent)]">
+                      <div className="text-[13px] font-semibold text-[var(--accent)]">
                         {entry.label}
                       </div>
                       <div className="mt-2 break-all font-mono text-[13px] leading-6 text-[var(--text)]">

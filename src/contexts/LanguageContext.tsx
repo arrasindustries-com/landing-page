@@ -1,5 +1,13 @@
 /* eslint-disable react-refresh/only-export-components */
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { safeStorage } from "../lib/safeStorage";
 import type { Language } from "../lib/translations";
 import { translations } from "../lib/translations";
 
@@ -16,56 +24,36 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
 function detectInitialLanguage(): Language {
   if (typeof window === "undefined") return "it";
 
-  const saved = window.localStorage.getItem("language");
+  // Italian is the default for every first visit (and for crawlers, so the
+  // rendered page matches the prerendered Italian HTML). English is shown
+  // only after the visitor switches language; that choice is remembered.
+  const saved = safeStorage.get("language");
   if (saved === "it" || saved === "en") return saved;
 
-  const browserLanguages = [
-    window.navigator.language,
-    ...(window.navigator.languages ?? []),
-  ]
-    .filter(Boolean)
-    .map((value) => value.toLowerCase());
-  const hasItalianLanguage = browserLanguages.some((value) =>
-    value.startsWith("it"),
-  );
-  if (hasItalianLanguage) return "it";
-
-  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
-  const italianTimezones = new Set([
-    "Europe/Rome",
-    "Europe/San_Marino",
-    "Europe/Vatican",
-  ]);
-  if (italianTimezones.has(timezone)) return "it";
-
-  const region = window.navigator.language.split("-")[1]?.toUpperCase();
-  if (region === "IT") return "it";
-
-  return "en";
+  return "it";
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>(detectInitialLanguage);
 
-  // Save language preference to localStorage
+  // Save the preference and keep <html lang> in step on every page,
+  // including those that do not call usePageSeo (e.g. the 404 page).
   useEffect(() => {
-    localStorage.setItem("language", language);
+    safeStorage.set("language", language);
+    document.documentElement.lang = language;
   }, [language]);
 
-  const toggleLanguage = () => {
+  const toggleLanguage = useCallback(() => {
     setLanguage((prev) => (prev === "en" ? "it" : "en"));
-  };
+  }, []);
+
+  const value = useMemo(
+    () => ({ language, toggleLanguage, t: translations[language] }),
+    [language, toggleLanguage],
+  );
 
   return (
-    <LanguageContext.Provider
-      value={{
-        language,
-        toggleLanguage,
-        t: translations[language],
-      }}
-    >
-      {children}
-    </LanguageContext.Provider>
+    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
   );
 }
 

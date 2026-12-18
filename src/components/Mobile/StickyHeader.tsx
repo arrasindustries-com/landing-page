@@ -1,6 +1,6 @@
 import type { useLanguage } from "@/contexts/LanguageContext";
 import { scrollToId } from "@/lib/utils";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation, Link, NavLink } from "react-router-dom";
 import { Button } from "../Button/Button";
 import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
@@ -21,6 +21,7 @@ export function StickyHeader({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
   const isHome = location.pathname === "/";
@@ -31,6 +32,18 @@ export function StickyHeader({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Escape closes the mobile menu and returns focus to its toggle.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMobileOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   const handleContactClick = (fromMobile = false) => {
     if (fromMobile) {
@@ -63,9 +76,14 @@ export function StickyHeader({
     language === "it" ? "Passa al tema chiaro" : "Switch to light theme";
   const toDarkThemeLabel =
     language === "it" ? "Passa al tema scuro" : "Switch to dark theme";
+  const switchLanguageLabel =
+    language === "it" ? "Switch to English" : "Passa all'italiano";
+  const menuLabel = language === "it"
+    ? mobileOpen ? "Chiudi il menu" : "Apri il menu"
+    : mobileOpen ? "Close menu" : "Open menu";
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     [
-      "relative px-3 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-200",
+      "relative px-3 py-2 text-[15px] font-medium transition-colors duration-300",
       isActive
         ? "text-[var(--text)] after:absolute after:inset-x-3 after:-bottom-[1px] after:h-px after:bg-[var(--accent-bright)]"
         : "text-[var(--text-muted)] hover:text-[var(--text)]",
@@ -86,8 +104,10 @@ export function StickyHeader({
       ].join(" ")}
     >
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-4 md:px-6">
-        <Link to="/" className="flex items-center" aria-label="Arras Industries — home">
+        <Link to="/" className="flex items-center" aria-label="Arras Industries home">
           <img
+            width={550}
+            height={140}
             src={
               theme === "dark"
                 ? "/images/arras_loghi/arras-logo-dark.svg"
@@ -98,7 +118,10 @@ export function StickyHeader({
           />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav
+          aria-label={language === "it" ? "Principale" : "Main"}
+          className="hidden items-center gap-1 lg:flex"
+        >
           {navLinks.map((link) => (
             <NavLink key={link.to} className={navLinkClass} to={link.to}>
               {link.label}
@@ -108,6 +131,7 @@ export function StickyHeader({
 
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={toggleTheme}
             className={`${iconBtn} w-9 px-0`}
             title={theme === "dark" ? toLightThemeLabel : toDarkThemeLabel}
@@ -120,17 +144,19 @@ export function StickyHeader({
             )}
           </button>
 
+          {/* No aria-label: the accessible name starts with the visible
+              "IT / EN" text (WCAG 2.5.3), followed by the action. */}
           <button
+            type="button"
             onClick={toggleLanguage}
-            className={`${iconBtn} font-mono text-[11px] tracking-[0.08em]`}
-            title={language === "it" ? "Switch to English" : "Passa all'italiano"}
-            aria-label={
-              language === "it" ? "Switch to English" : "Passa all'italiano"
-            }
+            className={`${iconBtn} text-[13px] font-semibold`}
+            title={switchLanguageLabel}
+            lang={language === "it" ? "en" : "it"}
           >
-            <span className={language === "it" ? "text-[var(--text)]" : ""}>IT</span>
+            <span className={language === "it" ? "text-[var(--text)] underline decoration-[var(--accent)] decoration-2 underline-offset-4" : ""}>IT</span>
             <span className="text-[var(--border-strong)]">/</span>
-            <span className={language === "en" ? "text-[var(--text)]" : ""}>EN</span>
+            <span className={language === "en" ? "text-[var(--text)] underline decoration-[var(--accent)] decoration-2 underline-offset-4" : ""}>EN</span>
+            <span className="sr-only">, {switchLanguageLabel}</span>
           </button>
 
           <Button
@@ -142,10 +168,13 @@ export function StickyHeader({
           </Button>
 
           <button
+            ref={menuButtonRef}
+            type="button"
             onClick={() => setMobileOpen((v) => !v)}
             className={`${iconBtn} w-9 px-0 lg:hidden`}
-            aria-label="Menu"
+            aria-label={menuLabel}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -155,28 +184,27 @@ export function StickyHeader({
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
+            id="mobile-menu"
+            aria-label={language === "it" ? "Menu mobile" : "Mobile menu"}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-[var(--border)] lg:hidden"
+            transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+            className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-[var(--border)] lg:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col px-4 py-4 md:px-6">
-              {navLinks.map((link, i) => (
+              {navLinks.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     [
-                      "flex items-baseline gap-4 border-b border-[var(--border)] py-4 font-display text-2xl tracking-[var(--tk-display)] transition-colors",
+                      "flex items-baseline border-b border-[var(--border)] py-4 font-display text-2xl tracking-[var(--tk-display)] transition-colors duration-300",
                       isActive ? "text-[var(--text)]" : "text-[var(--text-muted)] hover:text-[var(--text)]",
                     ].join(" ")
                   }
                 >
-                  <span className="font-mono text-[11px] tracking-normal text-[var(--text-soft)]">
-                    0{i + 1}
-                  </span>
                   {link.label}
                 </NavLink>
               ))}

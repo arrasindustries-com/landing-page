@@ -1,0 +1,30 @@
+{
+  "origin": "https://arrasindustries.com",
+  "name": "Arras Industries",
+  "email": "arras.industries.info@gmail.com",
+  "phoneDisplay": "+39 334 116 8370",
+  "whatsappNumber": "393341168370",
+  "logoPath": "/favicon-512.png",
+  "defaultOgImage": "/images/og/home.jpg",
+  "ogImageWidth": 1200,
+  "ogImageHeight": 630,
+  "navigation": [
+    { "name": "Home", "path": "/" },
+    { "name": "Gestionali", "path": "/gestionali" },
+    { "name": "Siti web", "path": "/siti-web" },
+    { "name": "Web3", "path": "/web3" },
+    { "name": "Portfolio", "path": "/portfolio" },
+    { "name": "Chi siamo", "path": "/about" },
+    { "name": "Supporto", "path": "/support" }
+  ],
+  "donations": {
+    "paypalFallbackUrl": "https://www.paypal.com/donate/?business=meneguzzosilvio%40gmail.com&currency_code=EUR",
+    "evmAddress": "0x8B14a2d2F7f8FFD7152A9b9e9F5Ab2DAB51e6D3a",
+    "wallets": [
+      { "label": "Ethereum", "address": "0x8B14a2d2F7f8FFD7152A9b9e9F5Ab2DAB51e6D3a" },
+      { "label": "Bitcoin", "address": "bc1qehupc5fjlz6mgq93duthgal8zvxsj2jsrtt6nk" },
+      { "label": "Solana", "address": "GBZdJkWQrKZz44DP1TnEcQ26mf7Kh1r5DXGjRjcTtydF" },
+      { "label": "Tron", "address": "TR5iwtT3LVqMjRaZnt1jAjwEHrpzwfWrKw" }
+    ]
+  }
+}

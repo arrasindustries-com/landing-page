@@ -1,7 +1,8 @@
 import { clsx, type ClassValue } from "clsx"
-import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge"
 import type { ContactRequest } from "@/types/types";
+import { SITE } from "@/config/site";
+import { safeStorage } from "@/lib/safeStorage";
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))
@@ -15,38 +16,18 @@ export function scrollToId(id: string) {
     const offset = headerHeight + 10;
     const top = window.scrollY + el.getBoundingClientRect().top - offset;
 
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     window.scrollTo({
         top: Math.max(0, top),
-        behavior: "smooth",
+        behavior: prefersReducedMotion ? "auto" : "smooth",
     });
-}
-
-export function useIsMobile(breakpoint = 768) {
-    const [isMobile, setIsMobile] = useState(() => {
-        if (typeof window === "undefined") return false;
-        return window.innerWidth <= breakpoint;
-    });
-
-    useEffect(() => {
-        if (typeof window === "undefined") return;
-        const query = window.matchMedia(`(max-width:${breakpoint}px)`);
-        const handler = (event: MediaQueryListEvent) => setIsMobile(event.matches);
-
-        if (typeof query.addEventListener === "function") {
-            query.addEventListener("change", handler);
-            return () => query.removeEventListener("change", handler);
-        }
-
-        query.addListener(handler);
-        return () => query.removeListener(handler);
-    }, [breakpoint]);
-
-    return isMobile;
 }
 
 export function openWhatsApp(form?: ContactRequest, selectedLanguage?: string) {
-  const lang = selectedLanguage || localStorage.getItem("language") || "en";
-  const phone = "393341168370";
+  const lang = selectedLanguage || safeStorage.get("language") || "en";
   const hasFormData =
     !!form && Object.values(form).some((value) => value.trim().length > 0);
   const userMessage = form?.objective?.trim();
@@ -82,5 +63,5 @@ export function openWhatsApp(form?: ContactRequest, selectedLanguage?: string) {
       : "Hi! I'd like information about your services.";
 
   const text = encodeURIComponent(message);
-  window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener,noreferrer");
+  window.open(`https://wa.me/${SITE.whatsappNumber}?text=${text}`, "_blank", "noopener,noreferrer");
 }

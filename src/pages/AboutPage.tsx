@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SITE_ORIGIN } from "@/config/site";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { Footer } from "@/components/Footer";
-import { Eyebrow, Index, PageHero, reveal } from "@/components/Ui";
+import { Index, PageHero, reveal } from "@/components/Ui";
 import { publications } from "@/lib/publications";
 import { projects } from "@/lib/projects";
 
@@ -17,62 +18,59 @@ type TeamMember = {
 export default function AboutPage() {
   const { language } = useLanguage();
   const isIt = language === "it";
-  const siteOrigin = (
-    (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ||
-    "https://arrasindustries.com"
-  ).replace(/\/+$/, "");
+  const siteOrigin = SITE_ORIGIN;
 
   const team: TeamMember[] = isIt
     ? [
         {
           name: "Silvio Meneguzzo",
           role: "Software Architect · Tech Lead",
-          image: "/images/silvio.jpeg",
+          image: "/images/team/silvio-800.webp",
           imagePosition: "center 22%",
           description:
-            "Ha un PhD in Computer Science nel Programma Nazionale su Blockchain e DLT, una laurea magistrale in ICT - Ingegneria delle Telecomunicazioni e una laurea triennale in Informatica. Guida la direzione tecnica come Tech Lead, con responsabilità su strategia prodotto, architettura tecnica e priorità di sviluppo.",
+            "Ha un PhD in Computer Science nel Programma Nazionale su Blockchain e DLT, una laurea magistrale in ICT - Ingegneria delle Telecomunicazioni e una laurea triennale in Informatica. È il tech lead dello studio e si occupa di strategia di prodotto, architettura tecnica e priorità di sviluppo.",
         },
         {
           name: "Alessandro Mozzato",
           role: "Cybersecurity Engineer",
-          image: "/images/AlessandroFoto.png",
+          image: "/images/team/alessandro-800.webp",
           imagePosition: "center 18%",
           description:
-            "Laureato in Ingegneria Informatica e specializzato con laurea magistrale in Cybersecurity. Si occupa di sicurezza applicativa e infrastrutturale, revisione delle superfici di rischio e definizione delle misure di protezione nei progetti software.",
+            "Ha una laurea in Ingegneria Informatica e una laurea magistrale in Cybersecurity, e si occupa della sicurezza delle applicazioni e delle infrastrutture: individua i punti di attacco e definisce le misure di protezione nei progetti.",
         },
         {
           name: "Stefano Leto",
           role: "Software Engineer",
-          image: "/images/ste.jpeg",
+          image: "/images/team/ste-800.webp",
           imagePosition: "center 18%",
           description:
-            "Laureato in Ingegneria Informatica e specializzato con laurea magistrale in Cybersecurity. Contribuisce allo sviluppo di applicazioni web lato back end e front end, alle integrazioni tra moduli (inclusa l'infrastruttura blockchain per progetti web3) e alla manutenzione evolutiva del codice.",
+            "Ha una laurea in Ingegneria Informatica e una laurea magistrale in Cybersecurity. Sviluppa il back end e il front end delle applicazioni web, le integrazioni tra i moduli e l'infrastruttura blockchain dei progetti web3, e ne cura la manutenzione.",
         },
       ]
     : [
         {
           name: "Silvio Meneguzzo",
           role: "Software Architect · Tech Lead",
-          image: "/images/silvio.jpeg",
+          image: "/images/team/silvio-800.webp",
           imagePosition: "center 22%",
           description:
-            "He holds a PhD in Computer Science in the Italian National Program on Blockchain and DLT, an MSc in ICT - Telecommunications Engineering, and a BSc in Computer Science. He leads technical direction as Tech Lead, with responsibility for product strategy, technical architecture, and development priorities.",
+            "He holds a PhD in Computer Science in the Italian National Program on Blockchain and DLT, an MSc in ICT - Telecommunications Engineering, and a BSc in Computer Science. He is the studio's tech lead and is responsible for product strategy, technical architecture and development priorities.",
         },
         {
           name: "Alessandro Mozzato",
           role: "Cybersecurity Engineer",
-          image: "/images/AlessandroFoto.png",
+          image: "/images/team/alessandro-800.webp",
           imagePosition: "center 18%",
           description:
-            "He holds a BSc in Computer Engineering and an MSc in Cybersecurity. He works on application and infrastructure security, risk-surface review, and definition of protection measures within software projects.",
+            "He holds a BSc in Computer Engineering and an MSc in Cybersecurity, and works on application and infrastructure security, identifying attack surfaces and defining protection measures in our projects.",
         },
         {
           name: "Stefano Leto",
           role: "Software Engineer",
-          image: "/images/ste.jpeg",
+          image: "/images/team/ste-800.webp",
           imagePosition: "center 18%",
           description:
-            "He holds a BSc in Computer Engineering and an MSc in Cybersecurity. He contributes to back-end and front-end web application development, cross-module integrations (including blockchain infrastructure for web3 projects), and ongoing codebase maintenance.",
+            "He holds a BSc in Computer Engineering and an MSc in Cybersecurity. He develops the back end and front end of web applications, the integrations between modules and the blockchain infrastructure of web3 projects, and maintains the code.",
         },
       ];
 
@@ -80,9 +78,9 @@ export default function AboutPage() {
     titleIt: "Chi siamo | Arras Industries",
     titleEn: "About us | Arras Industries",
     descriptionIt:
-      "Conosci il team Arras Industries: competenze in sviluppo software gestionale, siti web, cybersecurity e integrazioni web3.",
+      "Arras Industries è un team di tre ingegneri, con competenze in architettura software, blockchain e cybersecurity, che sviluppa gestionali, siti web e integrazioni web3.",
     descriptionEn:
-      "Meet the Arras Industries team: expertise in management software, website development, cybersecurity, and web3 integrations.",
+      "Arras Industries is a team of three engineers, with backgrounds in software architecture, blockchain and cybersecurity, who build management software, websites and web3 integrations.",
     keywordsIt: [
       "team arras industries",
       "silvio meneguzzo",
@@ -102,7 +100,7 @@ export default function AboutPage() {
       "custom software experts italy",
     ],
     path: "/about",
-    ogImagePath: "/images/silvio.jpeg",
+    ogImagePath: "/images/og/about.jpg",
     jsonLd: [
       {
         "@type": "AboutPage",
@@ -124,7 +122,7 @@ export default function AboutPage() {
           {
             "@type": "Person",
             name: "Silvio Meneguzzo",
-            jobTitle: "Founder, Software Architect, Tech Lead & Senior Developer",
+            jobTitle: "Software Architect, Tech Lead",
             alumniOf: [
               {
                 "@type": "EducationalOrganization",
@@ -174,30 +172,30 @@ export default function AboutPage() {
   const principles = isIt
     ? [
         {
-          title: "Prima capire, poi scrivere codice",
-          desc: "Passiamo il tempo necessario a capire come lavorate. Un software giusto per il problema sbagliato non serve a nessuno.",
+          title: "Capire il lavoro prima di scrivere codice",
+          desc: "Prima di proporre una soluzione parliamo con chi userà il software e guardiamo come lavora oggi.",
         },
         {
-          title: "Scelte tecniche spiegate",
-          desc: "Ogni scelta di architettura o tecnologia ha un motivo, e ve lo spieghiamo in parole semplici.",
+          title: "Scelte tecniche che vi spieghiamo",
+          desc: "Prima di procedere vi spieghiamo in parole semplici quali tecnologie usiamo e perché.",
         },
         {
           title: "Software che resta vostro",
-          desc: "Codice documentato, accessi vostri, nessun vincolo artificiale. Se un giorno volete cambiare fornitore, potete farlo.",
+          desc: "Il codice è documentato e gli accessi a server e servizi sono intestati a voi, così potete cambiare fornitore in qualsiasi momento.",
         },
       ]
     : [
         {
-          title: "Understand first, code second",
-          desc: "We take the time to understand how you work. The right software for the wrong problem helps nobody.",
+          title: "Understand the work before writing code",
+          desc: "Before proposing a solution we talk to the people who will use the software and look at how they work today.",
         },
         {
-          title: "Technical choices, explained",
-          desc: "Every architecture or technology decision has a reason, and we explain it in plain words.",
+          title: "Technical choices we explain",
+          desc: "Before going ahead we explain in plain words which technologies we use and why.",
         },
         {
           title: "Software that stays yours",
-          desc: "Documented code, your own credentials, no artificial lock-in. If you ever want to switch provider, you can.",
+          desc: "The code is documented and access to servers and services is in your name, so you can change provider at any time.",
         },
       ];
 
@@ -205,22 +203,21 @@ export default function AboutPage() {
     <>
       <section className="mx-auto max-w-7xl px-4 pt-14 md:px-6 md:pt-20">
         <PageHero
-          eyebrow={isIt ? "Chi siamo" : "About us"}
           title={
             isIt ? (
               <>
-                Tre ingegneri, <span className="hl">un solo standard</span> di qualità.
+                Chi siamo e <span className="hl">come lavoriamo.</span>
               </>
             ) : (
               <>
-                Three engineers, <span className="hl">one standard</span> of quality.
+                Who we are and <span className="hl">how we work.</span>
               </>
             )
           }
           description={
             isIt
-              ? "Arras Industries unisce architettura software, blockchain e cybersecurity. Lavoriamo con aziende che vogliono software fatto bene, spiegato bene e mantenuto nel tempo."
-              : "Arras Industries brings together software architecture, blockchain and cybersecurity. We work with companies that want software that is well built, well explained and maintained over time."
+              ? "Siamo tre ingegneri e sviluppiamo gestionali, siti web e integrazioni blockchain, che seguiamo anche dopo il rilascio."
+              : "We are three engineers and we build management software, websites and blockchain integrations, which we keep supporting after release."
           }
         />
 
@@ -241,13 +238,10 @@ export default function AboutPage() {
                   style={{ objectPosition: member.imagePosition }}
                   loading="lazy"
                 />
-                <span className="absolute left-4 top-4 bg-[var(--surface-strong)] px-2 py-1 font-mono text-[11px] tracking-[0.1em] text-[var(--text)]">
-                  0{index + 1}
-                </span>
               </div>
               <div className="flex flex-1 flex-col p-6 md:p-7">
                 <h2 className="text-2xl">{member.name}</h2>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent)]">
+                <p className="mt-2 text-[15px] font-medium text-[var(--accent)]">
                   {member.role}
                 </p>
                 <p className="mt-5 border-t border-[var(--border)] pt-5 text-sm leading-6 text-[var(--text-muted)]">
@@ -262,30 +256,29 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <motion.div {...reveal} className="lg:sticky lg:top-28 lg:self-start">
-            <Eyebrow>{isIt ? "Come lavoriamo" : "How we work"}</Eyebrow>
-            <h2 className="mt-5 text-[2.25rem] leading-[1.02] md:text-[3.2rem]">
+            <h2 className="text-[2.1rem] leading-[1.12] md:text-[3rem] md:leading-[1.1]">
               {isIt ? (
                 <>
-                  Pochi principi, <span className="hl">rispettati sempre.</span>
+                  I principi che seguiamo <span className="hl">in ogni progetto.</span>
                 </>
               ) : (
                 <>
-                  A few principles, <span className="hl">always kept.</span>
+                  The principles we follow <span className="hl">on every project.</span>
                 </>
               )}
             </h2>
             <dl className="mt-10 grid grid-cols-2 border-t border-[var(--border)]">
-              <div className="py-6 pr-4">
-                <dd className="font-display text-4xl font-semibold tracking-[var(--tk-display)]">{publications.length}</dd>
+              <div className="flex flex-col-reverse py-6 pr-4">
                 <dt className="mt-1 text-sm text-[var(--text-muted)]">
                   {isIt ? "pubblicazioni scientifiche" : "scientific publications"}
                 </dt>
+                <dd className="num font-display text-4xl font-semibold tracking-[var(--tk-display)]">{publications.length}</dd>
               </div>
-              <div className="border-l border-[var(--border)] py-6 pl-6">
-                <dd className="font-display text-4xl font-semibold tracking-[var(--tk-display)]">{projects.length}</dd>
+              <div className="flex flex-col-reverse border-l border-[var(--border)] py-6 pl-6">
                 <dt className="mt-1 text-sm text-[var(--text-muted)]">
                   {isIt ? "progetti open source" : "open-source projects"}
                 </dt>
+                <dd className="num font-display text-4xl font-semibold tracking-[var(--tk-display)]">{projects.length}</dd>
               </div>
             </dl>
           </motion.div>
@@ -297,7 +290,7 @@ export default function AboutPage() {
                 {...reveal}
                 className="grid gap-5 border-b border-[var(--border)] py-9 md:grid-cols-[64px_1fr] md:py-11"
               >
-                <Index n={index + 1} className="mt-1" />
+                <Index n={index + 1} className="mt-2" />
                 <div>
                   <h3 className="text-2xl md:text-[1.75rem]">{item.title}</h3>
                   <p className="mt-3 max-w-lg text-[15px] leading-7 text-[var(--text-muted)]">{item.desc}</p>

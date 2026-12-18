@@ -12,6 +12,9 @@ export default defineConfig({
     },
   },
   build: {
+    // Hashed build output goes to /static/ so vercel.json can cache it as
+    // immutable without touching the unhashed images in public/assets/.
+    assetsDir: "static",
     chunkSizeWarningLimit: 750,
     rollupOptions: {
       output: {
@@ -28,21 +31,6 @@ export default defineConfig({
 
           if (id.includes("/framer-motion/")) {
             return "framer-motion";
-          }
-
-          if (id.includes("/@react-three/fiber/")) {
-            return "r3f";
-          }
-
-          if (id.includes("/three/")) {
-            return "three-core";
-          }
-
-          if (
-            id.includes("/@react-three/postprocessing/") ||
-            id.includes("/postprocessing/")
-          ) {
-            return "postprocessing";
           }
 
           if (id.includes("/lucide-react/")) {
