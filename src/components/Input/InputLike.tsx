@@ -4,24 +4,32 @@ export function InputLike({
   value,
   onChange,
   tall,
+  name,
+  autoComplete,
 }: {
   label: string;
   placeholder: string;
   value: string;
   onChange: (value: string) => void;
   tall?: boolean;
+  /** Form field name; also helps browsers and password managers. */
+  name?: string;
+  /** HTML autocomplete token (WCAG 1.3.5), e.g. "name" or "organization". */
+  autoComplete?: string;
 }) {
   const fieldClass =
-    "w-full border border-[var(--border)] bg-[var(--page-bg)] px-4 text-[15px] text-[var(--text)] outline-none transition placeholder:text-[var(--text-soft)] hover:border-[var(--border-strong)] focus:border-[var(--accent-bright)] focus:bg-[var(--surface-strong)] focus:ring-4 focus:ring-[var(--accent-soft)]";
+    "w-full border border-[var(--input-border)] bg-[var(--page-bg)] px-4 text-[15px] text-[var(--text)] outline-none transition-colors duration-300 placeholder:text-[var(--text-soft)] hover:border-[var(--text-muted)] focus:border-[var(--accent)] focus:bg-[var(--surface-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]";
 
   return (
     <label className="block">
-      <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-soft)]">
+      <div className="mb-2 text-[13px] font-medium text-[var(--text-muted)]">
         {label}
       </div>
 
       {tall ? (
         <textarea
+          name={name}
+          autoComplete={autoComplete}
           placeholder={placeholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -29,6 +37,10 @@ export function InputLike({
         />
       ) : (
         <input
+          type="text"
+          name={name}
+          autoComplete={autoComplete}
+          enterKeyHint="next"
           placeholder={placeholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}

@@ -21,7 +21,16 @@ export function RootLayout() {
 
   return (
     <div className="min-h-screen bg-[var(--page-bg)] text-[var(--text)]">
-      <BackgroundFX />
+      <a
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-[var(--button-bg)] focus:px-4 focus:py-3 focus:text-[15px] focus:font-medium focus:text-[var(--button-text)] focus:outline-2 focus:outline-offset-2 focus:outline-[var(--focus)]"
+      >
+        {language === "it" ? "Vai al contenuto" : "Skip to content"}
+      </a>
       <StickyHeader
         t={t}
         language={language}
@@ -29,26 +38,9 @@ export function RootLayout() {
         theme={theme}
         toggleTheme={toggleTheme}
       />
-      <main className="relative z-10 pt-[76px]">
+      <main id="main" tabIndex={-1} className="relative z-10 pt-[76px] outline-none">
         <Outlet />
       </main>
-    </div>
-  );
-}
-
-function BackgroundFX() {
-  return (
-    <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden>
-      <div
-        className="bg-grid absolute inset-x-0 top-0 h-[900px]"
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 75%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 75%)",
-        }}
-      />
-      <div className="absolute right-[-12rem] top-[-14rem] h-[34rem] w-[34rem] rounded-full bg-[var(--accent-soft)] blur-[160px]" />
     </div>
   );
 }

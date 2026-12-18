@@ -17,30 +17,21 @@ const enter = (delay = 0) => ({
   transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
 });
 
-export function Eyebrow({
-  children,
-  className,
-  onInk,
-}: {
-  children: ReactNode;
-  className?: string;
-  onInk?: boolean;
-}) {
-  return (
-    <p className={cn("eyebrow", onInk && "eyebrow-on-ink", className)}>
-      {children}
-    </p>
-  );
-}
-
 /**
  * Infinite horizontal ticker in pure CSS (see `.marquee` in index.css).
  * Content is rendered twice so the loop is seamless. No runtime-injected
  * <style> tags: the production CSP blocks those.
  */
-export function Marquee({ children }: { children: ReactNode }) {
+export function Marquee({
+  children,
+  paused = false,
+}: {
+  children: ReactNode;
+  /** Stops the scroll (pause control, WCAG 2.2.2). */
+  paused?: boolean;
+}) {
   return (
-    <div className="marquee">
+    <div className="marquee" data-paused={paused}>
       <div className="marquee-track">{children}</div>
       <div className="marquee-track" aria-hidden>
         {children}
@@ -49,7 +40,7 @@ export function Marquee({ children }: { children: ReactNode }) {
   );
 }
 
-/** Small mono index ("01"), used in lists instead of decorative numerals. */
+/** Plain step number in the body face, tabular figures, brass. */
 export function Index({
   n,
   className,
@@ -60,28 +51,71 @@ export function Index({
   return (
     <span
       className={cn(
-        "inline-flex h-7 min-w-7 items-center justify-center border border-[var(--border)] px-1.5 font-mono text-[11px] tracking-[0.06em] text-[var(--accent)]",
+        "num inline-block text-lg font-semibold leading-none text-[var(--accent)]",
         className,
       )}
     >
-      {String(n).padStart(2, "0")}
+      {n}
     </span>
   );
 }
 
 /**
- * Top-of-page hero shared by every page: eyebrow + title on their own,
- * then one aligned row with the description on the left and actions on
+ * Small round pause/play button laid over animated media. Labels come from
+ * the caller so they follow the page language.
+ */
+export function MotionToggle({
+  paused,
+  onToggle,
+  pauseLabel,
+  playLabel,
+  className,
+}: {
+  paused: boolean;
+  onToggle: () => void;
+  pauseLabel: string;
+  playLabel: string;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-pressed={paused}
+      aria-label={paused ? playLabel : pauseLabel}
+      title={paused ? playLabel : pauseLabel}
+      className={cn(
+        "inline-flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(26,32,44,0.78)] text-[#e2e8f0] backdrop-blur-sm transition-colors duration-300 hover:bg-[#1a202c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2e8f0]",
+        className,
+      )}
+    >
+      {paused ? (
+        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
+          <path d="M4 2.5v11l9-5.5z" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
+          <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" />
+        </svg>
+      )}
+    </button>
+  );
+}
+
+/**
+ * Top-of-page hero shared by every page: an optional breadcrumb and the
+ * title on their own, then one aligned row with the description on the left and actions on
  * the right.
  */
 export function PageHero({
-  eyebrow,
+  breadcrumb,
   title,
   description,
   actions,
   size = "lg",
 }: {
-  eyebrow: ReactNode;
+  /** Plain navigation path above the title (service pages). */
+  breadcrumb?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
@@ -90,13 +124,20 @@ export function PageHero({
   return (
     <div>
       <motion.div {...enter()}>
-        <Eyebrow>{eyebrow}</Eyebrow>
+        {breadcrumb ? (
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 text-[15px] text-[var(--text-muted)]"
+          >
+            {breadcrumb}
+          </nav>
+        ) : null}
         <h1
           className={cn(
-            "mt-8 tracking-[var(--tk-hero)]",
+            "tracking-[var(--tk-hero)]",
             size === "xl"
-              ? "max-w-[19ch] text-[2.6rem] leading-[1.02] sm:text-6xl sm:leading-[1] lg:text-[5.4rem] lg:leading-[0.96]"
-              : "max-w-[20ch] text-[2.5rem] leading-[1.02] sm:text-6xl sm:leading-[1] lg:text-[4.6rem] lg:leading-[1]",
+              ? "max-w-[20ch] text-[2.5rem] leading-[1.1] sm:text-6xl sm:leading-[1.06] lg:text-[4.9rem] lg:leading-[1.04]"
+              : "max-w-[22ch] text-[2.4rem] leading-[1.1] sm:text-[3.5rem] sm:leading-[1.08] lg:text-[4.25rem] lg:leading-[1.06]",
           )}
         >
           {title}
@@ -127,16 +168,14 @@ export function PageHero({
   );
 }
 
-/** Section heading: eyebrow, title and optional lead paragraph, stacked. */
+/** Section heading: title and optional lead paragraph, stacked. */
 export function SectionHeading({
-  eyebrow,
   title,
   aside,
   action,
   onInk,
   className,
 }: {
-  eyebrow: ReactNode;
   title: ReactNode;
   aside?: ReactNode;
   /** Optional link/button shown on the right, aligned with the title. */
@@ -146,11 +185,10 @@ export function SectionHeading({
 }) {
   return (
     <div className={className}>
-      <Eyebrow onInk={onInk}>{eyebrow}</Eyebrow>
-      <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
         <h2
           className={cn(
-            "max-w-3xl text-[2.25rem] leading-[1.02] md:text-[3.4rem]",
+            "max-w-3xl text-[2.1rem] leading-[1.12] md:text-[3.1rem] md:leading-[1.1]",
             onInk && "text-[var(--ink-text)]",
           )}
         >
