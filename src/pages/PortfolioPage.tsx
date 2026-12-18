@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SITE_ORIGIN } from "@/config/site";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/Ui";
@@ -26,18 +27,15 @@ export default function PortfolioPage() {
   const availableTypes = publicationTypeOrder.filter((type) =>
     publications.some((p) => p.type === type),
   );
-  const siteOrigin = (
-    (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ||
-    "https://arrasindustries.com"
-  ).replace(/\/+$/, "");
+  const siteOrigin = SITE_ORIGIN;
 
   usePageSeo({
     titleIt: "Portfolio | Arras Industries",
     titleEn: "Portfolio | Arras Industries",
     descriptionIt:
-      "I progetti realizzati da Arras Industries: applicazioni, soluzioni web3 e strumenti software con i relativi repository.",
+      "Il software, i siti web e le pubblicazioni scientifiche di Arras Industries, con i link al codice dei progetti pubblicato su GitHub.",
     descriptionEn:
-      "Projects built by Arras Industries: applications, web3 solutions, and software tools with their repositories.",
+      "The software, websites and scientific publications of Arras Industries, with links to the project code published on GitHub.",
     keywordsIt: [
       "portfolio arras industries",
       "progetti software",
@@ -90,7 +88,6 @@ export default function PortfolioPage() {
     <>
       <section className="mx-auto max-w-7xl px-4 pb-24 pt-14 md:px-6 md:pb-32 md:pt-20">
         <PageHero
-          eyebrow="Portfolio"
           title={
             isIt ? (
               <>
@@ -104,8 +101,8 @@ export default function PortfolioPage() {
           }
           description={
             isIt
-              ? "Software che abbiamo costruito, siti che abbiamo realizzato e articoli che abbiamo pubblicato. Il codice dei progetti è pubblico su GitHub."
-              : "Software we have built, websites we have made and papers we have published. The code for our projects is public on GitHub."
+              ? "Qui trovate il software che abbiamo sviluppato, i siti che abbiamo realizzato e gli articoli scientifici che abbiamo pubblicato; il codice dei progetti è pubblico su GitHub."
+              : "Here you will find the software we have built, the websites we have made and the papers we have published; the code for our projects is public on GitHub."
           }
         />
 
@@ -127,17 +124,19 @@ export default function PortfolioPage() {
           ).map((item) => (
             <button
               key={item.id}
+              type="button"
               onClick={() => setTab(item.id)}
+              aria-pressed={tab === item.id}
               className={[
-                "relative -mb-px inline-flex shrink-0 items-baseline gap-2 border-b-2 py-4 font-display text-lg font-medium tracking-[var(--tk-title)] transition-colors",
+                "relative -mb-px inline-flex shrink-0 items-baseline gap-1.5 border-b-2 py-4 text-[17px] font-semibold transition-colors duration-300",
                 tab === item.id
                   ? "border-[var(--accent-bright)] text-[var(--text)]"
-                  : "border-transparent text-[var(--text-soft)] hover:text-[var(--text)]",
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]",
               ].join(" ")}
             >
               {item.label}
-              <span className="font-mono text-[11px] tracking-normal text-[var(--text-soft)]">
-                {String(item.count).padStart(2, "0")}
+              <span className="num text-[15px] font-normal text-[var(--text-muted)]">
+                ({item.count})
               </span>
             </button>
           ))}
@@ -166,7 +165,7 @@ export default function PortfolioPage() {
                       {project.name.charAt(0)}
                     </span>
                   )}
-                  <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center bg-[var(--surface-strong)] text-[var(--text)] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center bg-[var(--surface-strong)] text-[var(--text)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -180,11 +179,9 @@ export default function PortfolioPage() {
                       className="after:absolute after:inset-0 after:content-['']"
                     >
                       {project.name}
+                      <span className="sr-only">{isIt ? " (si apre in una nuova scheda)" : " (opens in a new tab)"}</span>
                     </a>
                   </h2>
-                  <span className="font-mono text-[11px] text-[var(--text-soft)]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
                 <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">
                   {isIt ? project.description.it : project.description.en}
@@ -201,6 +198,7 @@ export default function PortfolioPage() {
                       >
                         <Github className="h-4 w-4" />
                         Repository
+                        <span className="sr-only">{isIt ? " (si apre in una nuova scheda)" : " (opens in a new tab)"}</span>
                       </a>
                     )}
                     {project.demo && (
@@ -212,6 +210,7 @@ export default function PortfolioPage() {
                       >
                         <ExternalLink className="h-4 w-4" />
                         Demo
+                        <span className="sr-only">{isIt ? " (si apre in una nuova scheda)" : " (opens in a new tab)"}</span>
                       </a>
                     )}
                   </div>
@@ -240,7 +239,7 @@ export default function PortfolioPage() {
                         <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
                         <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
                       </span>
-                      <span className="flex-1 truncate text-center font-mono text-[11px] text-[var(--text-soft)]">
+                      <span className="flex-1 truncate text-center text-[13px] text-[var(--text-muted)]">
                         {host}
                       </span>
                       <span className="w-[30px]" aria-hidden />
@@ -264,6 +263,7 @@ export default function PortfolioPage() {
                         className="after:absolute after:inset-0 after:content-['']"
                       >
                         {site.name}
+                        <span className="sr-only">{isIt ? " (si apre in una nuova scheda)" : " (opens in a new tab)"}</span>
                       </a>
                     </h2>
                     <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text)]">
@@ -295,6 +295,8 @@ export default function PortfolioPage() {
                 return (
                   <button
                     key={cat}
+                    type="button"
+                    aria-pressed={pubCategory === cat}
                     onClick={() => setPubCategory(cat)}
                     className={[
                       "border px-3 py-2 text-[13px] font-medium transition-colors",
@@ -320,7 +322,7 @@ export default function PortfolioPage() {
               }))
               .map((group) => (
                 <div key={group.type}>
-                  <h2 className="eyebrow">
+                  <h2 className="text-xl leading-snug md:text-2xl">
                     {isIt
                       ? publicationTypeLabels[group.type].it
                       : publicationTypeLabels[group.type].en}
@@ -340,7 +342,7 @@ export default function PortfolioPage() {
                               {pub.venue}, {pub.year}
                             </p>
                             {pub.doi && (
-                              <p className="mt-2 font-mono text-[11px] tracking-[0.04em] text-[var(--text-soft)]">
+                              <p className="mt-2 font-mono text-xs text-[var(--text-soft)]">
                                 DOI: {pub.doi}
                               </p>
                             )}
@@ -367,6 +369,7 @@ export default function PortfolioPage() {
                           className={cardClass}
                         >
                           {inner}
+                          <span className="sr-only">{isIt ? " (si apre in una nuova scheda)" : " (opens in a new tab)"}</span>
                         </motion.a>
                       ) : (
                         <motion.div key={pub.title} {...anim} className={cardClass}>
