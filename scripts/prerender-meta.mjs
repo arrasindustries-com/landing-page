@@ -14,27 +14,37 @@
  * Client-side navigation still works normally (React Router handles it).
  */
 
-import { readFileSync, writeFileSync, mkdirSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = join(__dirname, "..", "dist");
-const SITE = "https://arrasindustries.com";
+// Shared with the app (src/config/site.ts) so origin, contacts, logo and
+// navigation are declared once.
+const CONFIG = JSON.parse(
+  readFileSync(join(__dirname, "..", "src", "config", "site.json"), "utf-8"),
+);
+const SITE = (process.env.VITE_SITE_URL?.trim() || CONFIG.origin).replace(
+  /\/+$/,
+  "",
+);
 const IS_PREVIEW = process.env.VERCEL_ENV === "preview";
 const ROBOTS_CONTENT = IS_PREVIEW
   ? "noindex,nofollow,noarchive,max-image-preview:none"
   : "index,follow,max-image-preview:large";
-const SITE_NAVIGATION = [
-  { name: "Home", url: `${SITE}/` },
-  { name: "Gestionali", url: `${SITE}/gestionali` },
-  { name: "Siti web", url: `${SITE}/siti-web` },
-  { name: "Web3", url: `${SITE}/web3` },
-  { name: "Chi siamo", url: `${SITE}/about` },
-  { name: "Supporto", url: `${SITE}/support` },
-];
+const SITE_NAVIGATION = CONFIG.navigation.map((item) => ({
+  name: item.name,
+  url: `${SITE}${item.path}`,
+}));
+const DEFAULT_OG_IMAGE = CONFIG.defaultOgImage;
 
-const base = readFileSync(join(DIST, "index.html"), "utf-8");
+// Strip a hero preload left by an earlier run so re-running the script on an
+// already processed dist/ does not copy the home preload into every route.
+const base = readFileSync(join(DIST, "index.html"), "utf-8").replace(
+  /\n\s*<link rel="preload" as="image"[^>]*>/g,
+  "",
+);
 
 // ---------------------------------------------------------------------------
 // Route definitions — Italian defaults (primary SEO target)
@@ -47,10 +57,11 @@ const pages = [
     title: "Arras Industries | Software gestionali, siti web e web3",
     h1: "Software gestionali, siti web e web3 per PMI",
     description:
-      "Arras Industries realizza software gestionali, siti web performanti e soluzioni web3 per PMI con obiettivi chiari, KPI tracciati e risultati misurabili.",
+      "Arras Industries è uno studio di ingegneria software che sviluppa gestionali su misura, siti web e integrazioni blockchain per PMI, seguendo ogni progetto dall'analisi al rilascio.",
     keywords:
-      "software gestionale su misura, sviluppo software per PMI, sviluppo siti web aziendali, seo tecnico siti web, automazione processi aziendali, integrazioni blockchain e web3, sviluppo applicazioni web business, consulenza software Italia",
-    ogImage: `${SITE}/images/hero.jpg`,
+      "software gestionale su misura, sviluppo software per PMI, sviluppo siti web aziendali, seo tecnica siti web, automazione processi aziendali, integrazioni blockchain e web3, sviluppo applicazioni web business, consulenza software Italia",
+    ogImage: "/images/og/home.jpg",
+    heroImage: "/assets/home/Home_1.webp",
   },
   {
     path: "/about",
@@ -58,10 +69,10 @@ const pages = [
     title: "Chi siamo | Arras Industries",
     h1: "Chi siamo",
     description:
-      "Team Arras Industries: profili, competenze e percorso tecnico in software, cybersecurity, blockchain e sviluppo web.",
+      "Arras Industries è un team di tre ingegneri che unisce architettura software, blockchain e cybersecurity per sviluppare gestionali, siti web e integrazioni web3.",
     keywords:
       "team arras industries, silvio meneguzzo, silvio meneguzzo blockchain dlt, società sviluppo software Italia, software architect italy, team cybersecurity e sviluppo web, sviluppo gestionali e siti web",
-    ogImage: `${SITE}/images/silvio.jpeg`,
+    ogImage: "/images/og/about.jpg",
   },
   {
     path: "/gestionali",
@@ -69,10 +80,11 @@ const pages = [
     title: "Software Gestionale su Misura per PMI | Arras Industries",
     h1: "Software gestionale su misura per PMI",
     description:
-      "Sviluppiamo software gestionali personalizzati per PMI italiane: backoffice, ordini, turni, scorte e dashboard operative. Risultati misurabili in 2-6 settimane.",
+      "Sviluppiamo gestionali su misura per PMI: ordini, magazzino, turni, clienti e report in un unico strumento, con una prima versione utilizzabile in 2-6 settimane.",
     keywords:
       "software gestionale su misura, gestionale per PMI, software ordini e magazzino, gestione turni personale, automazione processi aziendali, sviluppo software aziendale",
-    ogImage: `${SITE}/images/hero.jpg`,
+    ogImage: "/images/og/gestionali.jpg",
+    heroImage: "/assets/gestionali/Gestionali_1.webp",
   },
   {
     path: "/siti-web",
@@ -80,10 +92,11 @@ const pages = [
     title: "Creazione Siti Web per Aziende e PMI | Arras Industries",
     h1: "Creazione siti web per aziende e PMI",
     description:
-      "Creiamo siti web professionali per aziende e PMI italiane: SEO, lead generation, analytics e performance ottimizzate. Siti che portano contatti reali.",
+      "Realizziamo siti web per aziende e PMI, veloci, curati e impostati per la SEO tecnica, con moduli di contatto e analytics configurati prima della pubblicazione.",
     keywords:
-      "realizzazione siti web aziendali, sviluppo siti web aziendali, agenzia web per PMI, seo tecnico per siti web, sviluppatore web Italia, ottimizzazione conversioni sito, lead generation sito aziendale",
-    ogImage: `${SITE}/images/process.jpg`,
+      "realizzazione siti web aziendali, sviluppo siti web aziendali, agenzia web per PMI, seo tecnica per siti web, sviluppatore web Italia, ottimizzazione conversioni sito, lead generation sito aziendale",
+    ogImage: "/images/og/siti-web.jpg",
+    heroImage: "/assets/websites/Websites_1.webp",
   },
   {
     path: "/web3",
@@ -91,21 +104,33 @@ const pages = [
     title: "Soluzioni Blockchain e Web3 per Aziende | Arras Industries",
     h1: "Soluzioni blockchain e web3 per aziende",
     description:
-      "Integriamo blockchain e web3 nelle aziende italiane: tracciabilità di filiera, notarizzazione documenti, identità digitale e automazioni verificabili.",
+      "Integriamo la blockchain nei processi aziendali in cui serve una prova verificabile, come la tracciabilità di filiera, la notarizzazione di documenti, l'identità digitale e le regole eseguite da smart contract.",
     keywords:
       "soluzioni blockchain per aziende, integrazioni web3 per imprese, tracciabilità blockchain, notarizzazione documentale blockchain, identità digitale decentralizzata, smart contract per processi aziendali, integrazione wallet aziendale",
-    ogImage: `${SITE}/images/usecase.jpg`,
+    ogImage: "/images/og/web3.jpg",
+    heroImage: "/assets/blockchain/Blockchain_1.webp",
   },
   {
     path: "/support",
     lang: "it",
     title: "Supporto | Arras Industries",
-    h1: "Supporta l'innovazione",
+    h1: "Sostieni la nostra ricerca",
     description:
-      "Una pagina dedicata a chi vuole supportare la sperimentazione e lo sviluppo di strumenti più aperti, veloci e verificabili.",
+      "Se il nostro lavoro open source e di ricerca vi è utile, potete sostenerlo con una donazione in criptovaluta o via PayPal.",
     keywords:
       "supporto arras industries, donazioni sviluppo software, supporta innovazione web3",
-    ogImage: `${SITE}/images/hero.jpg`,
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  {
+    path: "/portfolio",
+    lang: "it",
+    title: "Portfolio | Arras Industries",
+    h1: "Progetti e ricerca",
+    description:
+      "Il software, i siti web e le pubblicazioni scientifiche di Arras Industries, con i link al codice dei progetti pubblicato su GitHub.",
+    keywords:
+      "portfolio arras industries, progetti software, progetti web3, progetti blockchain",
+    ogImage: DEFAULT_OG_IMAGE,
   },
 ];
 
@@ -180,14 +205,26 @@ for (const page of pages) {
   html = replaceMeta(html, 'property="og:title"', page.title);
   html = replaceMeta(html, 'property="og:description"', page.description);
   html = replaceMeta(html, 'property="og:url"', canonical);
-  html = replaceMeta(html, 'property="og:image"', page.ogImage);
+  const ogImageUrl = `${SITE}${page.ogImage}`;
+  html = replaceMeta(html, 'property="og:image"', ogImageUrl);
+  html = replaceMeta(html, 'property="og:image:width"', String(CONFIG.ogImageWidth));
+  html = replaceMeta(html, 'property="og:image:height"', String(CONFIG.ogImageHeight));
   html = replaceMeta(html, 'property="og:locale"', "it_IT");
   html = replaceMeta(html, 'property="og:locale:alternate"', "en_US");
 
   // Twitter
   html = replaceMeta(html, 'name="twitter:title"', page.title);
   html = replaceMeta(html, 'name="twitter:description"', page.description);
-  html = replaceMeta(html, 'name="twitter:image"', page.ogImage);
+  html = replaceMeta(html, 'name="twitter:image"', ogImageUrl);
+
+  // Let the browser fetch the hero frame (the likely LCP image) together with
+  // the HTML instead of after the JavaScript has loaded.
+  if (page.heroImage) {
+    html = html.replace(
+      "</head>",
+      `  <link rel="preload" as="image" href="${page.heroImage}" type="image/webp" fetchpriority="high" />\n  </head>`,
+    );
+  }
 
   const pageLabel = page.title.split("|")[0].trim();
   const structuredData = {
@@ -196,17 +233,17 @@ for (const page of pages) {
       {
         "@type": "Organization",
         "@id": `${SITE}/#organization`,
-        name: "Arras Industries",
+        name: CONFIG.name,
         url: `${SITE}/`,
-        logo: `${SITE}/favicon-1-arc-reactor-512px.png`,
-        email: "arras.industries.info@gmail.com",
-        telephone: "+39 334 116 8370",
+        logo: `${SITE}${CONFIG.logoPath}`,
+        email: CONFIG.email,
+        telephone: CONFIG.phoneDisplay,
       },
       {
         "@type": "WebSite",
         "@id": `${SITE}/#website`,
         url: `${SITE}/`,
-        name: "Arras Industries",
+        name: CONFIG.name,
         inLanguage: "it-IT",
       },
       {
@@ -267,3 +304,41 @@ for (const page of pages) {
 console.log(
   `\nInjected unique meta tags into ${pages.length} route HTML files.`
 );
+
+// ---------------------------------------------------------------------------
+// Build-time checks: every referenced image must exist in dist/
+// ---------------------------------------------------------------------------
+
+const referencedFiles = new Set([
+  CONFIG.logoPath,
+  CONFIG.defaultOgImage,
+  ...pages.map((page) => page.ogImage),
+  ...pages.map((page) => page.heroImage).filter(Boolean),
+]);
+const missing = [...referencedFiles].filter(
+  (file) => !existsSync(join(DIST, file.replace(/^\//, ""))),
+);
+if (missing.length > 0) {
+  console.error(
+    `\nprerender-meta: these files are referenced in meta tags but missing from dist/: ${missing.join(", ")}`,
+  );
+  process.exit(1);
+}
+
+// ---------------------------------------------------------------------------
+// sitemap.xml, generated from the same route list
+// ---------------------------------------------------------------------------
+
+const lastmod = new Date().toISOString().slice(0, 10);
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...pages.map(
+    (page) =>
+      `  <url>\n    <loc>${page.path === "/" ? `${SITE}/` : `${SITE}${page.path}`}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
+  ),
+  "</urlset>",
+  "",
+].join("\n");
+writeFileSync(join(DIST, "sitemap.xml"), sitemap);
+console.log(`Wrote sitemap.xml with ${pages.length} URLs.`);
