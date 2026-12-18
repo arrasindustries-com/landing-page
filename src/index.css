@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 /*
- * Typefaces are self-hosted through @fontsource (imported in main.tsx):
- * Source Serif 4 for headings, Source Sans 3 for body text, labels and
- * numbers. --font-mono is left to Tailwind's system stack and is used only
+ * Typeface is self-hosted through @fontsource (imported in main.tsx):
+ * IBM Plex Sans for headings, body text, labels and numbers, an engineering
+ * grotesque that avoids the usual template faces. --font-mono is left to Tailwind's system stack and is used only
  * for technical strings such as wallet addresses.
  */
 @theme {
-  --font-sans: "Source Sans 3 Variable", "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Display typography knobs. Serif headings need little negative tracking. */
+/* Display typography knobs: Plex headings take slight negative tracking. */
 :root {
   --display-weight: 600;
   --display-stretch: normal;
-  --tk-hero: -0.015em;
-  --tk-display: -0.01em;
-  --tk-title: 0em;
+  --tk-hero: -0.03em;
+  --tk-display: -0.02em;
+  --tk-title: -0.01em;
 }
 
 /*
