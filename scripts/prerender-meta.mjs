@@ -113,12 +113,12 @@ const pages = [
   {
     path: "/support",
     lang: "it",
-    title: "Donazioni | Arras Industries",
-    h1: "Sostenete la nostra ricerca",
+    title: "Sostieni la ricerca | Arras Industries",
+    h1: "Sostenete la ricerca aperta su blockchain e DLT",
     description:
-      "Se il nostro lavoro open source e di ricerca vi è utile, potete sostenerlo con una donazione in criptovaluta o via PayPal.",
+      "Donazioni personali a sostegno della ricerca di Silvio Meneguzzo su blockchain e DLT: articoli scientifici, codice open source e demo pubbliche.",
     keywords:
-      "supporto arras industries, donazioni sviluppo software, supporta innovazione web3",
+      "ricerca blockchain open source, donazioni ricerca DLT, Silvio Meneguzzo",
     ogImage: DEFAULT_OG_IMAGE,
   },
   {

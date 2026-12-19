@@ -15,7 +15,7 @@ export const translations = {
       about: "Chi siamo",
       portfolio: "Portfolio",
       innovation: "Web3",
-      support: "Donazioni",
+      support: "Sostieni la ricerca",
       letsTalk: "Parliamone",
     },
     services: {
@@ -112,7 +112,7 @@ export const translations = {
     support: {
       title: "Come donare",
       subtitle:
-        "Se il nostro lavoro vi è utile, potete sostenerlo con una donazione in criptovaluta o con PayPal.",
+        "Se questo lavoro vi è utile, potete sostenerlo con una donazione in criptovaluta o con PayPal.",
       amount: "Importo",
       network: "Rete",
       sendMetaMask: "Inviate con il wallet",
@@ -146,7 +146,7 @@ export const translations = {
       about: "About us",
       portfolio: "Portfolio",
       innovation: "Web3",
-      support: "Donate",
+      support: "Support research",
       letsTalk: "Let's talk",
     },
     services: {
@@ -243,7 +243,7 @@ export const translations = {
     support: {
       title: "How to donate",
       subtitle:
-        "If our work is useful to you, you can support it with a donation in cryptocurrency or through PayPal.",
+        "If this work is useful to you, you can support it with a donation in cryptocurrency or through PayPal.",
       amount: "Amount",
       network: "Network",
       sendMetaMask: "Send with wallet",

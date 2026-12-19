@@ -20,8 +20,7 @@
     { "name": "Siti web", "path": "/siti-web" },
     { "name": "Web3", "path": "/web3" },
     { "name": "Portfolio", "path": "/portfolio" },
-    { "name": "Chi siamo", "path": "/about" },
-    { "name": "Donazioni", "path": "/support" }
+    { "name": "Chi siamo", "path": "/about" }
   ],
   "donations": {
     "paypalFallbackUrl": "https://www.paypal.com/donate/?business=meneguzzosilvio%40gmail.com&currency_code=EUR",

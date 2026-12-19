@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 import { Button, buttonVariants } from "@/components/Button/Button";
 import { Footer } from "@/components/Footer";
 import { InputLike } from "@/components/Input/InputLike";
-import { SupportSection } from "@/components/SupportUs";
 import { Index, Marquee, MotionToggle, PageHero, SectionHeading, reveal } from "@/components/Ui";
 import { FrameCrossfade } from "@/components/Visual/FrameCrossfade";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -653,8 +652,6 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
-
-      <SupportSection />
 
       <Footer />
     </>
