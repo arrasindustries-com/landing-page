@@ -81,11 +81,10 @@ export function MotionToggle({
     <button
       type="button"
       onClick={onToggle}
-      aria-pressed={paused}
       aria-label={paused ? playLabel : pauseLabel}
       title={paused ? playLabel : pauseLabel}
       className={cn(
-        "inline-flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(26,32,44,0.78)] text-[#e2e8f0] backdrop-blur-sm transition-colors duration-300 hover:bg-[#1a202c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2e8f0]",
+        "relative inline-flex h-10 w-10 items-center justify-center rounded-full before:absolute before:-inset-0.5 before:rounded-full bg-[rgba(26,32,44,0.78)] text-[#e2e8f0] backdrop-blur-sm transition-colors duration-300 hover:bg-[#1a202c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2e8f0]",
         className,
       )}
     >

@@ -10,6 +10,9 @@ export function RootLayout() {
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
 
+  // location.key changes on every navigation, also when a link points to the
+  // current URL (for example "/#contatto" while already there), so the
+  // scroll runs again in that case too.
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.replace("#", "");
@@ -17,7 +20,7 @@ export function RootLayout() {
     } else {
       window.scrollTo(0, 0);
     }
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, location.key]);
 
   return (
     <div className="min-h-screen bg-[var(--page-bg)] text-[var(--text)]">

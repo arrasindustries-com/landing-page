@@ -59,7 +59,7 @@ export function SupportSection() {
       value: "ethereum",
       chainId: "0x1",
       chainName: "Ethereum Mainnet",
-      rpcUrls: ["https://rpc.ankr.com/eth"],
+      rpcUrls: ["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org"],
       nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
       blockExplorerUrls: ["https://etherscan.io"],
     },
@@ -95,7 +95,7 @@ export function SupportSection() {
       value: "polygon",
       chainId: "0x89",
       chainName: "Polygon Mainnet",
-      rpcUrls: ["https://polygon-rpc.com"],
+      rpcUrls: ["https://polygon.drpc.org", "https://polygon-bor-rpc.publicnode.com"],
       nativeCurrency: { name: "POL", symbol: "POL", decimals: 18 },
       blockExplorerUrls: ["https://polygonscan.com"],
     },
@@ -169,8 +169,14 @@ export function SupportSection() {
       });
       return true;
     } catch (error: unknown) {
-      const code = (error as { code?: number }).code;
-      if (code === 4902) {
+      // MetaMask Mobile nests the code in data.originalError.
+      const err = error as {
+        code?: number;
+        data?: { originalError?: { code?: number } };
+      };
+      const unknownChain =
+        err.code === 4902 || err.data?.originalError?.code === 4902;
+      if (unknownChain) {
         try {
           await eth.request({
             method: "wallet_addEthereumChain",
@@ -209,8 +215,11 @@ export function SupportSection() {
     const clean = value.replace(",", ".").trim();
     if (!/^\d+(\.\d+)?$/.test(clean)) return null;
     const parsed = Number.parseFloat(clean);
-    if (!Number.isFinite(parsed) || parsed <= 0) return null;
-    return parsed.toFixed(2);
+    if (!Number.isFinite(parsed)) return null;
+    // Validate the rounded value: 0.001 would otherwise be sent as 0.00.
+    const rounded = parsed.toFixed(2);
+    if (Number(rounded) <= 0) return null;
+    return rounded;
   };
 
   const isMobile = () =>
@@ -304,11 +313,15 @@ export function SupportSection() {
       return;
     }
 
-    const win = window.open(targetUrl, "_blank", "noopener,noreferrer");
+    // With the "noopener" feature window.open always returns null, so a
+    // blocked popup could not be told apart from an opened one. Open without
+    // it and cut the opener link by hand.
+    const win = window.open(targetUrl, "_blank");
     if (!win) {
       setStatus(t.support.errors.paypalBlocked);
       return;
     }
+    win.opener = null;
     setStatus(t.support.errors.paypalRedirect);
     window.clearTimeout(statusTimeoutRef.current);
     statusTimeoutRef.current = window.setTimeout(() => setStatus(null), 4000);
@@ -354,10 +367,10 @@ export function SupportSection() {
                 type="button"
                 aria-haspopup="dialog"
                 onClick={() => setShowTransparencyCard(true)}
-                className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-bright)]"
+                className="-mb-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-bright)]"
               >
                 <Info className="h-4 w-4" />
-                {language === "it" ? "Vedi indirizzi" : "View addresses"}
+                {language === "it" ? "Elenco degli indirizzi" : "View addresses"}
               </button>
             </div>
           </div>
@@ -543,7 +556,7 @@ export function SupportSection() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
                 transition={{ duration: 0.2 }}
-                className="relative w-full max-w-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow)] md:p-7"
+                className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto overscroll-contain border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow)] md:p-7"
                 onClick={(event) => event.stopPropagation()}
               >
                 <button
@@ -551,7 +564,7 @@ export function SupportSection() {
                   type="button"
                   onClick={() => setShowTransparencyCard(false)}
                   className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center border border-[var(--border)] bg-[var(--surface-strong)] text-[var(--text-muted)] transition hover:text-[var(--text)]"
-                  aria-label={language === "it" ? "Chiudi gli indirizzi" : "Close the addresses"}
+                  aria-label={language === "it" ? "Chiudi l'elenco degli indirizzi" : "Close address list"}
                 >
                   <X className="h-4 w-4" />
                 </button>
