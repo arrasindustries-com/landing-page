@@ -298,7 +298,8 @@ export function SupportSection() {
       }
 
       if (hostname === "paypal.me" || hostname.endsWith(".paypal.me")) {
-        targetUrl = `${url.toString().replace(/\/+$/, "")}/${normalizedAmount}`;
+        // PayPal.me takes the amount and currency as a path segment, e.g. /10EUR.
+        targetUrl = `${url.toString().replace(/\/+$/, "")}/${normalizedAmount}EUR`;
       } else {
         if (!url.searchParams.has("amount")) {
           url.searchParams.set("amount", normalizedAmount);

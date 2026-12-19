@@ -23,7 +23,7 @@
     { "name": "Chi siamo", "path": "/about" }
   ],
   "donations": {
-    "paypalFallbackUrl": "https://www.paypal.com/donate/?business=meneguzzosilvio%40gmail.com&currency_code=EUR",
+    "paypalFallbackUrl": "https://www.paypal.me/Arrasindustries",
     "evmAddress": "0x8B14a2d2F7f8FFD7152A9b9e9F5Ab2DAB51e6D3a",
     "wallets": [
       { "label": "Ethereum", "address": "0x8B14a2d2F7f8FFD7152A9b9e9F5Ab2DAB51e6D3a" },
