@@ -28,7 +28,7 @@ export default function AboutPage() {
           image: "/images/team/silvio-800.webp",
           imagePosition: "center 22%",
           description:
-            "Ha un dottorato di ricerca in Blockchain e DLT, conseguito nel Programma Nazionale di Dottorato, una laurea magistrale in ICT - Ingegneria delle Telecomunicazioni e una laurea triennale in Informatica. È il tech lead dello studio e si occupa di strategia di prodotto, architettura tecnica e priorità di sviluppo.",
+            "Ha un PhD in Computer Science nel Programma Nazionale su Blockchain e DLT, una laurea magistrale in ICT - Ingegneria delle Telecomunicazioni e una laurea triennale in Informatica. È il tech lead dello studio e si occupa di strategia di prodotto, architettura tecnica e priorità di sviluppo.",
         },
         {
           name: "Alessandro Mozzato",
@@ -54,7 +54,7 @@ export default function AboutPage() {
           image: "/images/team/silvio-800.webp",
           imagePosition: "center 22%",
           description:
-            "He holds a PhD from the Italian National PhD Program in Blockchain and DLT, an MSc in ICT - Telecommunications Engineering, and a BSc in Computer Science. He is the studio's tech lead and is responsible for product strategy, technical architecture and development priorities.",
+            "He holds a PhD in Computer Science in the Italian National Program on Blockchain and DLT, an MSc in ICT - Telecommunications Engineering, and a BSc in Computer Science. He is the studio's tech lead and is responsible for product strategy, technical architecture and development priorities.",
         },
         {
           name: "Alessandro Mozzato",
