@@ -14,8 +14,8 @@
  * Client-side navigation still works normally (React Router handles it).
  */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
-import { join, dirname } from "path";
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from "fs";
+import { join, dirname, relative } from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -57,7 +57,7 @@ const pages = [
     title: "Arras Industries | Software gestionali, siti web e web3",
     h1: "Software gestionali, siti web e web3 per PMI",
     description:
-      "Arras Industries è uno studio di ingegneria software che sviluppa gestionali su misura, siti web e integrazioni blockchain per PMI, seguendo ogni progetto dall'analisi al rilascio.",
+      "Arras Industries è uno studio di ingegneria software che sviluppa gestionali su misura, siti web e integrazioni blockchain per PMI, e segue ogni progetto dall'analisi all'assistenza dopo il rilascio.",
     keywords:
       "software gestionale su misura, sviluppo software per PMI, sviluppo siti web aziendali, seo tecnica siti web, automazione processi aziendali, integrazioni blockchain e web3, sviluppo applicazioni web business, consulenza software Italia",
     ogImage: "/images/og/home.jpg",
@@ -113,12 +113,12 @@ const pages = [
   {
     path: "/support",
     lang: "it",
-    title: "Supporto | Arras Industries",
-    h1: "Sostieni la nostra ricerca",
+    title: "Sostieni la ricerca | Arras Industries",
+    h1: "Sostenete la ricerca aperta su blockchain e DLT",
     description:
-      "Se il nostro lavoro open source e di ricerca vi è utile, potete sostenerlo con una donazione in criptovaluta o via PayPal.",
+      "Donazioni personali a sostegno della ricerca di Silvio Meneguzzo su blockchain e DLT: articoli scientifici, codice open source e demo pubbliche.",
     keywords:
-      "supporto arras industries, donazioni sviluppo software, supporta innovazione web3",
+      "ricerca blockchain open source, donazioni ricerca DLT, Silvio Meneguzzo",
     ogImage: DEFAULT_OG_IMAGE,
   },
   {
@@ -237,7 +237,13 @@ for (const page of pages) {
         url: `${SITE}/`,
         logo: `${SITE}${CONFIG.logoPath}`,
         email: CONFIG.email,
-        telephone: CONFIG.phoneDisplay,
+        telephone: CONFIG.phoneE164,
+        contactPoint: {
+          "@type": "ContactPoint",
+          ...CONFIG.contactPoint,
+          email: CONFIG.email,
+          telephone: CONFIG.phoneE164,
+        },
       },
       {
         "@type": "WebSite",
@@ -321,6 +327,43 @@ const missing = [...referencedFiles].filter(
 if (missing.length > 0) {
   console.error(
     `\nprerender-meta: these files are referenced in meta tags but missing from dist/: ${missing.join(", ")}`,
+  );
+  process.exit(1);
+}
+
+// ---------------------------------------------------------------------------
+// Build-time check: the only email addresses that may ship are the
+// site's own (CONFIG.email's domain) and the form placeholders. Anything
+// else, such as an old personal or Gmail address, fails the build.
+// ---------------------------------------------------------------------------
+
+const OWN_DOMAIN = CONFIG.email.split("@")[1].toLowerCase();
+const PLACEHOLDER_ADDRESSES = new Set(["nome@azienda.it", "name@company.com"]);
+const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+const TEXT_EXTENSIONS = /\.(html|js|css|json|xml|txt|webmanifest)$/i;
+
+function listTextFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) return listTextFiles(full);
+    return TEXT_EXTENSIONS.test(entry.name) ? [full] : [];
+  });
+}
+
+const isAllowedAddress = (address) => {
+  const lower = address.toLowerCase();
+  return lower.endsWith(`@${OWN_DOMAIN}`) || PLACEHOLDER_ADDRESSES.has(lower);
+};
+
+const foreignAddresses = listTextFiles(DIST).flatMap((file) => {
+  const found = readFileSync(file, "utf-8").match(EMAIL_PATTERN) ?? [];
+  return [...new Set(found)]
+    .filter((address) => !isAllowedAddress(address))
+    .map((address) => `${relative(DIST, file)} (${address})`);
+});
+if (foreignAddresses.length > 0) {
+  console.error(
+    `\nprerender-meta: email addresses outside @${OWN_DOMAIN} found in dist/: ${foreignAddresses.join(", ")}`,
   );
   process.exit(1);
 }

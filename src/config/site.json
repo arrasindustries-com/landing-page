@@ -1,8 +1,14 @@
 {
   "origin": "https://arrasindustries.com",
   "name": "Arras Industries",
-  "email": "arras.industries.info@gmail.com",
+  "email": "info@arrasindustries.com",
   "phoneDisplay": "+39 334 116 8370",
+  "phoneE164": "+393341168370",
+  "contactPoint": {
+    "contactType": "customer service",
+    "areaServed": "IT",
+    "availableLanguage": ["it", "en"]
+  },
   "whatsappNumber": "393341168370",
   "logoPath": "/favicon-512.png",
   "defaultOgImage": "/images/og/home.jpg",
@@ -14,8 +20,7 @@
     { "name": "Siti web", "path": "/siti-web" },
     { "name": "Web3", "path": "/web3" },
     { "name": "Portfolio", "path": "/portfolio" },
-    { "name": "Chi siamo", "path": "/about" },
-    { "name": "Supporto", "path": "/support" }
+    { "name": "Chi siamo", "path": "/about" }
   ],
   "donations": {
     "paypalFallbackUrl": "https://www.paypal.com/donate/?business=meneguzzosilvio%40gmail.com&currency_code=EUR",

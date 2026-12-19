@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SITE } from "@/config/site";
 import { buttonVariants } from "@/components/Button/Button";
 
 export type FooterCta = {
@@ -21,13 +22,13 @@ export function Footer({ cta }: { cta?: FooterCta | false }) {
     { to: "/about", label: t.nav.about },
     { to: "/support", label: t.nav.support },
   ];
-  const phoneHref = `tel:${t.footer.phone.replace(/\s+/g, "")}`;
+  const phoneHref = `tel:${SITE.phoneE164}`;
 
   const defaultCta: FooterCta = isIt
     ? {
         title: (
           <>
-            Raccontateci il <span className="hl-ink">vostro progetto.</span>
+            Parliamo del <span className="hl-ink">vostro progetto.</span>
           </>
         ),
         subtitle:
@@ -37,7 +38,7 @@ export function Footer({ cta }: { cta?: FooterCta | false }) {
     : {
         title: (
           <>
-            Tell us about <span className="hl-ink">your project.</span>
+            Let's talk about <span className="hl-ink">your project.</span>
           </>
         ),
         subtitle:
@@ -97,12 +98,12 @@ export function Footer({ cta }: { cta?: FooterCta | false }) {
             <div className="mb-5 text-[15px] font-semibold text-[var(--ink-text)]">
               {t.footer.sections}
             </div>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:grid-cols-1">
+            <div className="-my-1.5 grid grid-cols-2 gap-x-6 text-sm md:grid-cols-1">
               {sections.map((section) => (
                 <Link
                   key={section.to}
                   to={section.to}
-                  className="w-fit text-[var(--ink-muted)] transition-colors duration-300 hover:text-[var(--ink-accent)]"
+                  className="w-fit py-1.5 text-[var(--ink-muted)] transition-colors duration-300 hover:text-[var(--ink-accent)]"
                 >
                   {section.label}
                 </Link>
@@ -114,21 +115,21 @@ export function Footer({ cta }: { cta?: FooterCta | false }) {
             <div className="mb-5 text-[15px] font-semibold text-[var(--ink-text)]">
               {t.footer.contacts}
             </div>
-            <div className="flex flex-col gap-3 text-sm">
+            <div className="-my-1.5 flex flex-col text-sm">
               <a
                 href={`mailto:${t.footer.email}`}
-                className="group inline-flex w-fit items-center gap-1.5 break-all text-[var(--ink-muted)] transition-colors duration-300 hover:text-[var(--ink-accent)]"
+                className="group inline-flex w-fit items-center gap-1.5 break-all py-1.5 text-[var(--ink-muted)] transition-colors duration-300 hover:text-[var(--ink-accent)]"
               >
                 {t.footer.email}
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-50 transition-opacity group-hover:opacity-100" />
               </a>
               <a
                 href={phoneHref}
-                className="w-fit text-[var(--ink-muted)] transition-colors duration-300 hover:text-[var(--ink-accent)]"
+                className="w-fit py-1.5 text-[var(--ink-muted)] transition-colors duration-300 hover:text-[var(--ink-accent)]"
               >
                 {t.footer.phone}
               </a>
-              <span className="text-[var(--ink-muted)]">{t.footer.location}</span>
+              <span className="py-1.5 text-[var(--ink-muted)]">{t.footer.location}</span>
             </div>
           </div>
         </div>
@@ -137,7 +138,6 @@ export function Footer({ cta }: { cta?: FooterCta | false }) {
           <span>
             {t.footer.copyright.replace("{year}", String(new Date().getFullYear()))}
           </span>
-          <span>{isIt ? "Progettato e sviluppato in Italia" : "Designed and built in Italy"}</span>
         </div>
       </div>
     </footer>

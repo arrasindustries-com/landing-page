@@ -20,8 +20,8 @@ export const projects: Project[] = [
     // Drop a logo at public/images/projects/pq-liquid-wallet.png and uncomment:
     image: "/images/projects/pq-liquid-wallet.jpg",
     description: {
-      it: "Wallet post-quantum per la rete Liquid, con chiavi e firme resistenti ai computer quantistici, pensato per custodire asset nel lungo periodo.",
-      en: "A post-quantum wallet for the Liquid network, with quantum-resistant keys and signatures, designed for long-term asset custody.",
+      it: "Wallet per la rete Liquid con chiavi e firme post-quantum, pensato per custodire asset nel lungo periodo.",
+      en: "A wallet for the Liquid network with post-quantum keys and signatures, designed for long-term asset custody.",
     },
     url: "https://devpost.com/software/pq-liquid-wallet",
     repo: "https://github.com/smeneguz/pq-liquid-wallet",
@@ -30,8 +30,8 @@ export const projects: Project[] = [
     name: "Knaut",
     image: "/images/projects/knaut-icon.webp",
     description: {
-      it: "Sistema interoperabile di controllo e notarizzazione per le Electronic Bills of Lading (eBL), che permette di trasferire i documenti tra piattaforme diverse in modo sicuro e di verificarli contro le frodi su un layer di settlement neutrale (IOTA Move).",
-      en: "An interoperable control and notarization system for electronic Bills of Lading (eBL), which lets documents move securely between platforms and be checked against fraud on a neutral settlement layer (IOTA Move).",
+      it: "Sistema interoperabile per il controllo e la notarizzazione delle polizze di carico elettroniche (eBL). Permette di trasferire i documenti tra piattaforme diverse e di verificarne l'autenticità su un livello di regolamento neutrale basato su IOTA Move.",
+      en: "An interoperable control and notarization system for electronic Bills of Lading (eBL). Documents move between platforms and their authenticity is checked on a neutral settlement layer built on IOTA Move.",
     },
     url: "https://knaut.org/",
     repo: "https://github.com/smeneguz/portus",

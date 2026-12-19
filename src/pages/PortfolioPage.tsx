@@ -101,12 +101,12 @@ export default function PortfolioPage() {
           }
           description={
             isIt
-              ? "Qui trovate il software che abbiamo sviluppato, i siti che abbiamo realizzato e gli articoli scientifici che abbiamo pubblicato; il codice dei progetti è pubblico su GitHub."
-              : "Here you will find the software we have built, the websites we have made and the papers we have published; the code for our projects is public on GitHub."
+              ? "Il software che abbiamo sviluppato, i siti realizzati e i nostri articoli scientifici. Il codice dei progetti è pubblico su GitHub."
+              : "The software we have built, the websites we have made and our scientific papers. The project code is public on GitHub."
           }
         />
 
-        <div className="mt-16 flex gap-6 overflow-x-auto border-b border-[var(--border)] md:mt-20 md:gap-8">
+        <div className="mt-16 flex gap-3 overflow-x-auto border-b border-[var(--border)] sm:gap-6 md:mt-20 md:gap-8">
           {(
             [
               { id: "projects", label: isIt ? "Progetti" : "Projects", count: projects.length },
@@ -128,7 +128,7 @@ export default function PortfolioPage() {
               onClick={() => setTab(item.id)}
               aria-pressed={tab === item.id}
               className={[
-                "relative -mb-px inline-flex shrink-0 items-baseline gap-1.5 border-b-2 py-4 text-[17px] font-semibold transition-colors duration-300",
+                "relative -mb-px inline-flex shrink-0 items-baseline gap-1 border-b-2 py-4 text-[15px] font-semibold sm:gap-1.5 sm:text-[17px] transition-colors duration-300",
                 tab === item.id
                   ? "border-[var(--accent-bright)] text-[var(--text)]"
                   : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]",
@@ -267,7 +267,7 @@ export default function PortfolioPage() {
                       </a>
                     </h2>
                     <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text)]">
-                      {isIt ? "Visita il sito" : "Visit site"}
+                      {isIt ? "Visitate il sito" : "Visit site"}
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
                   </div>
@@ -342,7 +342,7 @@ export default function PortfolioPage() {
                               {pub.venue}, {pub.year}
                             </p>
                             {pub.doi && (
-                              <p className="mt-2 font-mono text-xs text-[var(--text-soft)]">
+                              <p className="mt-2 break-words text-xs text-[var(--text-soft)]">
                                 DOI: {pub.doi}
                               </p>
                             )}

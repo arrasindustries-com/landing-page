@@ -15,13 +15,13 @@ export const translations = {
       about: "Chi siamo",
       portfolio: "Portfolio",
       innovation: "Web3",
-      support: "Supporto",
+      support: "Sostieni la ricerca",
       letsTalk: "Parliamone",
     },
     services: {
       services: [
         {
-          title: "Gestionale & automazioni",
+          title: "Gestionali e automazioni",
           subtitle:
             "Per i team che oggi lavorano tra fogli Excel ed email e inseriscono gli stessi dati più volte.",
           points: [
@@ -31,9 +31,9 @@ export const translations = {
           ],
         },
         {
-          title: "Siti web & presenza digitale",
+          title: "Siti web e presenza digitale",
           subtitle:
-            "Per le aziende che vogliono ricevere dal sito richieste di contatto e preventivi.",
+            "Per le aziende che vogliono ricevere dal sito contatti e richieste di preventivo.",
           points: [
             "Siti veloci, con sezioni che potete aggiornare da soli.",
             "SEO tecnica e una struttura delle pagine pensata per le ricerche dei vostri clienti.",
@@ -41,7 +41,7 @@ export const translations = {
           ],
         },
         {
-          title: "Blockchain / Web3",
+          title: "Blockchain e Web3",
           subtitle:
             "Per i processi in cui serve dimostrare che dati e documenti non sono stati modificati.",
           points: [
@@ -97,7 +97,7 @@ export const translations = {
         objective:
           "Per esempio: oggi gestiamo ordini e magazzino su Excel e vorremmo un gestionale collegato al sito",
       },
-      evaluate: "Prenota una call gratuita",
+      evaluate: "Continuate su WhatsApp",
     },
     footer: {
       description:
@@ -110,13 +110,13 @@ export const translations = {
       location: "Italia, lavoriamo da remoto",
     },
     support: {
-      title: "Come sostenere la nostra ricerca",
+      title: "Come donare",
       subtitle:
-        "Dedichiamo una parte del nostro tempo a prototipi e progetti open source, e se il nostro lavoro vi è utile potete contribuire con una donazione.",
+        "Se questo lavoro vi è utile, potete sostenerlo con una donazione in criptovaluta o con PayPal.",
       amount: "Importo",
       network: "Rete",
-      sendMetaMask: "Invia con wallet",
-      sendPayPal: "Dona con PayPal",
+      sendMetaMask: "Inviate con il wallet",
+      sendPayPal: "Donate con PayPal",
       selectedNetwork: "Rete selezionata",
       paypalCurrency: "Con PayPal l'importo viene inviato in euro.",
       transparency: "Trasparenza",
@@ -141,18 +141,18 @@ export const translations = {
   },
   en: {
     nav: {
-      management: "Management",
+      management: "Management software",
       websites: "Websites",
       about: "About us",
       portfolio: "Portfolio",
       innovation: "Web3",
-      support: "Support",
+      support: "Support research",
       letsTalk: "Let's talk",
     },
     services: {
       services: [
         {
-          title: "Management & automation",
+          title: "Management software & automation",
           subtitle:
             "For teams that work across spreadsheets and email today and enter the same data more than once.",
           points: [
@@ -172,7 +172,7 @@ export const translations = {
           ],
         },
         {
-          title: "Blockchain / Web3",
+          title: "Blockchain & Web3",
           subtitle:
             "For processes where you need to prove that data and documents have not been changed.",
           points: [
@@ -228,7 +228,7 @@ export const translations = {
         objective:
           "For example: we track orders and stock in spreadsheets and would like software connected to our website",
       },
-      evaluate: "Book a free call",
+      evaluate: "Continue on WhatsApp",
     },
     footer: {
       description:
@@ -241,9 +241,9 @@ export const translations = {
       location: "Italy, working remotely",
     },
     support: {
-      title: "How to support our research",
+      title: "How to donate",
       subtitle:
-        "We spend part of our time on prototypes and open-source projects, and if our work is useful to you, you can contribute with a donation.",
+        "If this work is useful to you, you can support it with a donation in cryptocurrency or through PayPal.",
       amount: "Amount",
       network: "Network",
       sendMetaMask: "Send with wallet",

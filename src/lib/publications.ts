@@ -44,7 +44,7 @@ export const publicationTypeLabels: Record<
 export const publications: Publication[] = [
   {
     title:
-      "Integrating a dlt-based data marketplace with idsa for a unified energy dataspace: Towards silo-free energy data exchange within gaia-x",
+      "Integrating a DLT-Based Data Marketplace with IDSA for a Unified Energy Dataspace: Towards Silo-Free Energy Data Exchange within GAIA-X",
     authors: [
       "Silvio Meneguzzo",
       "Alfredo Favenza",
@@ -55,11 +55,12 @@ export const publications: Publication[] = [
       "2023 5th Conference on Blockchain Research & Applications for Innovative Networks and Services (BRAINS)",
     year: 2023,
     type: "conference",
-    url: "https://ieeexplore.ieee.org/document/10316796",
+    url: "https://doi.org/10.1109/BRAINS59668.2023.10316796",
+    doi: "10.1109/BRAINS59668.2023.10316796",
   },
   {
     title:
-      "Exploring the potential of energy data marketplaces: an approach based on the ocean protocol",
+      "Exploring the Potential of Energy Data Marketplaces: an Approach based on the Ocean Protocol",
     authors: [
       "Silvio Meneguzzo",
       "Alfredo Favenza",
@@ -67,14 +68,15 @@ export const publications: Publication[] = [
       "Claudio Schifanella",
     ],
     venue:
-      "2023 IEEE 47th Annual Computers, Software, and Applications Conference (COMPSAC)",
+      "2023 IEEE 47th Annual Computers, Software, and Applications Conference (COMPSAC), ICT4SmartGrid Workshop",
     year: 2023,
-    type: "conference",
-    url: "https://ieeexplore.ieee.org/document/10196839",
+    type: "workshop",
+    url: "https://doi.org/10.1109/COMPSAC57700.2023.00229",
+    doi: "10.1109/COMPSAC57700.2023.00229",
   },
   {
     title:
-      "Shaping the future of energy markets: Federated systems and blockchain synergy",
+      "Shaping the Future of Energy Markets: Federated Systems and Blockchain Synergy",
     authors: [
       "Silvio Meneguzzo",
       "Stefano Bergia",
@@ -84,10 +86,11 @@ export const publications: Publication[] = [
       "Valentina Gatteschi",
     ],
     venue:
-      "2024 IEEE 48th Annual Computers, Software, and Applications Conference (COMPSAC)",
+      "2024 IEEE 48th Annual Computers, Software, and Applications Conference (COMPSAC), ICT4SmartGrid Workshop",
     year: 2024,
-    type: "conference",
-    url: "https://ieeexplore.ieee.org/document/10633411",
+    type: "workshop",
+    url: "https://doi.org/10.1109/COMPSAC61105.2024.00324",
+    doi: "10.1109/COMPSAC61105.2024.00324",
   },
   {
     title: "Making Smart Contracts Easier To Understand",
@@ -99,19 +102,21 @@ export const publications: Publication[] = [
       "Valentina Gatteschi",
     ],
     venue:
-      "2025 IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC)",
+      "2025 IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC), BlockDLT Workshop",
     year: 2025,
-    type: "conference",
-    url: "https://ieeexplore.ieee.org/document/11126772",
+    type: "workshop",
+    url: "https://doi.org/10.1109/COMPSAC65507.2025.00238",
+    doi: "10.1109/COMPSAC65507.2025.00238",
   },
   {
     title: "A Game-Theoretic Incentive Model for DAO Governance",
     authors: ["Silvio Meneguzzo", "Rachele Pierri"],
     venue:
-      "2025 IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC)",
+      "2025 IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC), BlockDLT Workshop",
     year: 2025,
-    type: "conference",
-    url: "https://ieeexplore.ieee.org/document/11126583",
+    type: "workshop",
+    url: "https://doi.org/10.1109/COMPSAC65507.2025.00232",
+    doi: "10.1109/COMPSAC65507.2025.00232",
   },
   {
     title:
@@ -124,10 +129,11 @@ export const publications: Publication[] = [
       "Alfredo Favenza",
     ],
     venue:
-      "2025 IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC)",
+      "2025 IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC), BlockDLT Workshop",
     year: 2025,
-    type: "conference",
-    url: "https://ieeexplore.ieee.org/document/11126857",
+    type: "workshop",
+    url: "https://doi.org/10.1109/COMPSAC65507.2025.00234",
+    doi: "10.1109/COMPSAC65507.2025.00234",
   },
   {
     title:
@@ -140,10 +146,10 @@ export const publications: Publication[] = [
       "Stefano Leto",
     ],
     venue:
-      "2025 IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC)",
+      "2025 IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC), BlockDLT Workshop",
     year: 2025,
-    type: "conference",
-    url: "https://ieeexplore.ieee.org/document/11126861",
+    type: "workshop",
+    url: "https://doi.org/10.1109/COMPSAC65507.2025.00233",
     doi: "10.1109/COMPSAC65507.2025.00233",
   },
   {
@@ -159,7 +165,7 @@ export const publications: Publication[] = [
       "Proceedings of the 2025 International Conference on Information Technology for Social Good",
     year: 2025,
     type: "conference",
-    url: "https://dl.acm.org/doi/10.1145/3748699.3749769",
+    url: "https://doi.org/10.1145/3748699.3749769",
     doi: "10.1145/3748699.3749769",
   },
   {
@@ -185,7 +191,7 @@ export const publications: Publication[] = [
     venue:
       "2026 IEEE 50th Annual Computers, Software, and Applications Conference (COMPSAC), SESS Workshop",
     year: 2026,
-    type: "conference",
+    type: "workshop",
     url: "https://doi.org/10.1109/COMPSAC69091.2026.00308",
     doi: "10.1109/COMPSAC69091.2026.00308",
   },
@@ -202,7 +208,7 @@ export const publications: Publication[] = [
     venue:
       "2026 IEEE 50th Annual Computers, Software, and Applications Conference (COMPSAC), ICT4SMARTGRID Workshop",
     year: 2026,
-    type: "conference",
+    type: "workshop",
     url: "https://doi.org/10.1109/COMPSAC69091.2026.00394",
     doi: "10.1109/COMPSAC69091.2026.00394",
   },
@@ -218,7 +224,7 @@ export const publications: Publication[] = [
     venue:
       "2026 IEEE 50th Annual Computers, Software, and Applications Conference (COMPSAC), SAPSE Workshop",
     year: 2026,
-    type: "conference",
+    type: "workshop",
     url: "https://doi.org/10.1109/COMPSAC69091.2026.00411",
     doi: "10.1109/COMPSAC69091.2026.00411",
   },
@@ -230,16 +236,17 @@ export const publications: Publication[] = [
       "Beatrice Sara",
       "Claudio Schifanella",
       "Alfredo Favenza",
-      "D. Bazzanella",
+      "Danilo Bazzanella",
     ],
-    venue: "DLT2026 - 8th Distributed Ledger Technology Workshop",
+    venue:
+      "Proceedings of the 8th Distributed Ledger Technology Workshop (DLT 2026), CEUR Workshop Proceedings Vol-4355",
     year: 2026,
     type: "workshop",
-    url: "https://convegni.unica.it/dlt2026/",
+    url: "https://ceur-ws.org/Vol-4355/paper1.pdf",
   },
   {
     title:
-      "Enabling citizen sustainable behaviors in urban mobility through blockchain and tokenization",
+      "Enabling Citizen Sustainable Behaviors in Urban Mobility through Blockchain and Tokenization",
     authors: [
       "Silvio Meneguzzo",
       "Elvis Gerardin Konjoh Selabi",
@@ -247,34 +254,26 @@ export const publications: Publication[] = [
       "Valentina Gatteschi",
       "Claudio Schifanella",
     ],
-    venue: "Blockchain technology in the automotive industry (CRC Press)",
+    venue: "Blockchain Technology in the Automotive Industry (CRC Press)",
     year: 2024,
     type: "chapter",
-    url: "https://www.taylorfrancis.com/chapters/edit/10.1201/9781003450306-17/enabling-citizen-sustainable-behaviors-urban-mobility-blockchain-tokenization-silvio-meneguzzo-elvis-gerardin-konjoh-selabi-alfredo-favenza-valentina-gatteschi-claudio-schifanella",
+    url: "https://doi.org/10.1201/9781003450306-17",
     doi: "10.1201/9781003450306-17",
   },
   {
     title:
-      "Blockchain for data marketplace: Enhancing security, privacy, and trust",
+      "Blockchain for Data Marketplace: Enhancing Security, Privacy, and Trust",
     authors: [
       "Silvio Meneguzzo",
       "Alfredo Favenza",
       "Valentina Gatteschi",
       "Claudio Schifanella",
     ],
-    venue: "Journal Article",
-    year: 2021,
-    type: "journal",
+    venue:
+      "5th Distributed Ledger Technology Workshop (DLT 2023), Bologna, oral communication",
+    year: 2023,
+    type: "workshop",
     url: "https://dltgroup.it/DLTWorkshop/PDF23/DLT_2023_paper_8298.pdf",
-  },
-  {
-    title:
-      "Design and Implementation of a Cloud-based Test Executor of Microcontroller Algorithms",
-    authors: ["Silvio Meneguzzo"],
-    venue: "Journal Article",
-    year: 2022,
-    type: "journal",
-    url: "https://scholar.google.com/citations?view_op=view_citation&hl=it&user=cFT2URcAAAAJ&citation_for_view=cFT2URcAAAAJ:9yKSN-GCB0IC",
   },
   {
     title:
@@ -295,17 +294,17 @@ export const publications: Publication[] = [
     doi: "10.1145/3794786.3830760",
   },
   {
-    title:
-      "Evaluating DAO sustainability and longevity through on-chain governance metrics",
+    title: "Evaluating DAO Sustainability Through On-Chain Governance Metrics",
     authors: [
       "Silvio Meneguzzo",
       "Claudio Schifanella",
       "Valentina Gatteschi",
       "Giuseppe Destefanis",
     ],
-    venue: "arXiv preprint arXiv:2504.11341",
-    year: 2025,
-    type: "preprint",
-    url: "https://arxiv.org/abs/2504.11341",
+    venue: "Blockchain: Research and Applications (Elsevier), article 100575",
+    year: 2026,
+    type: "journal",
+    url: "https://doi.org/10.1016/j.bcra.2026.100575",
+    doi: "10.1016/j.bcra.2026.100575",
   },
 ];

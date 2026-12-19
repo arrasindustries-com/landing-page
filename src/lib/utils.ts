@@ -11,8 +11,11 @@ export function cn(...inputs: ClassValue[]) {
 export function scrollToId(id: string) {
     const el = document.getElementById(id);
     if (!el) return;
+    // Measure only the fixed top bar (the header's first child): while the
+    // mobile menu is open or closing, the whole <header> is much taller.
     const header = document.querySelector("header");
-    const headerHeight = header?.getBoundingClientRect().height ?? 72;
+    const bar = header?.firstElementChild ?? header;
+    const headerHeight = bar?.getBoundingClientRect().height ?? 76;
     const offset = headerHeight + 10;
     const top = window.scrollY + el.getBoundingClientRect().top - offset;
 
@@ -27,7 +30,7 @@ export function scrollToId(id: string) {
 }
 
 export function openWhatsApp(form?: ContactRequest, selectedLanguage?: string) {
-  const lang = selectedLanguage || safeStorage.get("language") || "en";
+  const lang = selectedLanguage || safeStorage.get("language") || "it";
   const hasFormData =
     !!form && Object.values(form).some((value) => value.trim().length > 0);
   const userMessage = form?.objective?.trim();
@@ -40,11 +43,8 @@ export function openWhatsApp(form?: ContactRequest, selectedLanguage?: string) {
             : "Ciao! Vorrei prenotare una call gratuita.",
           "",
           `Nome: ${form?.name || "-"}`,
-          `Attività: ${form?.activity || "-"}`,
+          `Azienda o settore: ${form?.activity || "-"}`,
           `Contatto: ${form?.contact || "-"}`,
-          ...(userMessage && userMessage.length > 0
-            ? []
-            : [`Obiettivo + vincoli: ${form?.objective || "-"}`]),
         ].join("\n")
       : [
           userMessage && userMessage.length > 0
@@ -52,11 +52,8 @@ export function openWhatsApp(form?: ContactRequest, selectedLanguage?: string) {
             : "Hi! I'd like to book a free call.",
           "",
           `Name: ${form?.name || "-"}`,
-          `Business: ${form?.activity || "-"}`,
+          `Company or industry: ${form?.activity || "-"}`,
           `Contact: ${form?.contact || "-"}`,
-          ...(userMessage && userMessage.length > 0
-            ? []
-            : [`Objective + constraints: ${form?.objective || "-"}`]),
         ].join("\n")
     : lang === "it"
       ? "Ciao! Vorrei informazioni sui vostri servizi."

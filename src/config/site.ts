@@ -23,7 +23,16 @@ export interface SiteConfig {
   origin: string;
   name: string;
   email: string;
+  /** Phone as shown on the page, with spaces. */
   phoneDisplay: string;
+  /** Same phone in E.164 form, for tel: links and structured data. */
+  phoneE164: string;
+  /** Fixed fields of the schema.org ContactPoint; email and phone come from above. */
+  contactPoint: {
+    contactType: string;
+    areaServed: string;
+    availableLanguage: string[];
+  };
   /** International number without "+" or spaces, as wa.me expects it. */
   whatsappNumber: string;
   logoPath: string;

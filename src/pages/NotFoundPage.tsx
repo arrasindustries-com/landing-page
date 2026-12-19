@@ -44,7 +44,7 @@ export default function NotFoundPage() {
       </p>
       <div className="mt-9">
         <Link to="/" className={buttonVariants({ size: "lg" })}>
-          {isIt ? "Torna alla home" : "Back to home"} <ArrowRight className="h-4 w-4" />
+          {isIt ? "Tornate alla home" : "Back to home"} <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     </section>

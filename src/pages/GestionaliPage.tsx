@@ -1,5 +1,6 @@
 import { Laptop } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SITE_ORIGIN } from "@/config/site";
 import ServicePageLayout, {
   type ServicePageContent,
 } from "./ServicePageLayout";
@@ -51,7 +52,7 @@ export default function GestionaliPage() {
       jsonLd: [
         {
           "@type": "Service",
-          "@id": "https://arrasindustries.com/gestionali#service",
+          "@id": `${SITE_ORIGIN}/gestionali#service`,
           name: isIt
             ? "Software Gestionale su Misura"
             : "Custom Management Software",
@@ -60,13 +61,13 @@ export default function GestionaliPage() {
             : "Custom management software development for SMBs with repetitive processes and scattered data.",
           provider: {
             "@type": "Organization",
-            "@id": "https://arrasindustries.com/#organization",
+            "@id": `${SITE_ORIGIN}/#organization`,
           },
           serviceType: isIt
             ? "Sviluppo software gestionale"
             : "Management software development",
           areaServed: "IT",
-          url: "https://arrasindustries.com/gestionali",
+          url: `${SITE_ORIGIN}/gestionali`,
         },
       ],
     },
@@ -118,7 +119,7 @@ export default function GestionaliPage() {
             {
               title: "Ristoranti e locali",
               description:
-                "Gestione prenotazioni, turni del personale, scorte di magazzino e ordini fornitori in un unico pannello.",
+                "Gestione delle prenotazioni, turni del personale, scorte di magazzino e ordini ai fornitori in un unico pannello.",
             },
             {
               title: "Studi professionali",
@@ -138,7 +139,7 @@ export default function GestionaliPage() {
             {
               title: "Artigiani e produttori",
               description:
-                "Gestione commesse, preventivi, stato avanzamento lavori e contabilità semplificata.",
+                "Gestione commesse, preventivi e stato avanzamento lavori.",
             },
             {
               title: "Servizi e consulenza",
@@ -150,32 +151,32 @@ export default function GestionaliPage() {
             {
               title: "Restaurants & venues",
               description:
-                "Booking management, staff shifts, inventory tracking, and supplier orders in a single dashboard.",
+                "Booking management, staff shifts, inventory tracking and supplier orders in a single dashboard.",
             },
             {
-              title: "Professional practices",
+              title: "Professional firms",
               description:
-                "Shared calendar, client management, invoicing, and documents with role-based access control.",
+                "Shared calendar, client management, invoicing and documents with role-based access control.",
             },
             {
               title: "Retail & shops",
               description:
-                "Real-time inventory, POS integration, customer loyalty, and sales reporting.",
+                "Real-time inventory, POS integration, customer loyalty and sales reporting.",
             },
             {
               title: "Logistics & warehouses",
               description:
-                "Shipment tracking, stock management, automated orders, and operational dashboards.",
+                "Shipment tracking, stock management, automated orders and operational dashboards.",
             },
             {
               title: "Artisans & manufacturers",
               description:
-                "Job management, quotes, work progress tracking, and simplified accounting.",
+                "Job management, quotes and work progress tracking.",
             },
             {
               title: "Services & consulting",
               description:
-                "Timesheets, project management, time-based invoicing, and integrated CRM.",
+                "Timesheets, project management, time-based invoicing and integrated CRM.",
             },
           ],
     },
@@ -252,7 +253,7 @@ export default function GestionaliPage() {
             {
               title: "Si può collegare al POS o all'ERP che usiamo già?",
               content:
-                "Sì, progettiamo il gestionale in modo che si colleghi agli strumenti che già usate, come POS, sistemi di fatturazione, email e calendari, e in generale ai servizi che mettono a disposizione un'API.",
+                "Di solito sì, se il POS o l'ERP mettono a disposizione un'API, e lo verifichiamo durante l'analisi. Lo stesso vale per i sistemi di fatturazione, le email e i calendari che usate già.",
             },
             {
               title: "Quanto tempo serve per avere il gestionale funzionante?",
@@ -279,7 +280,7 @@ export default function GestionaliPage() {
             {
               title: "Can it connect to the POS or ERP we already use?",
               content:
-                "Yes, we design the software to connect to the tools you already use, such as POS, invoicing systems, email and calendars, and in general to services that offer an API.",
+                "Usually yes, as long as the POS or ERP offers an API, and we check this during the analysis. The same goes for the invoicing systems, email and calendars you already use.",
             },
             {
               title: "How long until the software is ready?",
@@ -305,7 +306,7 @@ export default function GestionaliPage() {
       subtitle: isIt
         ? "In 20 minuti capiamo come lavorate oggi, quali strumenti usate e da dove conviene partire."
         : "In 20 minutes we learn how you work today, which tools you use and where it makes sense to start.",
-      buttonText: isIt ? "Prenota una call gratuita" : "Book a free call",
+      buttonText: isIt ? "Prenotate una call gratuita" : "Book a free call",
     },
   };
 

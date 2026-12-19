@@ -1,5 +1,6 @@
 import { Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SITE_ORIGIN } from "@/config/site";
 import ServicePageLayout, {
   type ServicePageContent,
 } from "./ServicePageLayout";
@@ -51,7 +52,7 @@ export default function Web3Page() {
       jsonLd: [
         {
           "@type": "Service",
-          "@id": "https://arrasindustries.com/web3#service",
+          "@id": `${SITE_ORIGIN}/web3#service`,
           name: isIt
             ? "Soluzioni Blockchain e Web3"
             : "Blockchain & Web3 Solutions",
@@ -60,19 +61,19 @@ export default function Web3Page() {
             : "Blockchain and web3 integration for businesses: traceability, notarization, and verifiable automations.",
           provider: {
             "@type": "Organization",
-            "@id": "https://arrasindustries.com/#organization",
+            "@id": `${SITE_ORIGIN}/#organization`,
           },
           serviceType: isIt
             ? "Integrazioni blockchain e web3"
             : "Blockchain and web3 integrations",
           areaServed: "IT",
-          url: "https://arrasindustries.com/web3",
+          url: `${SITE_ORIGIN}/web3`,
         },
       ],
     },
     hero: {
       icon: <Sparkles className="h-4 w-4" />,
-      breadcrumb: isIt ? "Blockchain & Web3" : "Blockchain & Web3",
+      breadcrumb: isIt ? "Blockchain e Web3" : "Blockchain & Web3",
       title: isIt
         ? "Blockchain per i processi in cui serve una prova verificabile."
         : "Blockchain for processes that need verifiable proof.",
@@ -90,11 +91,11 @@ export default function Web3Page() {
           },
           {
             heading: "Cosa facciamo",
-            body: "Lavoriamo su notarizzazione, tracciabilità di eventi, identità digitale e controllo degli accessi, e integriamo wallet e pagamenti in criptovaluta.\n\nPer ogni progetto definiamo cosa va registrato on-chain e cosa resta fuori, quale rete usare, quanto costerà ogni transazione e come il sistema si collega a quelli che avete già.\n\nFormiamo anche il vostro team, in modo che sappia leggere e verificare le prove registrate e gestire i casi particolari.",
+            body: "Lavoriamo su notarizzazione, tracciabilità di eventi, identità digitale e controllo degli accessi, e integriamo wallet e pagamenti in criptovaluta.\n\nPer ogni progetto definiamo cosa va registrato on-chain e cosa resta fuori, quale rete usare, quanto costerà ogni transazione e come il sistema si collega a quelli che avete già.\n\nFormiamo anche il vostro team, in modo che sappia leggere e verificare le prove registrate e gestire i casi particolari. Alla consegna trovate documentazione tecnica, monitoraggio e un piano di manutenzione.",
           },
           {
             heading: "Come valutiamo un progetto",
-            body: "Prima di sviluppare verifichiamo se esiste un obbligo legale o di audit, quanti soggetti sono coinvolti, quante registrazioni servono ogni giorno, quale costo per transazione è accettabile e quali dati devono restare privati.\n\nAlla consegna trovate documentazione tecnica, monitoraggio e un piano di manutenzione.",
+            body: "Prima di sviluppare verifichiamo se esiste un obbligo legale o di audit, quanti soggetti sono coinvolti, quante registrazioni servono ogni giorno, quale costo per transazione è accettabile e quali dati devono restare privati.",
           },
         ]
       : [
@@ -104,11 +105,11 @@ export default function Web3Page() {
           },
           {
             heading: "What we do",
-            body: "We work on notarization, event traceability, digital identity and access control, and we integrate wallets and crypto payments.\n\nFor each project we define what goes on-chain and what stays off it, which network to use, what each transaction will cost and how the system connects to the ones you already have.\n\nWe also train your team, so that they can read and verify the recorded proofs and handle edge cases.",
+            body: "We work on notarization, event traceability, digital identity and access control, and we integrate wallets and crypto payments.\n\nFor each project we define what goes on-chain and what stays off it, which network to use, what each transaction will cost and how the system connects to the ones you already have.\n\nWe also train your team, so that they can read and verify the recorded proofs and handle edge cases. At handover you get technical documentation, monitoring and a maintenance plan.",
           },
           {
             heading: "How we assess a project",
-            body: "Before building we check whether there is a legal or audit requirement, how many parties are involved, how many records are written each day, what cost per transaction is acceptable and which data must stay private.\n\nAt handover you get technical documentation, monitoring and a maintenance plan.",
+            body: "Before building we check whether there is a legal or audit requirement, how many parties are involved, how many records are written each day, what cost per transaction is acceptable and which data must stay private.",
           },
         ],
     useCases: {
@@ -133,7 +134,7 @@ export default function Web3Page() {
             {
               title: "Audit e conformità",
               description:
-                "Registro non modificabile delle operazioni per audit, conformità e verifiche esterne.",
+                "Registro delle operazioni in cui ogni modifica è rilevabile, per audit e verifiche esterne.",
             },
             {
               title: "Identità digitale",
@@ -165,7 +166,7 @@ export default function Web3Page() {
             {
               title: "Audit & compliance",
               description:
-                "A tamper-proof log of operations for audits, compliance and external checks.",
+                "A log of operations in which any change can be detected, for audits and external checks.",
             },
             {
               title: "Digital identity",
@@ -186,7 +187,7 @@ export default function Web3Page() {
             {
               number: "01",
               title: "Valutazione",
-              desc: "Verifichiamo se la blockchain serve al vostro caso e, se non serve, proponiamo un'alternativa.",
+              desc: "Verifichiamo requisiti, soggetti coinvolti e costi per transazione.",
               deliverable: "Analisi di fattibilità",
             },
             {
@@ -212,7 +213,7 @@ export default function Web3Page() {
             {
               number: "01",
               title: "Assessment",
-              desc: "We check whether blockchain fits your case and, if it does not, propose an alternative.",
+              desc: "We check requirements, parties involved and cost per transaction.",
               deliverable: "Feasibility analysis",
             },
             {
@@ -245,7 +246,7 @@ export default function Web3Page() {
       items: isIt
         ? [
             {
-              title: "La mia azienda ha bisogno della blockchain?",
+              title: "La nostra azienda ha bisogno della blockchain?",
               content:
                 "Spesso non serve: la blockchain ha senso quando servono tracciabilità, notarizzazione o verificabilità da parte di terzi, e se il problema si risolve con un database tradizionale ve lo diciamo subito.",
             },
@@ -260,19 +261,19 @@ export default function Web3Page() {
                 "Scegliamo la rete in base al caso: Ethereum quando conta la massima sicurezza, Polygon o Arbitrum per contenere i costi, reti private quando i dati sono sensibili, e vi spieghiamo sempre il motivo della scelta.",
             },
             {
-              title: "I miei clienti devono avere un wallet crypto?",
+              title: "I nostri clienti devono avere un wallet crypto?",
               content:
                 "Non necessariamente, perché possiamo nascondere la parte blockchain dietro un'interfaccia tradizionale e i vostri clienti usano il sistema senza dover gestire un wallet.",
             },
             {
               title: "È sicuro?",
               content:
-                "La sicurezza dipende soprattutto da come viene scritto il codice degli smart contract e da come vengono custodite le chiavi, per questo sottoponiamo il codice a revisione prima del rilascio.",
+                "La sicurezza dipende soprattutto da come viene scritto il codice degli smart contract e da come vengono custodite le chiavi, per questo ne teniamo conto fin dalla progettazione e, per i contratti più delicati, si può prevedere un audit esterno.",
             },
           ]
         : [
             {
-              title: "Does my business need blockchain?",
+              title: "Does our business need blockchain?",
               content:
                 "Often it does not: blockchain makes sense when you need traceability, notarization or third-party verifiability, and if a traditional database solves the problem we tell you straight away.",
             },
@@ -287,14 +288,14 @@ export default function Web3Page() {
                 "We choose the network for the case: Ethereum when security matters most, Polygon or Arbitrum to keep costs down, private networks for sensitive data, and we always explain why.",
             },
             {
-              title: "Do my clients need a crypto wallet?",
+              title: "Do our customers need a crypto wallet?",
               content:
-                "Not necessarily, because we can hide the blockchain layer behind a conventional interface, so your clients use the system without having to manage a wallet.",
+                "Not necessarily, because we can hide the blockchain layer behind a conventional interface, so your customers use the system without having to manage a wallet.",
             },
             {
               title: "Is it secure?",
               content:
-                "Security depends mostly on how the smart contract code is written and how keys are stored, so we review the code before release.",
+                "Security depends mostly on how the smart contract code is written and how keys are stored, so we take both into account from the design stage and, for the most sensitive contracts, an external audit can be planned.",
             },
           ],
     },
@@ -303,9 +304,9 @@ export default function Web3Page() {
         ? "Valutiamo insieme il vostro caso."
         : "Let's look at your use case.",
       subtitle: isIt
-        ? "In 20 minuti capiamo se la blockchain risolve il vostro problema o se esiste una strada più semplice."
-        : "In 20 minutes we work out whether blockchain solves your problem or whether there is a simpler route.",
-      buttonText: isIt ? "Prenota una call gratuita" : "Book a free call",
+        ? "In 20 minuti capiamo se la blockchain risolve il vostro problema."
+        : "In 20 minutes we work out whether blockchain solves your problem.",
+      buttonText: isIt ? "Prenotate una call gratuita" : "Book a free call",
     },
   };
 

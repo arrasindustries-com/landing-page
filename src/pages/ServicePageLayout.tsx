@@ -205,11 +205,11 @@ export default function ServicePageLayout({
             <h2 className="max-w-2xl text-[2.1rem] leading-[1.12] md:text-[3rem] md:leading-[1.1]">
               {isIt ? (
                 <>
-                  Settori e casi in cui <span className="hl">lo applichiamo.</span>
+                  Esempi di settori e <span className="hl">casi d'uso.</span>
                 </>
               ) : (
                 <>
-                  Sectors and cases where <span className="hl">we apply it.</span>
+                  Example sectors and <span className="hl">use cases.</span>
                 </>
               )}
             </h2>

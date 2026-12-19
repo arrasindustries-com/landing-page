@@ -45,6 +45,16 @@ export function StickyHeader({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
+  // While the mobile menu is open the page behind it does not scroll.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
   const handleContactClick = (fromMobile = false) => {
     if (fromMobile) {
       setMobileOpen(false);
@@ -89,8 +99,10 @@ export function StickyHeader({
         : "text-[var(--text-muted)] hover:text-[var(--text)]",
     ].join(" ");
 
+  // The ::before layer extends the tap area to 44px without changing the
+  // visible 36px box; the 8px gap between buttons keeps the areas apart.
   const iconBtn =
-    "inline-flex h-9 items-center justify-center gap-1.5 border border-[var(--border)] px-2.5 text-[var(--text-muted)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:text-[var(--text)]";
+    "relative before:absolute before:-inset-1 inline-flex h-9 items-center justify-center gap-1.5 border border-[var(--border)] px-2.5 text-[var(--text-muted)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:text-[var(--text)]";
 
   const solid = scrolled || mobileOpen;
 

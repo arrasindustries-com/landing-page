@@ -36,7 +36,7 @@ export default function AboutPage() {
           image: "/images/team/alessandro-800.webp",
           imagePosition: "center 18%",
           description:
-            "Ha una laurea in Ingegneria Informatica e una laurea magistrale in Cybersecurity, e si occupa della sicurezza delle applicazioni e delle infrastrutture: individua i punti di attacco e definisce le misure di protezione nei progetti.",
+            "Ha una laurea triennale in Ingegneria Informatica e una laurea magistrale in Cybersecurity, e si occupa della sicurezza delle applicazioni e delle infrastrutture: individua i punti di attacco e definisce le misure di protezione nei progetti.",
         },
         {
           name: "Stefano Leto",
@@ -44,7 +44,7 @@ export default function AboutPage() {
           image: "/images/team/ste-800.webp",
           imagePosition: "center 18%",
           description:
-            "Ha una laurea in Ingegneria Informatica e una laurea magistrale in Cybersecurity. Sviluppa il back end e il front end delle applicazioni web, le integrazioni tra i moduli e l'infrastruttura blockchain dei progetti web3, e ne cura la manutenzione.",
+            "Ha una laurea triennale in Ingegneria Informatica e una laurea magistrale in Cybersecurity. Sviluppa il back end e il front end delle applicazioni web, le integrazioni tra i moduli e l'infrastruttura blockchain dei progetti web3, e ne cura la manutenzione.",
         },
       ]
     : [
@@ -216,8 +216,8 @@ export default function AboutPage() {
           }
           description={
             isIt
-              ? "Siamo tre ingegneri e sviluppiamo gestionali, siti web e integrazioni blockchain, che seguiamo anche dopo il rilascio."
-              : "We are three engineers and we build management software, websites and blockchain integrations, which we keep supporting after release."
+              ? "Siamo tre ingegneri: sviluppiamo gestionali, siti web e integrazioni blockchain e seguiamo ogni progetto anche dopo il rilascio."
+              : "We are three engineers: we build management software, websites and blockchain integrations, and support every project after release."
           }
         />
 
