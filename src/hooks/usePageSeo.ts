@@ -34,7 +34,13 @@ function siteWideNodes(): JsonLdNode[] {
       url: `${SITE_ORIGIN}/`,
       logo: `${SITE_ORIGIN}${SITE.logoPath}`,
       email: SITE.email,
-      telephone: SITE.phoneDisplay,
+      telephone: SITE.phoneE164,
+      contactPoint: {
+        "@type": "ContactPoint",
+        ...SITE.contactPoint,
+        email: SITE.email,
+        telephone: SITE.phoneE164,
+      },
     },
     {
       "@type": "WebSite",
