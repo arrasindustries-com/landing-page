@@ -22,9 +22,9 @@ export default function SupportPage() {
     titleIt: "Sostieni la ricerca | Arras Industries",
     titleEn: "Support research | Arras Industries",
     descriptionIt:
-      "Donazioni personali a sostegno della ricerca di Silvio Meneguzzo su blockchain e DLT: articoli scientifici, codice open source e demo pubbliche.",
+      "Donazioni a sostegno della ricerca aperta su blockchain e DLT: articoli scientifici, codice open source e demo pubbliche.",
     descriptionEn:
-      "Personal donations supporting Silvio Meneguzzo's research on blockchain and DLT: scientific papers, open-source code and public demos.",
+      "Donations supporting open research on blockchain and DLT: scientific papers, open-source code and public demos.",
     keywordsIt: [
       "ricerca blockchain open source",
       "donazioni ricerca DLT",
@@ -85,11 +85,6 @@ export default function SupportPage() {
                 </>
               )
             }
-            description={
-              isItalian
-                ? "Questa pagina non riguarda i servizi dello studio. Silvio Meneguzzo, che ne è il tech lead, fa ricerca su blockchain e DLT e ne pubblica i risultati in forma aperta; le donazioni sostengono questo lavoro."
-                : "This page is not about the studio's services. Silvio Meneguzzo, its tech lead, does research on blockchain and DLT and publishes the results openly; donations support this work."
-            }
           />
         </div>
       </section>
@@ -124,8 +119,8 @@ export default function SupportPage() {
             <div className="mt-8 space-y-5 text-[15px] leading-7 text-[var(--text-muted)]">
               <p>
                 {isItalian
-                  ? "Le donazioni vanno a Silvio Meneguzzo come persona e non ad Arras Industries: per questo il conto PayPal e gli indirizzi dei wallet sono personali."
-                  : "Donations go to Silvio Meneguzzo personally and not to Arras Industries, which is why the PayPal account and the wallet addresses are personal."}
+                  ? "Le donazioni vanno al conto di Arras Industries e sono destinate all'attività di ricerca, non alle singole persone del team."
+                  : "Donations go to the Arras Industries account and are meant for the research work, not for individual members of the team."}
               </p>
               <p>
                 {isItalian

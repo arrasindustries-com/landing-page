@@ -116,7 +116,7 @@ const pages = [
     title: "Sostieni la ricerca | Arras Industries",
     h1: "Sostenete la ricerca aperta su blockchain e DLT",
     description:
-      "Donazioni personali a sostegno della ricerca di Silvio Meneguzzo su blockchain e DLT: articoli scientifici, codice open source e demo pubbliche.",
+      "Donazioni a sostegno della ricerca aperta su blockchain e DLT: articoli scientifici, codice open source e demo pubbliche.",
     keywords:
       "ricerca blockchain open source, donazioni ricerca DLT, Silvio Meneguzzo",
     ogImage: DEFAULT_OG_IMAGE,
