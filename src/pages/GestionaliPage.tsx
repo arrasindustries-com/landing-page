@@ -139,7 +139,7 @@ export default function GestionaliPage() {
             {
               title: "Artigiani e produttori",
               description:
-                "Gestione commesse, preventivi, stato avanzamento lavori e contabilità semplificata.",
+                "Gestione commesse, preventivi e stato avanzamento lavori.",
             },
             {
               title: "Servizi e consulenza",
@@ -171,7 +171,7 @@ export default function GestionaliPage() {
             {
               title: "Artisans & manufacturers",
               description:
-                "Job management, quotes, work progress tracking and simplified accounting.",
+                "Job management, quotes and work progress tracking.",
             },
             {
               title: "Services & consulting",
@@ -253,7 +253,7 @@ export default function GestionaliPage() {
             {
               title: "Si può collegare al POS o all'ERP che usiamo già?",
               content:
-                "Sì, se il POS o l'ERP mettono a disposizione un'API. Lo stesso vale per i sistemi di fatturazione, le email e i calendari che usate già.",
+                "Di solito sì, se il POS o l'ERP mettono a disposizione un'API, e lo verifichiamo durante l'analisi. Lo stesso vale per i sistemi di fatturazione, le email e i calendari che usate già.",
             },
             {
               title: "Quanto tempo serve per avere il gestionale funzionante?",
@@ -280,7 +280,7 @@ export default function GestionaliPage() {
             {
               title: "Can it connect to the POS or ERP we already use?",
               content:
-                "Yes, as long as the POS or ERP offers an API. The same goes for the invoicing systems, email and calendars you already use.",
+                "Usually yes, as long as the POS or ERP offers an API, and we check this during the analysis. The same goes for the invoicing systems, email and calendars you already use.",
             },
             {
               title: "How long until the software is ready?",

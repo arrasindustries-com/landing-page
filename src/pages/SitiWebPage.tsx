@@ -260,7 +260,7 @@ export default function SitiWebPage() {
             {
               title: "Include anche hosting e dominio?",
               content:
-                "Vi aiutiamo a sceglierli e a configurarli, e hosting e dominio restano intestati a voi, senza vincoli con noi.",
+                "Possiamo aiutarvi a sceglierli e a configurarli; come gestirli lo concordiamo nel preventivo.",
             },
           ]
         : [
@@ -287,7 +287,7 @@ export default function SitiWebPage() {
             {
               title: "Does it include hosting and domain?",
               content:
-                "We help you choose and set them up, and hosting and domain stay in your name, with no ties to us.",
+                "We can help you choose and set them up; how they are managed is agreed in the quote.",
             },
           ],
     },

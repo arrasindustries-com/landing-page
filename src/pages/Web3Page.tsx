@@ -268,7 +268,7 @@ export default function Web3Page() {
             {
               title: "È sicuro?",
               content:
-                "La sicurezza dipende soprattutto da come viene scritto il codice degli smart contract e da come vengono custodite le chiavi, per questo sottoponiamo il codice a revisione prima del rilascio.",
+                "La sicurezza dipende soprattutto da come viene scritto il codice degli smart contract e da come vengono custodite le chiavi, per questo ne teniamo conto fin dalla progettazione e, per i contratti più delicati, si può prevedere un audit esterno.",
             },
           ]
         : [
@@ -295,7 +295,7 @@ export default function Web3Page() {
             {
               title: "Is it secure?",
               content:
-                "Security depends mostly on how the smart contract code is written and how keys are stored, so we review the code before release.",
+                "Security depends mostly on how the smart contract code is written and how keys are stored, so we take both into account from the design stage and, for the most sensitive contracts, an external audit can be planned.",
             },
           ],
     },
