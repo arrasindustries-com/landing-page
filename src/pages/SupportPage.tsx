@@ -119,8 +119,8 @@ export default function SupportPage() {
             <div className="mt-8 space-y-5 text-[15px] leading-7 text-[var(--text-muted)]">
               <p>
                 {isItalian
-                  ? "Le donazioni sono destinate all'attività di ricerca e sono gestite da Silvio Meneguzzo, che la coordina; per questo il conto PayPal e i wallet sono intestati a lui e non ad Arras Industries."
-                  : "Donations are meant for the research work and are managed by Silvio Meneguzzo, who coordinates it; this is why the PayPal account and the wallets are in his name and not Arras Industries'."}
+                  ? "Le donazioni sono destinate all'attività di ricerca e sono gestite da Silvio Meneguzzo, che la coordina."
+                  : "Donations are meant for the research work and are managed by Silvio Meneguzzo, who coordinates it."}
               </p>
               <p>
                 {isItalian
