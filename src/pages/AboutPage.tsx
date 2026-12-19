@@ -28,7 +28,7 @@ export default function AboutPage() {
           image: "/images/team/silvio-800.webp",
           imagePosition: "center 22%",
           description:
-            "Ha un PhD in Computer Science nel Programma Nazionale su Blockchain e DLT, una laurea magistrale in ICT - Ingegneria delle Telecomunicazioni e una laurea triennale in Informatica. È il tech lead dello studio e si occupa di strategia di prodotto, architettura tecnica e priorità di sviluppo.",
+            "Ha un dottorato di ricerca in Blockchain e DLT, conseguito nel Programma Nazionale di Dottorato, una laurea magistrale in ICT - Ingegneria delle Telecomunicazioni e una laurea triennale in Informatica. È il tech lead dello studio e si occupa di strategia di prodotto, architettura tecnica e priorità di sviluppo.",
         },
         {
           name: "Alessandro Mozzato",
@@ -36,7 +36,7 @@ export default function AboutPage() {
           image: "/images/team/alessandro-800.webp",
           imagePosition: "center 18%",
           description:
-            "Ha una laurea in Ingegneria Informatica e una laurea magistrale in Cybersecurity, e si occupa della sicurezza delle applicazioni e delle infrastrutture: individua i punti di attacco e definisce le misure di protezione nei progetti.",
+            "Ha una laurea triennale in Ingegneria Informatica e una laurea magistrale in Cybersecurity, e si occupa della sicurezza delle applicazioni e delle infrastrutture: individua i punti di attacco e definisce le misure di protezione nei progetti.",
         },
         {
           name: "Stefano Leto",
@@ -44,7 +44,7 @@ export default function AboutPage() {
           image: "/images/team/ste-800.webp",
           imagePosition: "center 18%",
           description:
-            "Ha una laurea in Ingegneria Informatica e una laurea magistrale in Cybersecurity. Sviluppa il back end e il front end delle applicazioni web, le integrazioni tra i moduli e l'infrastruttura blockchain dei progetti web3, e ne cura la manutenzione.",
+            "Ha una laurea triennale in Ingegneria Informatica e una laurea magistrale in Cybersecurity. Sviluppa il back end e il front end delle applicazioni web, le integrazioni tra i moduli e l'infrastruttura blockchain dei progetti web3, e ne cura la manutenzione.",
         },
       ]
     : [
@@ -54,7 +54,7 @@ export default function AboutPage() {
           image: "/images/team/silvio-800.webp",
           imagePosition: "center 22%",
           description:
-            "He holds a PhD in Computer Science in the Italian National Program on Blockchain and DLT, an MSc in ICT - Telecommunications Engineering, and a BSc in Computer Science. He is the studio's tech lead and is responsible for product strategy, technical architecture and development priorities.",
+            "He holds a PhD from the Italian National PhD Program in Blockchain and DLT, an MSc in ICT - Telecommunications Engineering, and a BSc in Computer Science. He is the studio's tech lead and is responsible for product strategy, technical architecture and development priorities.",
         },
         {
           name: "Alessandro Mozzato",
@@ -216,8 +216,8 @@ export default function AboutPage() {
           }
           description={
             isIt
-              ? "Siamo tre ingegneri e sviluppiamo gestionali, siti web e integrazioni blockchain, che seguiamo anche dopo il rilascio."
-              : "We are three engineers and we build management software, websites and blockchain integrations, which we keep supporting after release."
+              ? "Siamo tre ingegneri: sviluppiamo gestionali, siti web e integrazioni blockchain e seguiamo ogni progetto anche dopo il rilascio."
+              : "We are three engineers: we build management software, websites and blockchain integrations, and support every project after release."
           }
         />
 

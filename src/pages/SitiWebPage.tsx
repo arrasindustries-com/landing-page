@@ -1,5 +1,6 @@
 import { MessageSquare } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SITE_ORIGIN } from "@/config/site";
 import ServicePageLayout, {
   type ServicePageContent,
 } from "./ServicePageLayout";
@@ -47,7 +48,7 @@ export default function SitiWebPage() {
       jsonLd: [
         {
           "@type": "Service",
-          "@id": "https://arrasindustries.com/siti-web#service",
+          "@id": `${SITE_ORIGIN}/siti-web#service`,
           name: isIt
             ? "Creazione Siti Web Professionali"
             : "Professional Website Development",
@@ -56,11 +57,11 @@ export default function SitiWebPage() {
             : "Professional website creation for businesses and SMBs with SEO, lead generation, and optimized performance.",
           provider: {
             "@type": "Organization",
-            "@id": "https://arrasindustries.com/#organization",
+            "@id": `${SITE_ORIGIN}/#organization`,
           },
           serviceType: isIt ? "Sviluppo siti web" : "Website development",
           areaServed: "IT",
-          url: "https://arrasindustries.com/siti-web",
+          url: `${SITE_ORIGIN}/siti-web`,
         },
       ],
     },
@@ -68,8 +69,8 @@ export default function SitiWebPage() {
       icon: <MessageSquare className="h-4 w-4" />,
       breadcrumb: isIt ? "Siti web" : "Websites",
       title: isIt
-        ? "Siti web pensati per farvi ricevere richieste di contatto e preventivi."
-        : "Websites designed to bring you contact requests and quote inquiries.",
+        ? "Siti web pensati per farvi ricevere contatti e richieste di preventivo."
+        : "Websites designed to bring you inquiries and quote requests.",
       subtitle: isIt
         ? "Realizziamo siti veloci, impostati per la SEO tecnica e con moduli di contatto e analytics già configurati."
         : "We build fast websites with technical SEO, contact forms and analytics already set up.",
@@ -84,11 +85,11 @@ export default function SitiWebPage() {
           },
           {
             heading: "Cosa ricevete",
-            body: "Ricevete un sito che funziona su telefono e computer, con meta tag, sitemap, dati strutturati e pagine dei servizi costruite attorno alle ricerche dei vostri clienti.\n\nModuli di contatto, analytics e tracciamento delle conversioni sono configurati prima della pubblicazione, e se fate campagne pubblicitarie aggiungiamo landing page dedicate.\n\nPrima di mettere il sito online verifichiamo i tempi di caricamento e i Core Web Vitals.",
+            body: "Un sito che funziona su telefono e computer, con meta tag, sitemap, dati strutturati e pagine dei servizi costruite attorno alle ricerche dei vostri clienti.\n\nModuli di contatto, analytics e tracciamento delle conversioni sono configurati prima della pubblicazione, e se fate campagne pubblicitarie aggiungiamo landing page dedicate.\n\nPrima di mettere il sito online verifichiamo i tempi di caricamento e i Core Web Vitals.",
           },
           {
             heading: "Come capiamo se funziona",
-            body: "Teniamo sotto controllo pochi numeri, cioè le visite da Google sulle ricerche che vi interessano, le richieste ricevute e la qualità dei contatti.\n\nConfrontiamo questi numeri prima e dopo la pubblicazione, su periodi simili, per decidere dove intervenire.",
+            body: "Teniamo sotto controllo tre numeri: le visite da Google sulle ricerche che vi interessano, le richieste ricevute e la qualità dei contatti.\n\nConfrontiamo questi numeri prima e dopo la pubblicazione, su periodi simili, per decidere dove intervenire.",
           },
         ]
       : [
@@ -98,11 +99,11 @@ export default function SitiWebPage() {
           },
           {
             heading: "What you get",
-            body: "You get a site that works on phone and desktop, with metadata, sitemap, structured data and service pages built around what your customers search for.\n\nContact forms, analytics and conversion tracking are set up before launch, and if you run ad campaigns we add dedicated landing pages.\n\nBefore the site goes live we check loading times and Core Web Vitals.",
+            body: "A site that works on phone and desktop, with meta tags, sitemap, structured data and service pages built around what your customers search for.\n\nContact forms, analytics and conversion tracking are set up before launch, and if you run ad campaigns we add dedicated landing pages.\n\nBefore the site goes live we check loading times and Core Web Vitals.",
           },
           {
             heading: "How we know it works",
-            body: "We keep an eye on a few numbers, namely Google traffic on the searches that matter to you, the inquiries received and the quality of the leads.\n\nWe compare these numbers before and after launch, over similar periods, to decide where to make changes.",
+            body: "We track three numbers: Google traffic on the searches that matter to you, the inquiries received and the quality of the leads.\n\nWe compare these numbers before and after launch, over similar periods, to decide where to make changes.",
           },
         ],
     useCases: {
@@ -180,7 +181,7 @@ export default function SitiWebPage() {
             {
               number: "01",
               title: "Analisi",
-              desc: "Capiamo a chi vi rivolgete, cosa cercano su Google e cosa deve portare il sito: preventivi, prenotazioni o contatti.",
+              desc: "Definiamo gli obiettivi del sito e la struttura delle pagine.",
               deliverable: "Struttura delle pagine e preventivo",
             },
             {
@@ -197,7 +198,7 @@ export default function SitiWebPage() {
             },
             {
               number: "04",
-              title: "Cura nel tempo",
+              title: "Assistenza",
               desc: "Aggiorniamo contenuti e pagine e guardiamo i dati per capire cosa migliorare.",
               deliverable: "Aggiornamenti e assistenza",
             },
@@ -206,7 +207,7 @@ export default function SitiWebPage() {
             {
               number: "01",
               title: "Analysis",
-              desc: "We work out who you are talking to, what they search for on Google and what the site should bring in: quotes, bookings or inquiries.",
+              desc: "We set the site's goals and the page structure.",
               deliverable: "Page structure and quote",
             },
             {
@@ -223,7 +224,7 @@ export default function SitiWebPage() {
             },
             {
               number: "04",
-              title: "Ongoing care",
+              title: "Support",
               desc: "We update content and pages and look at the data to see what to improve.",
               deliverable: "Updates and support",
             },
@@ -244,17 +245,17 @@ export default function SitiWebPage() {
             {
               title: "Il sito sarà ottimizzato per Google?",
               content:
-                "Sì, ogni sito comprende la SEO tecnica e on-page, quindi struttura semantica, meta tag, sitemap, tempi di caricamento ridotti e testi scritti attorno alle ricerche del vostro settore.",
+                "Sì, ogni sito comprende la SEO tecnica e on-page: struttura semantica, meta tag, sitemap, caricamento rapido e testi scritti attorno alle ricerche del vostro settore.",
             },
             {
-              title: "Posso aggiornare i contenuti da solo?",
+              title: "Possiamo aggiornare i contenuti in autonomia?",
               content:
-                "Sì, costruiamo siti con sezioni modificabili e vi diamo formazione e documentazione per aggiornare testi e immagini in autonomia.",
+                "Sì, costruiamo siti con sezioni modificabili e vi diamo formazione e documentazione per aggiornare testi e immagini da soli.",
             },
             {
               title: "Quanto tempo serve per il lancio?",
               content:
-                "Di solito servono 3-5 settimane, cioè una settimana di analisi e 2-4 settimane di design e sviluppo, mentre per un semplice sito vetrina i tempi sono più brevi.",
+                "Di solito servono 3-5 settimane: una di analisi e 2-4 di design e sviluppo. Un semplice sito vetrina richiede meno tempo.",
             },
             {
               title: "Include anche hosting e dominio?",
@@ -271,17 +272,17 @@ export default function SitiWebPage() {
             {
               title: "Will the site be optimized for Google?",
               content:
-                "Yes, every site includes technical and on-page SEO, which covers semantic structure, meta tags, sitemap, fast loading and copy written around the searches in your sector.",
+                "Yes, every site includes technical and on-page SEO: semantic structure, meta tags, sitemap, fast loading and copy written around the searches in your sector.",
             },
             {
-              title: "Can I update content myself?",
+              title: "Can we update the content ourselves?",
               content:
                 "Yes, we build sites with editable sections and give you training and documentation so you can update text and images on your own.",
             },
             {
               title: "How long until launch?",
               content:
-                "It usually takes 3-5 weeks, with one week of analysis and 2-4 weeks of design and development, while a simple showcase site takes less time.",
+                "It usually takes 3-5 weeks: one of analysis and 2-4 of design and development. A simple showcase site takes less time.",
             },
             {
               title: "Does it include hosting and domain?",
@@ -293,9 +294,9 @@ export default function SitiWebPage() {
     cta: {
       title: isIt ? "Progettiamo il vostro sito." : "Let's plan your website.",
       subtitle: isIt
-        ? "In una breve call capiamo a chi vi rivolgete, cosa deve fare il sito e in che tempi vi serve."
-        : "In a short call we find out who you are talking to, what the site needs to do and when you need it.",
-      buttonText: isIt ? "Prenota una call gratuita" : "Book a free call",
+        ? "In 20 minuti capiamo cosa vi serve e in che tempi."
+        : "In 20 minutes we work out what you need and by when.",
+      buttonText: isIt ? "Prenotate una call gratuita" : "Book a free call",
     },
   };
 

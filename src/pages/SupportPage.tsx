@@ -9,8 +9,8 @@ export default function SupportPage() {
   const isItalian = language === "it";
 
   usePageSeo({
-    titleIt: "Supporto | Arras Industries",
-    titleEn: "Support | Arras Industries",
+    titleIt: "Donazioni | Arras Industries",
+    titleEn: "Donate | Arras Industries",
     descriptionIt:
       "Se il nostro lavoro open source e di ricerca vi è utile, potete sostenerlo con una donazione in criptovaluta o via PayPal.",
     descriptionEn:
@@ -37,7 +37,7 @@ export default function SupportPage() {
             title={
               isItalian ? (
                 <>
-                  Sostieni la nostra <span className="hl">ricerca.</span>
+                  Sostenete la nostra <span className="hl">ricerca.</span>
                 </>
               ) : (
                 <>

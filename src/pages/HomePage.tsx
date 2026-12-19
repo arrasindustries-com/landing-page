@@ -9,7 +9,7 @@ import { SupportSection } from "@/components/SupportUs";
 import { Index, Marquee, MotionToggle, PageHero, SectionHeading, reveal } from "@/components/Ui";
 import { FrameCrossfade } from "@/components/Visual/FrameCrossfade";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { SITE_ORIGIN } from "@/config/site";
+import { SITE, SITE_ORIGIN } from "@/config/site";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { projects } from "@/lib/projects";
 import { publications } from "@/lib/publications";
@@ -53,9 +53,9 @@ export default function HomePage() {
     titleIt: "Arras Industries | Software gestionali, siti web e web3",
     titleEn: "Arras Industries | Management Software, Websites, Web3",
     descriptionIt:
-      "Arras Industries è uno studio di ingegneria software che sviluppa gestionali su misura, siti web e integrazioni blockchain per PMI, seguendo ogni progetto dall'analisi al rilascio.",
+      "Arras Industries è uno studio di ingegneria software che sviluppa gestionali su misura, siti web e integrazioni blockchain per PMI, e segue ogni progetto dall'analisi all'assistenza dopo il rilascio.",
     descriptionEn:
-      "Arras Industries is a software engineering studio that builds custom management software, websites and blockchain integrations for SMBs, from analysis to release.",
+      "Arras Industries is a software engineering studio that builds custom management software, websites and blockchain integrations for SMBs, from analysis to support after release.",
     keywordsIt: [
       "software gestionale su misura",
       "sviluppo software per PMI",
@@ -110,15 +110,15 @@ export default function HomePage() {
         titleA: "Progettiamo e sviluppiamo il software che ",
         titleAccent: "fa lavorare meglio",
         titleB: " la vostra azienda.",
-        body: "Sviluppiamo gestionali su misura, siti web e integrazioni blockchain per aziende, e parlate direttamente con gli ingegneri che scrivono il codice.",
-        primary: "Prenota una call gratuita",
-        secondary: "Guarda i progetti",
+        body: "Realizziamo gestionali su misura, siti web e integrazioni blockchain per aziende.",
+        primary: "Prenotate una call gratuita",
+        secondary: "Guardate i progetti",
       }
     : {
         titleA: "We design and build the software that ",
         titleAccent: "makes your business",
         titleB: " run better.",
-        body: "We build custom management software, websites and blockchain integrations for companies, and you talk directly to the engineers who write the code.",
+        body: "We develop custom management software, websites and blockchain integrations for companies.",
         primary: "Book a free call",
         secondary: "See our work",
       };
@@ -178,7 +178,7 @@ export default function HomePage() {
           desc: "Non ci sono account manager: chi raccoglie le vostre richieste è la stessa persona che progetta e scrive il software.",
         },
         {
-          title: "Formazione e ricerca",
+          title: "Studi e ricerca",
           desc: "Il nostro tech lead ha un dottorato su blockchain e DLT, e le nostre pubblicazioni su riviste e conferenze sono elencate nel portfolio.",
         },
         {
@@ -192,7 +192,7 @@ export default function HomePage() {
           desc: "There are no account managers: the person who takes your requests is the one who designs and writes the software.",
         },
         {
-          title: "Education and research",
+          title: "Academic background and research",
           desc: "Our tech lead holds a PhD in blockchain and DLT, and our journal and conference papers are listed in the portfolio.",
         },
         {
@@ -308,11 +308,6 @@ export default function HomePage() {
                 </>
               )
             }
-            aside={
-              isItalian
-                ? "Ogni progetto passa per le stesse quattro fasi: analisi, prima versione, messa in produzione e assistenza."
-                : "Every project goes through the same four phases: analysis, first version, go-live and support."
-            }
           />
         </motion.div>
 
@@ -350,7 +345,7 @@ export default function HomePage() {
                     ))}
                   </ul>
                   <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-[var(--text)]">
-                    {isItalian ? "Scopri il servizio" : "Explore the service"}
+                    {isItalian ? "Dettagli del servizio" : "Explore the service"}
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>
                 </div>
@@ -377,8 +372,8 @@ export default function HomePage() {
             </h2>
             <p className="mt-6 max-w-md text-[15px] leading-7 text-[var(--text-muted)]">
               {isItalian
-                ? "Siamo tre ingegneri e seguiamo pochi progetti alla volta, dall'analisi all'assistenza dopo il rilascio."
-                : "We are three engineers and take on a few projects at a time, from analysis to support after release."}
+                ? "Siamo tre ingegneri e seguiamo pochi progetti alla volta."
+                : "We are three engineers and take on a few projects at a time."}
             </p>
             <div className="mt-8 flex items-center gap-5">
               <div className="flex -space-x-3">
@@ -399,7 +394,7 @@ export default function HomePage() {
                 className="group inline-flex items-center gap-2 text-sm font-medium text-[var(--text)]"
               >
                 <span className="border-b border-[var(--border-strong)] pb-0.5 transition-colors group-hover:border-[var(--accent-bright)]">
-                  {isItalian ? "Conosci il team" : "Meet the team"}
+                  {isItalian ? "Il nostro team" : "Meet the team"}
                 </span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
@@ -570,7 +565,7 @@ export default function HomePage() {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-soft)] transition-colors group-hover:text-[var(--accent)]" />
               </a>
               <a
-                href={`tel:${t.footer.phone.replace(/\s+/g, "")}`}
+                href={`tel:${SITE.phoneE164}`}
                 className="group flex items-center justify-between gap-4 border-b border-[var(--border)] py-5"
               >
                 <span>
@@ -644,8 +639,8 @@ export default function HomePage() {
             <div className="mt-8 flex flex-col gap-4 border-t border-[var(--border)] pt-7 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-xs text-xs leading-5 text-[var(--text-soft)]">
                 {isItalian
-                  ? "Il messaggio si apre su WhatsApp già compilato, e potete inviarlo quando volete."
-                  : "Your message opens in WhatsApp already filled in, and you can send it whenever you are ready."}
+                  ? "Il messaggio si apre in WhatsApp già compilato: potete rileggerlo prima di inviarlo."
+                  : "The message opens in WhatsApp already filled in, so you can check it before sending."}
               </p>
               <Button
                 size="lg"

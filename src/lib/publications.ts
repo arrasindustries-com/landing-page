@@ -44,7 +44,7 @@ export const publicationTypeLabels: Record<
 export const publications: Publication[] = [
   {
     title:
-      "Integrating a dlt-based data marketplace with idsa for a unified energy dataspace: Towards silo-free energy data exchange within gaia-x",
+      "Integrating a DLT-Based Data Marketplace with IDSA for a Unified Energy Dataspace: Towards Silo-Free Energy Data Exchange within GAIA-X",
     authors: [
       "Silvio Meneguzzo",
       "Alfredo Favenza",
@@ -59,7 +59,7 @@ export const publications: Publication[] = [
   },
   {
     title:
-      "Exploring the potential of energy data marketplaces: an approach based on the ocean protocol",
+      "Exploring the Potential of Energy Data Marketplaces: an Approach based on the Ocean Protocol",
     authors: [
       "Silvio Meneguzzo",
       "Alfredo Favenza",
