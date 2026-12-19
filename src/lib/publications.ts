@@ -277,15 +277,6 @@ export const publications: Publication[] = [
   },
   {
     title:
-      "Design and Implementation of a Cloud-based Test Executor of Microcontroller Algorithms",
-    authors: ["Silvio Meneguzzo"],
-    venue: "Master's thesis, University of Padova",
-    year: 2022,
-    type: "journal",
-    url: "https://hdl.handle.net/20.500.12608/9892",
-  },
-  {
-    title:
       "Blockchain or Not? An Auditable Decision Framework for Organisations",
     authors: [
       "Silvio Meneguzzo",
@@ -303,17 +294,17 @@ export const publications: Publication[] = [
     doi: "10.1145/3794786.3830760",
   },
   {
-    title:
-      "Evaluating DAO Sustainability and Longevity Through On-Chain Governance Metrics",
+    title: "Evaluating DAO Sustainability Through On-Chain Governance Metrics",
     authors: [
       "Silvio Meneguzzo",
       "Claudio Schifanella",
       "Valentina Gatteschi",
       "Giuseppe Destefanis",
     ],
-    venue: "arXiv preprint arXiv:2504.11341",
-    year: 2025,
-    type: "preprint",
-    url: "https://arxiv.org/abs/2504.11341",
+    venue: "Blockchain: Research and Applications (Elsevier), article 100575",
+    year: 2026,
+    type: "journal",
+    url: "https://doi.org/10.1016/j.bcra.2026.100575",
+    doi: "10.1016/j.bcra.2026.100575",
   },
 ];
