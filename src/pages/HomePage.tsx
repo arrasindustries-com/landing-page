@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Button, buttonVariants } from "@/components/Button/Button";
 import { Footer } from "@/components/Footer";
@@ -34,6 +34,8 @@ export default function HomePage() {
     objective: "",
   });
 
+  const [objectiveMissing, setObjectiveMissing] = useState(false);
+
   const setContactField = (
     field: "name" | "activity" | "contact" | "objective",
     value: string,
@@ -42,6 +44,20 @@ export default function HomePage() {
       ...prev,
       [field]: value,
     }));
+    if (field === "objective") setObjectiveMissing(false);
+  };
+
+  // WhatsApp opens only when the request says what is needed; otherwise the
+  // message field is marked and receives focus.
+  const submitContactForm = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (contactForm.objective.trim().length === 0) {
+      setObjectiveMissing(true);
+      const field = event.currentTarget.elements.namedItem("objective");
+      if (field instanceof HTMLElement) field.focus();
+      return;
+    }
+    openWhatsApp(contactForm, language);
   };
 
   const siteOrigin = SITE_ORIGIN;
@@ -540,7 +556,7 @@ export default function HomePage() {
       {/* ───────────────────────── Contact ───────────────────────── */}
       <section id="contatto" className="border-t border-[var(--border)] bg-[var(--surface)]">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <motion.div {...reveal} className="flex flex-col">
+          <motion.div {...reveal} className="flex min-w-0 flex-col">
             <h2 className="text-[2.1rem] leading-[1.12] md:text-[3.1rem] md:leading-[1.1]">
               {t.contact.title}
             </h2>
@@ -595,60 +611,73 @@ export default function HomePage() {
 
           <motion.div
             {...reveal}
-            className="border border-[var(--border)] bg-[var(--surface-strong)] p-6 shadow-[var(--shadow)] md:p-9"
+            className="min-w-0 border border-[var(--border)] bg-[var(--surface-strong)] p-6 shadow-[var(--shadow)] md:p-9"
           >
-            <div className="grid gap-5 md:grid-cols-2">
-              <InputLike
-                label={t.contact.formLabels.name}
-                name="name"
-                autoComplete="name"
-                placeholder={t.contact.formPlaceholders.name}
-                value={contactForm.name}
-                onChange={(value) => setContactField("name", value)}
-              />
-              <InputLike
-                label={t.contact.formLabels.contact}
-                name="contact"
-                placeholder={t.contact.formPlaceholders.contact}
-                value={contactForm.contact}
-                onChange={(value) => setContactField("contact", value)}
-              />
-              <div className="md:col-span-2">
+            {/* Enter in a single-line field does not send the request, as
+                before: only the button does. */}
+            <form
+              noValidate
+              onSubmit={submitContactForm}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && event.target instanceof HTMLInputElement) {
+                  event.preventDefault();
+                }
+              }}
+            >
+              <div className="grid gap-5 md:grid-cols-2">
                 <InputLike
-                  label={t.contact.formLabels.activity}
-                  name="activity"
-                  autoComplete="organization"
-                  placeholder={t.contact.formPlaceholders.activity}
-                  value={contactForm.activity}
-                  onChange={(value) => setContactField("activity", value)}
+                  label={t.contact.formLabels.name}
+                  name="name"
+                  autoComplete="name"
+                  placeholder={t.contact.formPlaceholders.name}
+                  value={contactForm.name}
+                  onChange={(value) => setContactField("name", value)}
                 />
-              </div>
-              <div className="md:col-span-2">
                 <InputLike
-                  label={t.contact.formLabels.objective}
-                  name="objective"
-                  placeholder={t.contact.formPlaceholders.objective}
-                  value={contactForm.objective}
-                  onChange={(value) => setContactField("objective", value)}
-                  tall
+                  label={t.contact.formLabels.contact}
+                  name="contact"
+                  placeholder={t.contact.formPlaceholders.contact}
+                  value={contactForm.contact}
+                  onChange={(value) => setContactField("contact", value)}
                 />
+                <div className="md:col-span-2">
+                  <InputLike
+                    label={t.contact.formLabels.activity}
+                    name="activity"
+                    autoComplete="organization"
+                    placeholder={t.contact.formPlaceholders.activity}
+                    value={contactForm.activity}
+                    onChange={(value) => setContactField("activity", value)}
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <InputLike
+                    label={t.contact.formLabels.objective}
+                    name="objective"
+                    placeholder={t.contact.formPlaceholders.objective}
+                    value={contactForm.objective}
+                    onChange={(value) => setContactField("objective", value)}
+                    error={objectiveMissing ? t.contact.objectiveRequired : undefined}
+                    tall
+                  />
+                </div>
               </div>
-            </div>
 
-            <div className="mt-8 flex flex-col gap-4 border-t border-[var(--border)] pt-7 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-xs text-xs leading-5 text-[var(--text-soft)]">
-                {isItalian
-                  ? "Il messaggio si apre in WhatsApp già compilato: potete rileggerlo prima di inviarlo."
-                  : "The message opens in WhatsApp already filled in, so you can check it before sending."}
-              </p>
-              <Button
-                size="lg"
-                className="w-full sm:w-auto"
-                onClick={() => openWhatsApp(contactForm, language)}
-              >
-                {t.contact.evaluate} <ArrowRight className="h-4 w-4" />
-              </Button>
-            </div>
+              <div className="mt-8 flex flex-col gap-4 border-t border-[var(--border)] pt-7 sm:flex-row sm:items-center sm:justify-between">
+                <p className="max-w-xs text-xs leading-5 text-[var(--text-soft)]">
+                  {isItalian
+                    ? "Il messaggio si apre in WhatsApp già compilato: potete rileggerlo prima di inviarlo."
+                    : "The message opens in WhatsApp already filled in, so you can check it before sending."}
+                </p>
+                <Button
+                  size="lg"
+                  className="w-full max-[359px]:px-4 max-[359px]:text-[15px] sm:w-auto"
+                  type="submit"
+                >
+                  {t.contact.evaluate} <ArrowRight className="h-4 w-4" />
+                </Button>
+              </div>
+            </form>
           </motion.div>
         </div>
       </section>

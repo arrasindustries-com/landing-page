@@ -98,6 +98,7 @@ export const translations = {
           "Per esempio: oggi gestiamo ordini e magazzino su Excel e vorremmo un gestionale collegato al sito",
       },
       evaluate: "Continuate su WhatsApp",
+      objectiveRequired: "Scriveteci in due righe di cosa avete bisogno.",
     },
     footer: {
       description:
@@ -131,6 +132,8 @@ export const translations = {
         txFailed: "La transazione è stata annullata o non è andata a buon fine.",
         networkAdd: "Non è stato possibile aggiungere la rete selezionata.",
         networkSwitch: "Il cambio di rete è stato annullato.",
+        networkMismatch:
+          "Il wallet è su una rete diversa da quella selezionata. Cambiate rete nel wallet e riprovate.",
         paypalConfig: "Le donazioni via PayPal non sono disponibili al momento.",
         paypalRedirect:
           "PayPal si è aperto in una nuova scheda, dove potete completare il pagamento.",
@@ -229,6 +232,7 @@ export const translations = {
           "For example: we track orders and stock in spreadsheets and would like software connected to our website",
       },
       evaluate: "Continue on WhatsApp",
+      objectiveRequired: "Tell us in a couple of lines what you need.",
     },
     footer: {
       description:
@@ -262,6 +266,8 @@ export const translations = {
         txFailed: "The transaction was canceled or did not go through.",
         networkAdd: "The selected network could not be added.",
         networkSwitch: "The network switch was canceled.",
+        networkMismatch:
+          "Your wallet is on a different network from the one selected. Switch network in your wallet and try again.",
         paypalConfig: "PayPal donations are not available at the moment.",
         paypalRedirect:
           "PayPal opened in a new tab, where you can complete the payment.",
