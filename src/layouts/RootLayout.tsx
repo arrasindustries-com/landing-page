@@ -4,6 +4,28 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/useTheme";
 import { StickyHeader } from "@/components/Mobile/StickyHeader";
 import { scrollToId } from "@/lib/utils";
+import { Button } from "@/components/Button/Button";
+import { RouteErrorBoundary } from "./RouteErrorBoundary";
+
+/** Message shown when the page of the current route cannot be loaded. */
+function RouteError({ language }: { language: string }) {
+  const isItalian = language === "it";
+  return (
+    <section role="alert" className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32">
+      <h1 className="text-[2.1rem] leading-[1.12] md:text-[3.1rem] md:leading-[1.1]">
+        {isItalian ? "Non siamo riusciti a caricare la pagina." : "We could not load this page."}
+      </h1>
+      <p className="mt-6 max-w-md text-[15px] leading-7 text-[var(--text-muted)]">
+        {isItalian
+          ? "Di solito dipende dalla connessione o da un aggiornamento del sito. Ricaricate la pagina per riprovare."
+          : "This is usually a connection problem or a site update. Reload the page to try again."}
+      </p>
+      <Button type="button" className="mt-8" onClick={() => window.location.reload()}>
+        {isItalian ? "Ricaricate la pagina" : "Reload the page"}
+      </Button>
+    </section>
+  );
+}
 
 export function RootLayout() {
   const { t, language, toggleLanguage } = useLanguage();
@@ -42,7 +64,12 @@ export function RootLayout() {
         toggleTheme={toggleTheme}
       />
       <main id="main" tabIndex={-1} className="relative z-10 pt-[76px] outline-none">
-        <Outlet />
+        <RouteErrorBoundary
+          key={location.pathname}
+          fallback={<RouteError language={language} />}
+        >
+          <Outlet />
+        </RouteErrorBoundary>
       </main>
     </div>
   );
