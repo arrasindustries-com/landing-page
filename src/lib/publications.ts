@@ -20,7 +20,7 @@ export type Publication = {
   doi?: string;
 };
 
-// Render order of the type groups on the Publications tab.
+// Render order of the type groups in the publications list.
 export const publicationTypeOrder: PublicationType[] = [
   "journal",
   "conference",
@@ -308,3 +308,27 @@ export const publications: Publication[] = [
     doi: "10.1016/j.bcra.2026.100575",
   },
 ];
+
+/** The publications of one type, newest first. */
+export interface PublicationGroup {
+  type: PublicationType;
+  items: Publication[];
+}
+
+/**
+ * Groups a list of publications by type, in display order, newest first
+ * inside each group. Types with no publication are left out.
+ */
+export function groupPublications(list: Publication[]): PublicationGroup[] {
+  return publicationTypeOrder
+    .map((type) => ({
+      type,
+      items: list.filter((pub) => pub.type === type).sort((a, b) => b.year - a.year),
+    }))
+    .filter((group) => group.items.length > 0);
+}
+
+/** Address of a DOI at the resolver, for example "https://doi.org/10.1000/xyz". */
+export function doiUrl(doi: string): string {
+  return `https://doi.org/${doi}`;
+}

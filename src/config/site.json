@@ -10,21 +10,76 @@
     "availableLanguage": ["it", "en"]
   },
   "whatsappNumber": "393341168370",
+  "legal": {
+    "legalName": null,
+    "vatNumber": null,
+    "registeredOffice": null,
+    "githubUrl": null,
+    "linkedinUrl": null
+  },
+  "typefaces": ["Archivo", "Source Serif 4"],
   "logoPath": "/favicon-512.png",
-  "defaultOgImage": "/images/og/home.jpg",
+  "logos": {
+    "light": "/images/arras_loghi/arras-logo-light.svg",
+    "dark": "/images/arras_loghi/arras-logo-dark.svg"
+  },
+  "ogImageDir": "/images/og",
   "ogImageWidth": 1200,
   "ogImageHeight": 630,
-  "navigation": [
-    { "name": "Home", "path": "/" },
-    { "name": "Gestionali", "path": "/gestionali" },
-    { "name": "Siti web", "path": "/siti-web" },
-    { "name": "Web3", "path": "/web3" },
-    { "name": "Portfolio", "path": "/portfolio" },
-    { "name": "Chi siamo", "path": "/about" }
-  ],
   "donations": {
     "paypalFallbackUrl": "https://www.paypal.me/Arrasindustries",
+    "paypalCurrency": "EUR",
+    "paypalMaxAmount": 10000,
+    "defaultAmounts": { "paypal": "10", "wallet": "0.05" },
+    "walletDeepLinkBase": "https://metamask.app.link/dapp/",
     "evmAddress": "0x8B14a2d2F7f8FFD7152A9b9e9F5Ab2DAB51e6D3a",
+    "networks": [
+      {
+        "id": "ethereum",
+        "label": "Ethereum Mainnet",
+        "chainId": "0x1",
+        "chainName": "Ethereum Mainnet",
+        "rpcUrls": ["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org"],
+        "nativeCurrency": { "name": "Ether", "symbol": "ETH", "decimals": 18 },
+        "blockExplorerUrls": ["https://etherscan.io"]
+      },
+      {
+        "id": "optimism",
+        "label": "Optimism",
+        "chainId": "0xa",
+        "chainName": "Optimism",
+        "rpcUrls": ["https://mainnet.optimism.io"],
+        "nativeCurrency": { "name": "Ether", "symbol": "ETH", "decimals": 18 },
+        "blockExplorerUrls": ["https://optimistic.etherscan.io"]
+      },
+      {
+        "id": "base",
+        "label": "Base",
+        "chainId": "0x2105",
+        "chainName": "Base",
+        "rpcUrls": ["https://mainnet.base.org"],
+        "nativeCurrency": { "name": "Ether", "symbol": "ETH", "decimals": 18 },
+        "blockExplorerUrls": ["https://basescan.org"]
+      },
+      {
+        "id": "arbitrum",
+        "label": "Arbitrum One",
+        "chainId": "0xa4b1",
+        "chainName": "Arbitrum One",
+        "rpcUrls": ["https://arb1.arbitrum.io/rpc"],
+        "nativeCurrency": { "name": "Ether", "symbol": "ETH", "decimals": 18 },
+        "blockExplorerUrls": ["https://arbiscan.io"]
+      },
+      {
+        "id": "polygon",
+        "label": "Polygon",
+        "chainId": "0x89",
+        "chainName": "Polygon Mainnet",
+        "rpcUrls": ["https://polygon.drpc.org", "https://polygon-bor-rpc.publicnode.com"],
+        "nativeCurrency": { "name": "POL", "symbol": "POL", "decimals": 18 },
+        "blockExplorerUrls": ["https://polygonscan.com"]
+      }
+    ],
     "wallets": [
       { "label": "Ethereum", "address": "0x8B14a2d2F7f8FFD7152A9b9e9F5Ab2DAB51e6D3a" },
       { "label": "Bitcoin", "address": "bc1qehupc5fjlz6mgq93duthgal8zvxsj2jsrtt6nk" },

@@ -1,94 +1,127 @@
 @import "tailwindcss";
 
 /*
- * Typeface is self-hosted through @fontsource (imported in main.tsx):
- * IBM Plex Sans for headings, body text, labels and numbers, an engineering
- * grotesque that avoids the usual template faces. --font-mono is left to Tailwind's system stack and is used only
- * for technical strings such as wallet addresses.
+ * Two self-hosted variable families (imported in main.tsx through @fontsource):
+ * Archivo for structure (headings, navigation, buttons, labels, figures) and
+ * Source Serif 4 for running text. Archivo is loaded with its width axis:
+ * h1 and h2 are set at 108% to echo the wide ARRAS wordmark.
+ * --font-mono is left to Tailwind's system stack and is used only for
+ * technical strings such as wallet addresses.
  */
 @theme {
-  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
 }
 
-/* Display typography knobs: Plex headings take slight negative tracking. */
+/* Display typography knobs and layout constants. */
 :root {
   --display-weight: 600;
-  --display-stretch: normal;
-  --tk-hero: -0.03em;
-  --tk-display: -0.02em;
-  --tk-title: -0.01em;
+  --display-stretch: 108%;
+  --tk-hero: -0.02em;
+  --tk-display: -0.015em;
+  --tk-title: -0.005em;
+  /* Height of the fixed header bar; main padding and scroll offsets use it. */
+  --header-h: 76px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --display-stretch: 100%;
+  }
 }
 
 /*
- * Palette taken from the Arras logo (public/images/arras_loghi/*.svg):
- * slate blues #1A202C #2D3748 #4A5568 #718096 #A0AEC0 #CBD5E0 #E2E8F0 and
- * brass #B7791F #975A16. Beige stays as the light page and card colour.
- * Contrast (WCAG 2.x) of every text pair is 4.5:1 or more; small text never
- * uses #B7791F on light backgrounds.
+ * Palette: neutral-warm ink and greys on a near-neutral paper, with the
+ * brass of the Arras logo (#B7791F, #975A16) as the only colour. The greys
+ * carry no blue, so hairlines and the dark theme do not read as slate.
+ *
+ * Contrast (WCAG 2.x) is computed by `npm run contrast`, which also fails
+ * under 4.5:1; the table below is its output. Columns are the backgrounds
+ * page / surface / surface-strong.
+ *   Light (#f6f6f3 / #ecece7 / #ffffff)
+ *     text         #1c1c1a  15.8 / 14.4 / 17.1
+ *     text-muted   #4d4d47   7.9 /  7.2 /  8.5
+ *     text-soft    #5e5e57   6.0 /  5.5 /  6.5
+ *     accent       #975a16   5.1 /  4.7 /  5.5
+ *     danger       #b42318   6.1 /  5.5 /  6.6
+ *     button-text  #ffffff  17.1 / 12.7
+ *   Light, surface-muted (#e4e4de)
+ *     text         #1c1c1a  13.4
+ *     text-muted   #4d4d47   6.7
+ *   Dark (#161614 / #1d1d1b / #262623)
+ *     text         #e6e6e0  14.5 / 13.5 / 12.1
+ *     text-muted   #a8a8a0   7.6 /  7.1 /  6.3
+ *     text-soft    #93938b   5.9 /  5.5 /  4.9
+ *     accent       #d69e2e   7.6 /  7.1 /  6.4
+ *     danger       #fda29b   9.3 /  8.7 /  7.8
+ *     button-text  #1c1c1a  13.6 / 15.9
+ *   Dark, surface-muted (#33332f)
+ *     text         #e6e6e0  10.1
+ *     text-muted   #a8a8a0   5.3
+ *   Ink band (#1c1c1a light / #262623 dark / #2b2b28 raised)
+ *     ink-text     #e6e6e0  13.6 / 12.1 / 11.3
+ *     ink-muted    #a8a8a0   7.1 /  6.3 /  5.9
+ *     ink-accent   #d69e2e   7.1 /  6.4 /  5.9
+ * accent-bright (#b7791f light) is for marks only, never text.
+ * surface-muted carries --text and --text-muted only.
  */
 :root {
   color-scheme: light;
-  --page-bg: #f7f5f0;
-  --page-bg-rgb: 247 245 240;
-  --surface: #efebe2;
+  --page-bg: #f6f6f3;
+  --surface: #ecece7;
   --surface-strong: #ffffff;
-  --surface-muted: #e4dfd4;
-  --border: #ddd8cc;
-  --border-strong: #a0aec0;
-  --input-border: #718096;
-  --text: #1a202c;
-  --text-muted: #4a5568;
-  --text-soft: #5f6b7d;
-  --button-bg: #1a202c;
-  --button-hover: #2d3748;
+  --surface-muted: #e4e4de;
+  /* Two rule weights: --border for hairlines, --border-strong for structure. */
+  --border: #d2d2ca;
+  --border-strong: #1c1c1a;
+  --input-border: #7a7a72;
+  --text: #1c1c1a;
+  --text-muted: #4d4d47;
+  --text-soft: #5e5e57;
+  --button-bg: #1c1c1a;
+  --button-hover: #33332f;
   --button-text: #ffffff;
-  --shadow: 0 1px 2px rgba(26, 32, 44, 0.05), 0 8px 24px -12px rgba(26, 32, 44, 0.14);
-  --shadow-lg: 0 30px 80px -40px rgba(26, 32, 44, 0.4);
   --accent: #975a16;
   --accent-bright: #b7791f;
   --accent-soft: rgba(183, 121, 31, 0.12);
-  --accent-strong: #7a4e0c;
-  --focus: #2d3748;
-  --ink: #1a202c;
-  --ink-2: #2d3748;
-  --ink-border: rgba(226, 232, 240, 0.14);
-  --ink-text: #e2e8f0;
-  --ink-muted: #a0aec0;
+  --danger: #b42318;
+  --focus: #33332f;
+  --ink: #1c1c1a;
+  --ink-2: #2b2b28;
+  --ink-border: rgba(230, 230, 224, 0.14);
+  --ink-rule: #7a7a72;
+  --ink-text: #e6e6e0;
+  --ink-muted: #a8a8a0;
   --ink-accent: #d69e2e;
-  --card-hover-bg: #2d3748;
+  /* Lightest paper tone: hover of a light button on a dark ground. */
+  --paper-bright: #f7f7f2;
+  --scrim: rgb(28 28 26 / 0.55);
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --page-bg: #141a23;
-  --page-bg-rgb: 20 26 35;
-  --surface: #1a202c;
-  --surface-strong: #222a36;
-  --surface-muted: #2d3748;
-  --border: #2d3748;
-  --border-strong: #4a5568;
-  --input-border: #718096;
-  --text: #e2e8f0;
-  --text-muted: #a0aec0;
-  --text-soft: #8a96a8;
-  --button-bg: #e2e8f0;
-  --button-hover: #f7fafc;
-  --button-text: #1a202c;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 30px 80px -40px rgba(0, 0, 0, 0.7);
+  --page-bg: #161614;
+  --surface: #1d1d1b;
+  --surface-strong: #262623;
+  --surface-muted: #33332f;
+  --border: #35352f;
+  --border-strong: #55554d;
+  --input-border: #7a7a72;
+  --text: #e6e6e0;
+  --text-muted: #a8a8a0;
+  --text-soft: #93938b;
+  --button-bg: #e6e6e0;
+  --button-hover: #f7f7f2;
+  --button-text: #1c1c1a;
   --accent: #d69e2e;
   --accent-bright: #d69e2e;
   --accent-soft: rgba(214, 158, 46, 0.14);
-  --accent-strong: #ecc94b;
-  --focus: #e2e8f0;
-  --ink: #1a202c;
-  --ink-2: #2d3748;
-  --ink-border: rgba(226, 232, 240, 0.12);
-  --ink-text: #e2e8f0;
-  --ink-muted: #a0aec0;
-  --ink-accent: #d69e2e;
-  --card-hover-bg: #2d3748;
+  --danger: #fda29b;
+  --focus: #e6e6e0;
+  /* Lighter than the page, so the ink band keeps its role in the dark theme. */
+  --ink: #262623;
+  --ink-border: rgba(230, 230, 224, 0.12);
 }
 
 /* Element defaults live in the base layer so Tailwind utilities can override them. */
@@ -100,8 +133,7 @@ html[data-theme="dark"] {
   }
 
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: calc(var(--header-h) + 10px);
     background: var(--page-bg);
   }
 
@@ -115,6 +147,10 @@ html[data-theme="dark"] {
     color: var(--text);
     font-family: var(--font-sans);
     font-variant-numeric: lining-nums;
+    /* A word wider than its column (a long name or heading at a large
+       default font size on a narrow screen) breaks instead of widening the
+       page. It has no effect where the word fits. */
+    overflow-wrap: break-word;
   }
 
   h1,
@@ -125,12 +161,60 @@ html[data-theme="dark"] {
   h6 {
     font-family: var(--font-display);
     font-weight: var(--display-weight);
-    font-stretch: var(--display-stretch);
     letter-spacing: var(--tk-display);
     text-wrap: balance;
   }
 
+  /* Inner-page h1; the home hero uses .h-hero. */
+  h1 {
+    font-size: 2.25rem;
+    line-height: 1.08;
+    letter-spacing: var(--tk-hero);
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    line-height: 1.12;
+  }
+
+  h1,
+  h2 {
+    font-stretch: var(--display-stretch);
+  }
+
+  h3,
+  h4 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-stretch: 100%;
+    letter-spacing: var(--tk-title);
+  }
+
+  @media (min-width: 640px) {
+    h1 {
+      font-size: 3rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    h2 {
+      font-size: 2.5rem;
+    }
+
+    h3 {
+      font-size: 1.375rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 3.5rem;
+    }
+  }
+
+  /* Running text is serif; UI text opts out with .label, .ui or font-sans. */
   p {
+    font-family: var(--font-serif);
     text-wrap: pretty;
   }
 
@@ -139,14 +223,177 @@ html[data-theme="dark"] {
     text-decoration: none;
   }
 
+  /* Sections that receive focus after an in-page jump show no ring. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
   * {
     box-sizing: border-box;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-[data-lang-transition] {
-  transition: opacity 0.2s ease;
+/*
+ * Type utilities. Reading text is never below 16px; 13px is kept for form
+ * labels, captions and the footer bottom bar.
+ */
+@layer components {
+  /* Home hero title. */
+  .h-hero {
+    font-size: 2.5rem;
+    line-height: 1.05;
+    letter-spacing: var(--tk-hero);
+  }
+
+  @media (min-width: 640px) {
+    .h-hero {
+      font-size: 3.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .h-hero {
+      font-size: 4.25rem;
+    }
+  }
+
+  /* Paragraph that opens a page or a section. */
+  .lead {
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    line-height: 1.55;
+  }
+
+  /* Running text, capped at a readable measure. */
+  .body {
+    max-width: 62ch;
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* Text inside rows, cards and lists. */
+  .body-sm {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  /* Interface text: navigation, buttons, links in lists. */
+  .ui {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* Form labels, captions, column labels. */
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /*
+   * Structural rule at the top of a section, opened at the left by an 8px
+   * brass square.
+   */
+  .section-rule {
+    position: relative;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .section-rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-bright);
+  }
+
+  /*
+   * Ruled table that stacks below 768px: each cell becomes a block and
+   * prints its column label (data-label) as a caption.
+   */
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .spec-table thead th {
+    padding: 0.75rem 1.5rem 0.75rem 0;
+    border-bottom: 1px solid var(--border-strong);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .spec-table tbody tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spec-table tbody th,
+  .spec-table tbody td {
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    vertical-align: baseline;
+    font-weight: inherit;
+  }
+
+  .spec-table tr > :last-child {
+    padding-right: 0;
+  }
+
+  @media (max-width: 767px) {
+    .spec-table,
+    .spec-table tbody,
+    .spec-table tr,
+    .spec-table tbody th,
+    .spec-table tbody td {
+      display: block;
+    }
+
+    .spec-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .spec-table tbody tr {
+      padding: 1.5rem 0;
+    }
+
+    .spec-table tbody tr:first-child {
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .spec-table tbody th,
+    .spec-table tbody td {
+      padding: 0;
+    }
+
+    .spec-table tbody td {
+      margin-top: 1rem;
+    }
+
+    .spec-table tbody td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+  }
 }
 
 button:focus-visible,
@@ -158,9 +405,26 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Dark slate bands (footer, method section): light focus outline. */
+/*
+ * Dark ink bands (footer, method section). The colour variables are
+ * remapped, so every component reads the same names on paper and on ink.
+ */
 .on-ink {
-  --focus: #e2e8f0;
+  --text: var(--ink-text);
+  --text-muted: var(--ink-muted);
+  --text-soft: var(--ink-muted);
+  --accent: var(--ink-accent);
+  --accent-bright: var(--ink-accent);
+  --border: var(--ink-border);
+  --border-strong: var(--ink-rule);
+  --surface: var(--ink-2);
+  --surface-strong: var(--ink-2);
+  --button-bg: var(--ink-text);
+  --button-hover: var(--paper-bright);
+  --button-text: #1c1c1a;
+  --focus: var(--ink-text);
+  background: var(--ink);
+  color: var(--text);
 }
 
 ::selection {
@@ -172,105 +436,9 @@ textarea:focus-visible {
   font-stretch: var(--display-stretch);
 }
 
-/* Highlighted words inside display headings: same face, brass colour. */
-.hl {
-  color: var(--accent);
-}
-
-.hl-ink {
-  color: var(--ink-accent);
-}
-
-/* Figures in stats, step numbers and counters: body face, tabular. */
+/* Figures in step numbers and counters: tabular. */
 .num {
   font-variant-numeric: tabular-nums lining-nums;
-}
-
-/*
- * Beige card that turns logo slate blue on hover or keyboard focus.
- * Children read the colour variables, so swapping them here recolours all
- * text at once. Measured on #2D3748: #F7FAFC 11.4:1, #CBD5E0 8.1:1,
- * #A0AEC0 5.3:1, #D69E2E 5.0:1. The inset brass line marks the state in
- * the dark theme, where the fill alone is close to the surrounding surface.
- */
-.card-hover {
-  transition:
-    background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.card-hover:hover,
-.card-hover:focus-visible,
-.card-hover:focus-within {
-  --text: #f7fafc;
-  --text-muted: #cbd5e0;
-  --text-soft: #a0aec0;
-  --accent: #d69e2e;
-  --accent-bright: #d69e2e;
-  --border: rgba(226, 232, 240, 0.16);
-  --border-strong: rgba(226, 232, 240, 0.3);
-  --focus: #e2e8f0;
-  background-color: var(--card-hover-bg);
-  border-color: var(--card-hover-bg);
-  box-shadow: inset 0 2px 0 #d69e2e;
-  color: var(--text);
-}
-
-/* Capabilities band (home), laid over the bottom of the hero image.
-   Two identical tracks slide by their own width, linear and continuous. */
-.marquee {
-  display: flex;
-  overflow: hidden;
-  user-select: none;
-}
-
-.marquee-track {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  min-width: 100%;
-  justify-content: space-around;
-  animation: marquee-scroll 60s linear infinite;
-  will-change: transform;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track,
-.marquee[data-paused="true"] .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-100%, 0, 0);
-  }
-}
-
-/* Slow zoom on the hero frames; the crossfade itself runs in JS. */
-.frame-zoom {
-  animation-name: frame-zoom;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-  transform-origin: center;
-  will-change: transform, opacity;
-}
-
-[data-paused="true"] .frame-zoom {
-  animation-play-state: paused;
-}
-
-@keyframes frame-zoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.05);
-  }
 }
 
 .support-select {
@@ -283,26 +451,134 @@ textarea:focus-visible {
   padding-right: 2.25rem;
 }
 
-.seo-fallback {
-  position: absolute;
-  left: -10000px;
-  top: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+/* Block written into each page by scripts/prerender-meta.mjs and shown only
+   when JavaScript is off: heading, description, pages and contact details. */
+.no-js {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+.no-js p,
+.no-js ul {
+  margin-top: 1.25rem;
+  line-height: 1.6;
+}
+
+.no-js ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  border-block: 1px solid var(--border-strong);
+  padding-block: 1rem;
+  font-family: var(--font-sans);
+}
+
+.no-js a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/*
+ * The logo for the current theme (see SiteLogo.tsx): both files are in the
+ * page and one is hidden, so paper can always take the light one.
+ */
+.logo-dark,
+html[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+html[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+/*
+ * Paper: light colours whatever the theme, the header in the flow instead
+ * of fixed over every page, no controls or forms, every FAQ answer open,
+ * and the address of each outbound link printed after it.
+ */
+@media print {
+  :root,
+  html[data-theme="dark"],
+  .on-ink {
+    color-scheme: light;
+    --page-bg: #ffffff;
+    --surface: #ffffff;
+    --surface-strong: #ffffff;
+    --surface-muted: #ffffff;
+    --text: #1c1c1a;
+    --text-muted: #4d4d47;
+    --text-soft: #5e5e57;
+    --border: #d2d2ca;
+    --border-strong: #1c1c1a;
+    --accent: #975a16;
+    --accent-bright: #b7791f;
+    --ink: #ffffff;
+    --button-bg: #ffffff;
+    --button-text: #1c1c1a;
   }
 
-  .marquee-track,
-  .frame-zoom {
-    animation: none;
+  html[data-theme="dark"] .logo-light {
+    display: block;
   }
 
-  .card-hover {
-    transition: none;
+  html[data-theme="dark"] .logo-dark,
+  footer img {
+    display: none;
+  }
+
+  header {
+    position: static !important;
+  }
+
+  header nav,
+  header button,
+  header a[href^="tel:"],
+  #mobile-menu,
+  form,
+  dialog {
+    display: none !important;
+  }
+
+  main {
+    min-height: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  img {
+    filter: none !important;
+  }
+
+  /* Accordion panels: the grid row is opened and the hidden answer shown. */
+  [role="region"] {
+    grid-template-rows: 1fr !important;
+  }
+
+  /* A colour or a panel caught mid-transition would print half-changed. */
+  * {
+    transition: none !important;
+  }
+
+  [role="region"] > [hidden] {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+
+  tr,
+  li,
+  h2,
+  h3 {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    word-break: break-all;
   }
 }

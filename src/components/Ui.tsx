@@ -1,210 +1,133 @@
-/* eslint-disable react-refresh/only-export-components */
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Scroll-reveal preset shared by every page. */
-export const reveal = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
-} as const;
-
-const enter = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
-});
+/** Page gutter and maximum width shared by every section. */
+export const SECTION = "mx-auto max-w-7xl px-4 md:px-6";
 
 /**
- * Infinite horizontal ticker in pure CSS (see `.marquee` in index.css).
- * Content is rendered twice so the loop is seamless. No runtime-injected
- * <style> tags: the production CSP blocks those.
+ * Structural rule that opens a section: a 1px ink line with an 8px brass
+ * square at its left end (see `.section-rule` in index.css).
  */
-export function Marquee({
-  children,
-  paused = false,
-}: {
-  children: ReactNode;
-  /** Stops the scroll (pause control, WCAG 2.2.2). */
-  paused?: boolean;
-}) {
-  return (
-    <div className="marquee" data-paused={paused}>
-      <div className="marquee-track">{children}</div>
-      <div className="marquee-track" aria-hidden>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-/** Plain step number in the body face, tabular figures, brass. */
-export function Index({
-  n,
-  className,
-}: {
-  n: number;
-  className?: string;
-}) {
-  return (
-    <span
-      className={cn(
-        "num inline-block text-lg font-semibold leading-none text-[var(--accent)]",
-        className,
-      )}
-    >
-      {n}
-    </span>
-  );
-}
-
-/**
- * Small round pause/play button laid over animated media. Labels come from
- * the caller so they follow the page language.
- */
-export function MotionToggle({
-  paused,
-  onToggle,
-  pauseLabel,
-  playLabel,
-  className,
-}: {
-  paused: boolean;
-  onToggle: () => void;
-  pauseLabel: string;
-  playLabel: string;
-  className?: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-label={paused ? playLabel : pauseLabel}
-      title={paused ? playLabel : pauseLabel}
-      className={cn(
-        "relative inline-flex h-10 w-10 items-center justify-center rounded-full before:absolute before:-inset-0.5 before:rounded-full bg-[rgba(26,32,44,0.78)] text-[#e2e8f0] backdrop-blur-sm transition-colors duration-300 hover:bg-[#1a202c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2e8f0]",
-        className,
-      )}
-    >
-      {paused ? (
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-          <path d="M4 2.5v11l9-5.5z" />
-        </svg>
-      ) : (
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-          <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" />
-        </svg>
-      )}
-    </button>
-  );
+export function SectionRule({ className }: { className?: string }) {
+  return <div aria-hidden className={cn("section-rule", className)} />;
 }
 
 /**
  * Top-of-page hero shared by every page: an optional breadcrumb and the
- * title on their own, then one aligned row with the description on the left and actions on
- * the right.
+ * title on their own, then one row with the lead on the left and the actions
+ * on the right. Type only, no entrance animation.
  */
 export function PageHero({
   breadcrumb,
+  breadcrumbLabel,
   title,
   description,
   actions,
-  size = "lg",
+  home = false,
 }: {
   /** Plain navigation path above the title (service pages). */
   breadcrumb?: ReactNode;
+  /** Accessible name of the breadcrumb, in the page language. */
+  breadcrumbLabel?: string;
   title: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
-  size?: "lg" | "xl";
+  /** Larger title scale, used by the home page only. */
+  home?: boolean;
 }) {
   return (
     <div>
-      <motion.div {...enter()}>
-        {breadcrumb ? (
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-6 text-[15px] text-[var(--text-muted)]"
-          >
-            {breadcrumb}
-          </nav>
-        ) : null}
-        <h1
-          className={cn(
-            "tracking-[var(--tk-hero)]",
-            size === "xl"
-              ? "max-w-[20ch] text-[2.5rem] leading-[1.1] sm:text-6xl sm:leading-[1.06] lg:text-[4.9rem] lg:leading-[1.04]"
-              : "max-w-[22ch] text-[2.4rem] leading-[1.1] sm:text-[3.5rem] sm:leading-[1.08] lg:text-[4.25rem] lg:leading-[1.06]",
-          )}
-        >
-          {title}
-        </h1>
-      </motion.div>
+      {breadcrumb ? (
+        <nav aria-label={breadcrumbLabel} className="ui mb-6 text-[var(--text-muted)]">
+          {breadcrumb}
+        </nav>
+      ) : null}
+      <h1 className={home ? "h-hero max-w-[24ch]" : "max-w-[22ch]"}>{title}</h1>
 
       {description || actions ? (
-        <motion.div
-          {...enter(0.1)}
+        <div
           className={cn(
-            "mt-12 grid gap-8 md:mt-14",
+            "mt-8 grid gap-8 md:mt-10",
             actions && "lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16",
           )}
         >
           {description ? (
-            <p className="max-w-xl text-lg leading-8 text-[var(--text-muted)]">
-              {description}
-            </p>
+            <p className="lead max-w-[40rem] text-[var(--text-muted)]">{description}</p>
           ) : null}
           {actions ? (
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              {actions}
-            </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">{actions}</div>
           ) : null}
-        </motion.div>
+        </div>
       ) : null}
     </div>
   );
 }
 
-/** Section heading: title and optional lead paragraph, stacked. */
+/**
+ * Heading of a section: the structural rule, then the title on the left and
+ * an optional note or link on the right.
+ */
 export function SectionHeading({
   title,
   aside,
   action,
-  onInk,
+  id,
   className,
 }: {
   title: ReactNode;
+  /** Short paragraph that qualifies the title. */
   aside?: ReactNode;
-  /** Optional link/button shown on the right, aligned with the title. */
+  /** Link shown at the right, level with the title. */
   action?: ReactNode;
-  onInk?: boolean;
+  /** Id of the h2, for aria-labelledby on the section. */
+  id?: string;
   className?: string;
 }) {
   return (
     <div className={className}>
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
-        <h2
-          className={cn(
-            "max-w-3xl text-[2.1rem] leading-[1.12] md:text-[3.1rem] md:leading-[1.1]",
-            onInk && "text-[var(--ink-text)]",
-          )}
-        >
+      <SectionRule />
+      <div className="grid gap-x-12 gap-y-5 pt-8 md:pt-10 lg:grid-cols-12">
+        <h2 id={id} className="max-w-[24ch] lg:col-span-7">
           {title}
         </h2>
-        {action ? <div className="shrink-0 md:pb-2">{action}</div> : null}
+        {aside || action ? (
+          <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:justify-end">
+            {aside ? <p className="body text-[var(--text-muted)]">{aside}</p> : null}
+            {action}
+          </div>
+        ) : null}
       </div>
-      {aside ? (
-        <p
-          className={cn(
-            "mt-6 max-w-xl text-[15px] leading-7",
-            onInk ? "text-[var(--ink-muted)]" : "text-[var(--text-muted)]",
-          )}
-        >
-          {aside}
-        </p>
-      ) : null}
     </div>
+  );
+}
+
+/** Text link with an arrow, tall enough to tap (44px). */
+export function ArrowLink({
+  to,
+  children,
+  className,
+}: {
+  to: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link
+      to={to}
+      className={cn(
+        "ui group inline-flex min-h-11 items-center gap-2 text-[var(--text)]",
+        className,
+      )}
+    >
+      <span className="underline decoration-[var(--border)] decoration-1 underline-offset-[6px] transition-colors duration-150 group-hover:decoration-[var(--accent-bright)]">
+        {children}
+      </span>
+      <ArrowRight
+        aria-hidden
+        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+      />
+    </Link>
   );
 }

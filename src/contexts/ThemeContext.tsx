@@ -2,8 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { ThemeContext, type Theme } from "./themeContextStore";
 import { safeStorage } from "../lib/safeStorage";
-
-const THEME_STORAGE_KEY = "arras-theme";
+import { THEME_STORAGE_KEY } from "../config/storageKeys";
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {

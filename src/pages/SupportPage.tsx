@@ -1,150 +1,110 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { Footer } from "@/components/Footer";
+import { ArrowUpRight } from "lucide-react";
 import { SupportSection } from "@/components/SupportUs";
+import { ArrowLink, PageHero, SECTION, SectionHeading } from "@/components/Ui";
+import { supportContent, SUPPORT_DEMO_PROJECT } from "@/content/support";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { PageHero } from "@/components/Ui";
 import { usePageSeo } from "@/hooks/usePageSeo";
-import { publications } from "@/lib/publications";
+import { useFooterCta } from "@/layouts/footerCta";
+import { WORK_COUNTS } from "@/lib/counts";
 import { projects } from "@/lib/projects";
+import { supportSeo } from "@/seo/pages/support";
+
+const TEXT_LINK_CLASS =
+  "underline decoration-[var(--border)] decoration-1 underline-offset-[6px] transition-colors duration-150 group-hover:decoration-[var(--accent-bright)]";
+
+/** Public demo named on the page; undefined if the project has none. */
+const DEMO_URL = projects.find((project) => project.name === SUPPORT_DEMO_PROJECT)?.demo;
 
 /**
- * Research support page. Donations are personal and kept apart from the
- * company's services: the page says who receives them, what they pay for
- * and what they do not buy, before showing the donation widget.
+ * Research support page. It says what the donations pay for, who receives
+ * them and what they do not buy, and only then shows the donation forms.
+ * Donations are kept apart from the studio's client work.
  */
 export default function SupportPage() {
-  const { language } = useLanguage();
-  const isItalian = language === "it";
-  const openSourceCount = projects.filter((project) => project.repo).length;
+  const { t, language } = useLanguage();
+  const content = supportContent[language];
+  useFooterCta(false);
 
-  usePageSeo({
-    titleIt: "Sostieni la ricerca | Arras Industries",
-    titleEn: "Support research | Arras Industries",
-    descriptionIt:
-      "Donazioni a sostegno della ricerca aperta su blockchain e DLT: articoli scientifici, codice open source e demo pubbliche.",
-    descriptionEn:
-      "Donations supporting open research on blockchain and DLT: scientific papers, open-source code and public demos.",
-    keywordsIt: [
-      "ricerca blockchain open source",
-      "donazioni ricerca DLT",
-      "Silvio Meneguzzo",
-    ],
-    keywordsEn: [
-      "open-source blockchain research",
-      "DLT research donations",
-      "Silvio Meneguzzo",
-    ],
-    path: "/support",
-    jsonLd: [],
-  });
-
-  const outputs = isItalian
-    ? [
-        {
-          title: `${publications.length} articoli scientifici`,
-          text: "Pubblicati su riviste e conferenze, con i testi elencati nel portfolio.",
-        },
-        {
-          title: `${openSourceCount} progetti open source`,
-          text: "Il codice è pubblico su GitHub e chiunque può riusarlo.",
-        },
-        {
-          title: "Demo pubbliche",
-          text: "Alcuni prototipi restano online, come DAO Portal, così i risultati si possono provare e non solo leggere.",
-        },
-      ]
-    : [
-        {
-          title: `${publications.length} scientific papers`,
-          text: "Published in journals and conferences, and listed in the portfolio.",
-        },
-        {
-          title: `${openSourceCount} open-source projects`,
-          text: "The code is public on GitHub and anyone can reuse it.",
-        },
-        {
-          title: "Public demos",
-          text: "Some prototypes stay online, such as DAO Portal, so the results can be tried as well as read.",
-        },
-      ];
+  usePageSeo(supportSeo);
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-4 pt-14 md:px-6 md:pt-20">
-        <div className="border-b border-[var(--border)] pb-16 md:pb-20">
-          <PageHero
-            title={
-              isItalian ? (
-                <>
-                  Sostenete la ricerca <span className="hl">aperta.</span>
-                </>
-              ) : (
-                <>
-                  Support open <span className="hl">research.</span>
-                </>
-              )
-            }
-          />
-        </div>
+      <section className={`${SECTION} pt-14 md:pt-20`}>
+        <PageHero title={content.hero.title} description={t.support.subtitle} />
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pt-16 md:px-6 md:pt-24">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div>
-            <h2 className="max-w-xl text-[2rem] leading-[1.12] md:text-[2.6rem] md:leading-[1.1]">
-              {isItalian ? "Cosa sostenete" : "What you support"}
-            </h2>
-            <ul className="mt-8 border-t border-[var(--border)]">
-              {outputs.map((item) => (
-                <li key={item.title} className="border-b border-[var(--border)] py-5">
-                  <div className="text-[15px] font-semibold text-[var(--text)]">{item.title}</div>
-                  <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-            <Link
-              to="/portfolio"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-bright)]"
+      <section aria-labelledby="support-outputs" className={`${SECTION} pt-14 md:pt-16`}>
+        <SectionHeading
+          id="support-outputs"
+          title={content.outputs.heading}
+          action={<ArrowLink to="/portfolio">{content.outputs.link}</ArrowLink>}
+        />
+        <ul className="mt-10 grid gap-x-12 md:mt-12 md:grid-cols-3">
+          {content.outputs.items.map((item) => (
+            <li
+              key={item.title}
+              className="flex flex-col border-t border-[var(--border)] pb-4 pt-5 md:pb-0"
             >
-              {isItalian ? "Vedete articoli e progetti" : "See papers and projects"}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div>
-            <h2 className="max-w-xl text-[2rem] leading-[1.12] md:text-[2.6rem] md:leading-[1.1]">
-              {isItalian ? "Come funzionano le donazioni" : "How donations work"}
-            </h2>
-            <div className="mt-8 space-y-5 text-[15px] leading-7 text-[var(--text-muted)]">
-              <p>
-                {isItalian
-                  ? "Le donazioni vanno al conto di Arras Industries e sono destinate all'attività di ricerca, non alle singole persone del team."
-                  : "Donations go to the Arras Industries account and are meant for the research work, not for individual members of the team."}
-              </p>
-              <p>
-                {isItalian
-                  ? "Sono donazioni libere: non pagano un servizio, non danno diritto a fattura e non danno priorità o condizioni diverse nei progetti con i clienti."
-                  : "They are voluntary gifts: they do not pay for a service, they do not come with an invoice, and they give no priority or different terms in client projects."}
-              </p>
-              <p>
-                {isItalian
-                  ? "Per lavorare con lo studio a un progetto, scriveteci invece dalla sezione contatti."
-                  : "To work with the studio on a project, contact us through the contact section instead."}{" "}
-                <Link
-                  to="/#contatto"
-                  className="font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-bright)]"
+              <h3>
+                {item.count ? (
+                  <span className="num text-[var(--accent)]">{WORK_COUNTS[item.count]} </span>
+                ) : null}
+                {item.title}
+              </h3>
+              <p className="body-sm mt-2 text-[var(--text-muted)]">{item.text}</p>
+              {item.to ? (
+                <ArrowLink to={item.to} className="mt-2 self-start">
+                  {item.linkLabel}
+                </ArrowLink>
+              ) : DEMO_URL ? (
+                <a
+                  href={DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ui group mt-2 inline-flex min-h-11 items-center gap-2 self-start text-[var(--text)]"
                 >
-                  {isItalian ? "Contatti" : "Contact"}
-                </Link>
-              </p>
-            </div>
-          </div>
-        </div>
+                  <span className={TEXT_LINK_CLASS}>{item.linkLabel}</span>
+                  <span className="sr-only"> ({t.common.newTab})</span>
+                  <ArrowUpRight aria-hidden className="h-4 w-4" />
+                </a>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="support-terms" className={`${SECTION} pt-24 md:pt-32`}>
+        <SectionHeading id="support-terms" title={content.terms.heading} />
+        <dl className="mt-10 border-t border-[var(--border)] md:mt-12">
+          {content.terms.rows.map((row) => (
+            <TermRow key={row.label} label={row.label}>
+              {row.text}
+            </TermRow>
+          ))}
+          <TermRow label={content.terms.contact.label}>
+            {content.terms.contact.before}
+            <Link to="/contatti" className="group text-[var(--text)]">
+              <span className={TEXT_LINK_CLASS}>{content.terms.contact.link}</span>
+            </Link>
+            {content.terms.contact.after}
+          </TermRow>
+        </dl>
       </section>
 
       <SupportSection />
-      <Footer />
     </>
+  );
+}
+
+/** One ruled row of the donation terms: a label and its sentence. */
+function TermRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-x-12 gap-y-2 border-b border-[var(--border)] py-6 lg:grid-cols-12">
+      <dt className="font-sans text-[1.125rem] font-semibold leading-snug text-[var(--text)] lg:col-span-4">
+        {label}
+      </dt>
+      <dd className="body text-[var(--text-muted)] lg:col-span-8">{children}</dd>
+    </div>
   );
 }
