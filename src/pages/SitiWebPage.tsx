@@ -1,9 +1,13 @@
 import { MessageSquare } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SITE_ORIGIN } from "@/config/site";
+import { websites } from "@/lib/projects";
 import ServicePageLayout, {
   type ServicePageContent,
 } from "./ServicePageLayout";
+
+/** Anchor of the example block, target of the second hero button. */
+const EXAMPLES_ID = "esempi";
 
 const websitesFrames = [
   "/assets/websites/Websites_1.webp",
@@ -16,6 +20,8 @@ const websitesFrames = [
 export default function SitiWebPage() {
   const { language } = useLanguage();
   const isIt = language === "it";
+  // One site is shown with a sentence about it; several are listed as they are.
+  const singleSite = websites.length === 1 ? websites[0] : undefined;
 
   const content: ServicePageContent = {
     seo: {
@@ -24,7 +30,7 @@ export default function SitiWebPage() {
       descriptionIt:
         "Realizziamo siti web per aziende e PMI, veloci e impostati per la SEO tecnica, con moduli di contatto e analytics configurati prima della pubblicazione.",
       descriptionEn:
-        "We build fast websites for businesses and SMBs, with technical SEO, contact forms and analytics set up before launch.",
+        "We build fast websites for businesses and SMEs, with technical SEO, contact forms and analytics set up before launch.",
       keywordsIt: [
         "realizzazione siti web aziendali",
         "sviluppo siti web aziendali",
@@ -54,7 +60,7 @@ export default function SitiWebPage() {
             : "Professional Website Development",
           description: isIt
             ? "Creazione siti web professionali per aziende e PMI con SEO, lead generation e performance ottimizzate."
-            : "Professional website creation for businesses and SMBs with SEO, lead generation, and optimized performance.",
+            : "Professional website creation for businesses and SMEs with SEO, lead generation, and optimised performance.",
           provider: {
             "@type": "Organization",
             "@id": `${SITE_ORIGIN}/#organization`,
@@ -70,22 +76,52 @@ export default function SitiWebPage() {
       breadcrumb: isIt ? "Siti web" : "Websites",
       title: isIt
         ? "Siti web pensati per farvi ricevere contatti e richieste di preventivo."
-        : "Websites designed to bring you inquiries and quote requests.",
+        : "Websites designed to bring you enquiries and quote requests.",
       subtitle: isIt
-        ? "Realizziamo siti veloci, impostati per la SEO tecnica e con moduli di contatto e analytics già configurati."
-        : "We build fast websites with technical SEO, contact forms and analytics already set up.",
+        ? "Di solito un sito è online in 3-5 settimane. Il preventivo arriva dopo una call gratuita, con un prezzo fisso per ciascuna fase."
+        : "A site is usually live in 3-5 weeks. The quote follows a free call and gives a fixed price for each phase.",
       image: websitesFrames[0],
       animationFrames: websitesFrames,
+      secondaryAction: {
+        label: isIt ? "Guardate un sito realizzato" : "See a site we have built",
+        to: `#${EXAMPLES_ID}`,
+      },
+    },
+    proof: {
+      id: EXAMPLES_ID,
+      placement: "beforeSections",
+      title: singleSite
+        ? isIt
+          ? "Un sito che abbiamo realizzato"
+          : "A site we have built"
+        : isIt
+          ? "Siti che abbiamo realizzato"
+          : "Websites we have built",
+      websites,
+      // With one site the websites tab would show the same card again, so the
+      // link goes to the software projects.
+      link: singleSite
+        ? {
+            label: isIt
+              ? "Guardate anche i progetti software"
+              : "See our software projects too",
+            to: "/portfolio",
+          }
+        : { label: "Portfolio", to: "/portfolio?tab=websites" },
     },
     sections: isIt
       ? [
           {
-            heading: "A cosa serve il sito",
-            body: "Prima di disegnare le pagine decidiamo con voi cosa deve portare il sito: richieste di preventivo, prenotazioni o contatti.\n\nPoi definiamo a chi vi rivolgete, cosa cercano su Google e quali contenuti servono, e da qui ricaviamo la struttura delle pagine.",
+            heading: "Come si forma il preventivo",
+            body: "Il costo dipende dagli obiettivi e dalla complessità del sito. Ne parliamo in una call gratuita di 20 minuti e poi vi mandiamo un preventivo dettagliato, con un prezzo fisso per ciascuna fase.\n\nDi solito servono una settimana di analisi e 2-4 di design e sviluppo; un semplice sito vetrina richiede meno tempo.\n\nPossiamo aiutarvi a scegliere e configurare hosting e dominio; come gestirli lo concordiamo nel preventivo.",
           },
           {
             heading: "Cosa ricevete",
-            body: "Un sito che funziona su telefono e computer, con meta tag, sitemap, dati strutturati e pagine dei servizi costruite attorno alle ricerche dei vostri clienti.\n\nModuli di contatto, analytics e tracciamento delle conversioni sono configurati prima della pubblicazione, e se fate campagne pubblicitarie aggiungiamo landing page dedicate.\n\nPrima di mettere il sito online verifichiamo i tempi di caricamento e i Core Web Vitals.",
+            body: "Un sito che funziona su telefono e computer, con meta tag, sitemap, dati strutturati e pagine dei servizi pensate per le ricerche dei vostri clienti.\n\nModuli di contatto, analytics e tracciamento delle conversioni sono configurati prima della pubblicazione, e se fate campagne pubblicitarie aggiungiamo landing page dedicate.\n\nPrima di mettere il sito online verifichiamo i tempi di caricamento e i Core Web Vitals.\n\nPotete aggiornare testi e immagini da soli: le sezioni sono modificabili e vi diamo formazione e documentazione.",
+          },
+          {
+            heading: "A cosa serve il sito",
+            body: "Prima di disegnare le pagine decidiamo con voi cosa deve portare il sito: richieste di preventivo, prenotazioni o contatti.\n\nPoi definiamo a chi vi rivolgete, cosa cercano su Google e quali contenuti servono, e da qui ricaviamo la struttura delle pagine.",
           },
           {
             heading: "Come capiamo se funziona",
@@ -94,16 +130,20 @@ export default function SitiWebPage() {
         ]
       : [
           {
-            heading: "What the website is for",
-            body: "Before designing any page we agree with you on what the site should bring in: quote requests, bookings or inquiries.\n\nWe then define who you are talking to, what they search for on Google and which content is needed, and from this we derive the page structure.",
+            heading: "How the quote is worked out",
+            body: "The cost depends on the goals and complexity of the site. We go through them on a free 20-minute call, then send you a detailed quote with a fixed price for each phase.\n\nIt usually takes one week for analysis and 2-4 for design and build; a simple showcase site takes less time.\n\nWe can help you choose and set up hosting and a domain; how they are managed is agreed in the quote.",
           },
           {
             heading: "What you get",
-            body: "A site that works on phone and desktop, with meta tags, sitemap, structured data and service pages built around what your customers search for.\n\nContact forms, analytics and conversion tracking are set up before launch, and if you run ad campaigns we add dedicated landing pages.\n\nBefore the site goes live we check loading times and Core Web Vitals.",
+            body: "A site that works on phone and desktop, with meta tags, sitemap, structured data and service pages built around what your customers search for.\n\nContact forms, analytics and conversion tracking are set up before launch, and if you run ad campaigns we add dedicated landing pages.\n\nBefore the site goes live we check loading times and Core Web Vitals.\n\nYou can update text and images yourselves: the sections are editable and we give you training and documentation.",
+          },
+          {
+            heading: "What the website is for",
+            body: "Before designing any page we agree with you on what the site should bring in: quote requests, bookings or enquiries.\n\nWe then define who you are talking to, what they search for on Google and which content is needed, and from this we derive the page structure.",
           },
           {
             heading: "How we know it works",
-            body: "We track three numbers: Google traffic on the searches that matter to you, the inquiries received and the quality of the leads.\n\nWe compare these numbers before and after launch, over similar periods, to decide where to make changes.",
+            body: "We track three numbers: Google traffic on the searches that matter to you, the enquiries received and the quality of the leads.\n\nWe compare these numbers before and after launch, over similar periods, to decide where to make changes.",
           },
         ],
     useCases: {
@@ -150,7 +190,7 @@ export default function SitiWebPage() {
             {
               title: "B2B companies",
               description:
-                "Sites with inquiry forms, case studies and landing pages for sales campaigns.",
+                "Sites with enquiry forms, case studies and landing pages for sales campaigns.",
             },
             {
               title: "Professionals",
@@ -165,7 +205,7 @@ export default function SitiWebPage() {
             {
               title: "Light e-commerce",
               description:
-                "Product catalog, cart and integrated payments for businesses selling a small range of items online.",
+                "Product catalogue, cart and integrated payments for businesses selling a small range of items online.",
             },
             {
               title: "Associations & nonprofits",
@@ -194,7 +234,7 @@ export default function SitiWebPage() {
               number: "03",
               title: "Pubblicazione",
               desc: "Controlliamo velocità e SEO tecnica, colleghiamo analytics e moduli di contatto e mettiamo il sito online.",
-              deliverable: "Sito online, pronto da misurare",
+              deliverable: "Sito online",
             },
             {
               number: "04",
@@ -220,7 +260,7 @@ export default function SitiWebPage() {
               number: "03",
               title: "Launch",
               desc: "We check speed and technical SEO, connect analytics and contact forms, and put the site live.",
-              deliverable: "Live site, ready to measure",
+              deliverable: "Live site",
             },
             {
               number: "04",
@@ -232,9 +272,6 @@ export default function SitiWebPage() {
     },
     faq: {
       title: isIt ? "Domande frequenti sui siti web" : "Website FAQ",
-      subtitle: isIt
-        ? "Le domande che ci fanno più spesso prima di iniziare un progetto."
-        : "The questions we are asked most often before a project starts.",
       items: isIt
         ? [
             {
@@ -245,7 +282,7 @@ export default function SitiWebPage() {
             {
               title: "Il sito sarà ottimizzato per Google?",
               content:
-                "Sì, ogni sito comprende la SEO tecnica e on-page: struttura semantica, meta tag, sitemap, caricamento rapido e testi scritti attorno alle ricerche del vostro settore.",
+                "Sì, ogni sito comprende la SEO tecnica e on-page: struttura semantica, meta tag, sitemap, caricamento rapido e testi scritti per le ricerche del vostro settore.",
             },
             {
               title: "Possiamo aggiornare i contenuti in autonomia?",
@@ -270,7 +307,7 @@ export default function SitiWebPage() {
                 "It depends on the goals and complexity of the site: after a free call we send a detailed quote with a fixed price for each phase.",
             },
             {
-              title: "Will the site be optimized for Google?",
+              title: "Will the site be optimised for Google?",
               content:
                 "Yes, every site includes technical and on-page SEO: semantic structure, meta tags, sitemap, fast loading and copy written around the searches in your sector.",
             },

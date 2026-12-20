@@ -18,7 +18,15 @@ export type Publication = {
   url?: string;
   /** DOI without the https://doi.org/ prefix, optional. */
   doi?: string;
+  /**
+   * Service pages that show this paper in their research block, each with
+   * the paper's position on that page (1 = first).
+   */
+  featuredOn?: Partial<Record<FeaturedPage, number>>;
 };
+
+/** Service pages that can feature a selection of publications. */
+export type FeaturedPage = "web3" | "formazione";
 
 // Render order of the type groups on the Publications tab.
 export const publicationTypeOrder: PublicationType[] = [
@@ -94,6 +102,7 @@ export const publications: Publication[] = [
   },
   {
     title: "Making Smart Contracts Easier To Understand",
+    featuredOn: { formazione: 2 },
     authors: [
       "Emanuele Antonio Napoli",
       "Lorenzo Gangemi",
@@ -155,6 +164,7 @@ export const publications: Publication[] = [
   {
     title:
       "A Privacy-Preserving Blockchain Framework for Sustainable Supplier Evaluation in the Textile Industry",
+    featuredOn: { web3: 4 },
     authors: [
       "Alberto Butera",
       "Noemi Romani",
@@ -187,6 +197,7 @@ export const publications: Publication[] = [
   {
     title:
       "From Factory Floor to Digital Product Passport: A Dual-Chain NFT Architecture for Automotive Traceability",
+    featuredOn: { web3: 3 },
     authors: ["Silvio Meneguzzo", "Alessandro Mozzato", "Alfredo Favenza"],
     venue:
       "2026 IEEE 50th Annual Computers, Software, and Applications Conference (COMPSAC), SESS Workshop",
@@ -215,6 +226,7 @@ export const publications: Publication[] = [
   {
     title:
       "Knaut: Resource-Oriented Control of Electronic Bills of Lading on IOTA Move",
+    featuredOn: { web3: 2 },
     authors: [
       "Silvio Meneguzzo",
       "Stefano Leto",
@@ -278,6 +290,7 @@ export const publications: Publication[] = [
   {
     title:
       "Blockchain or Not? An Auditable Decision Framework for Organisations",
+    featuredOn: { web3: 1, formazione: 1 },
     authors: [
       "Silvio Meneguzzo",
       "Stefano Leto",
@@ -295,6 +308,7 @@ export const publications: Publication[] = [
   },
   {
     title: "Evaluating DAO Sustainability Through On-Chain Governance Metrics",
+    featuredOn: { web3: 5 },
     authors: [
       "Silvio Meneguzzo",
       "Claudio Schifanella",
@@ -308,3 +322,11 @@ export const publications: Publication[] = [
     doi: "10.1016/j.bcra.2026.100575",
   },
 ];
+
+/** Publications featured on a service page, in the order set by `featuredOn`. */
+export function featuredPublications(page: FeaturedPage): Publication[] {
+  const rank = (pub: Publication) => pub.featuredOn?.[page] ?? 0;
+  return publications
+    .filter((pub) => rank(pub) > 0)
+    .sort((a, b) => rank(a) - rank(b));
+}

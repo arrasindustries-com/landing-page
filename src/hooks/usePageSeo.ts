@@ -115,8 +115,8 @@ export function usePageSeo(config: PageSeoConfig) {
     setMeta("meta[property='og:description']", description);
     setMeta("meta[property='og:url']", canonicalUrl);
     setMeta("meta[property='og:site_name']", SITE.name);
-    setMeta("meta[property='og:locale']", isItalian ? "it_IT" : "en_US");
-    setMeta("meta[property='og:locale:alternate']", isItalian ? "en_US" : "it_IT");
+    setMeta("meta[property='og:locale']", isItalian ? "it_IT" : "en_GB");
+    setMeta("meta[property='og:locale:alternate']", isItalian ? "en_GB" : "it_IT");
     setMeta("meta[name='twitter:title']", title);
     setMeta("meta[name='twitter:description']", description);
     setMeta(
@@ -160,7 +160,7 @@ export function usePageSeo(config: PageSeoConfig) {
       url: canonicalUrl,
       name: title,
       description,
-      inLanguage: isItalian ? "it-IT" : "en-US",
+      inLanguage: isItalian ? "it-IT" : "en-GB",
       keywords,
       isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
       about: keywordList.slice(0, 3).map((kw) => ({ "@type": "Thing", name: kw })),

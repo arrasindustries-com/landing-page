@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/useTheme";
 import { StickyHeader } from "@/components/Mobile/StickyHeader";
-import { scrollToId } from "@/lib/utils";
+import { keepsScroll, scrollToId } from "@/lib/utils";
 import { Button } from "@/components/Button/Button";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
 
@@ -39,10 +39,10 @@ export function RootLayout() {
     if (location.hash) {
       const id = location.hash.replace("#", "");
       requestAnimationFrame(() => scrollToId(id));
-    } else {
+    } else if (!keepsScroll(location.state)) {
       window.scrollTo(0, 0);
     }
-  }, [location.pathname, location.hash, location.key]);
+  }, [location.pathname, location.hash, location.key, location.state]);
 
   return (
     <div className="min-h-screen bg-[var(--page-bg)] text-[var(--text)]">

@@ -47,7 +47,7 @@ const base = readFileSync(join(DIST, "index.html"), "utf-8").replace(
 );
 
 // ---------------------------------------------------------------------------
-// Route definitions — Italian defaults (primary SEO target)
+// Route definitions: Italian defaults (primary SEO target)
 // ---------------------------------------------------------------------------
 
 const pages = [
@@ -108,6 +108,18 @@ const pages = [
     keywords:
       "soluzioni blockchain per aziende, integrazioni web3 per imprese, tracciabilità blockchain, notarizzazione documentale blockchain, identità digitale decentralizzata, smart contract per processi aziendali, integrazione wallet aziendale",
     ogImage: "/images/og/web3.jpg",
+    heroImage: "/assets/blockchain/Blockchain_1.webp",
+  },
+  {
+    path: "/formazione",
+    lang: "it",
+    title: "Formazione Blockchain e AI per Aziende | Arras Industries",
+    h1: "Formazione per aziende su blockchain e intelligenza artificiale",
+    description:
+      "Formazione per aziende: la blockchain spiegata in parole semplici e corsi di intelligenza artificiale per PMI, da zero a un livello avanzato. Si parte da una call gratuita.",
+    keywords:
+      "formazione blockchain aziende, corso blockchain per dipendenti, formazione blockchain aziendale, corsi intelligenza artificiale PMI, formazione AI aziende, adozione AI in azienda",
+    ogImage: DEFAULT_OG_IMAGE,
     heroImage: "/assets/blockchain/Blockchain_1.webp",
   },
   {
@@ -210,7 +222,7 @@ for (const page of pages) {
   html = replaceMeta(html, 'property="og:image:width"', String(CONFIG.ogImageWidth));
   html = replaceMeta(html, 'property="og:image:height"', String(CONFIG.ogImageHeight));
   html = replaceMeta(html, 'property="og:locale"', "it_IT");
-  html = replaceMeta(html, 'property="og:locale:alternate"', "en_US");
+  html = replaceMeta(html, 'property="og:locale:alternate"', "en_GB");
 
   // Twitter
   html = replaceMeta(html, 'name="twitter:title"', page.title);

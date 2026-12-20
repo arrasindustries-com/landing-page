@@ -102,6 +102,9 @@ export function StickyHeader({
     { to: "/gestionali", label: t.nav.management },
     { to: "/siti-web", label: t.nav.websites },
     { to: "/web3", label: t.nav.innovation },
+    // Six links do not fit on one line below 1280 px: there the entry is in
+    // the mobile menu, the home offers and the footer.
+    { to: "/formazione", label: t.nav.training, wideOnly: true },
     { to: "/portfolio", label: t.nav.portfolio },
     { to: "/about", label: t.nav.about },
   ];
@@ -163,7 +166,13 @@ export function StickyHeader({
           className="hidden items-center gap-1 lg:flex"
         >
           {navLinks.map((link) => (
-            <NavLink key={link.to} className={navLinkClass} to={link.to}>
+            <NavLink
+              key={link.to}
+              className={(state) =>
+                `${navLinkClass(state)}${"wideOnly" in link ? " hidden xl:block" : ""}`
+              }
+              to={link.to}
+            >
               {link.label}
             </NavLink>
           ))}

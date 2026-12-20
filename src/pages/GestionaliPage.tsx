@@ -25,11 +25,11 @@ export default function GestionaliPage() {
       titleIt:
         "Software Gestionale su Misura per PMI | Arras Industries",
       titleEn:
-        "Custom Management Software for SMBs | Arras Industries",
+        "Custom Management Software for SMEs | Arras Industries",
       descriptionIt:
         "Sviluppiamo gestionali su misura per PMI: ordini, magazzino, turni, clienti e report in un unico strumento, con una prima versione utilizzabile in 2-6 settimane.",
       descriptionEn:
-        "We build custom management software for SMBs: orders, inventory, shifts, clients and reports in one tool, with a first usable version in 2-6 weeks.",
+        "We build custom management software for SMEs: orders, inventory, shifts, clients and reports in one tool, with a first usable version in 2-6 weeks.",
       keywordsIt: [
         "software gestionale su misura",
         "gestionale per PMI",
@@ -58,7 +58,7 @@ export default function GestionaliPage() {
             : "Custom Management Software",
           description: isIt
             ? "Sviluppo software gestionali personalizzati per PMI con processi ripetitivi e dati sparsi."
-            : "Custom management software development for SMBs with repetitive processes and scattered data.",
+            : "Custom management software development for SMEs with repetitive processes and scattered data.",
           provider: {
             "@type": "Organization",
             "@id": `${SITE_ORIGIN}/#organization`,
@@ -90,6 +90,10 @@ export default function GestionaliPage() {
             body: "Quando il team passa ore a copiare dati da un foglio all'altro, le informazioni stanno in tre posti diversi e ognuno segue una procedura sua, di solito manca uno strumento pensato per quel lavoro.\n\nPrima di scrivere codice ci sediamo con chi fa il lavoro ogni giorno e guardiamo come procede oggi un ordine, un turno o una consegna, dove si blocca e quali eccezioni capitano nella pratica.\n\nNe ricaviamo un piano con poche priorità, che comprende solo i moduli che tolgono lavoro manuale al team.",
           },
           {
+            heading: "Tempi e preventivo",
+            body: "Una prima versione utilizzabile è pronta in 2-6 settimane, a seconda della complessità. Da lì il vostro team inizia a usarla e noi la miglioriamo in base a come viene usata.\n\nPer il costo partiamo da una call gratuita, in cui capiamo le esigenze; poi vi mandiamo un preventivo dettagliato, con un prezzo fisso per ogni fase.",
+          },
+          {
             heading: "Cosa costruiamo",
             body: "Di solito si parte da ordini, magazzino, turni e report, e il gestionale si collega agli strumenti che usate già, come POS, fatturazione, email, calendari ed export per il commercialista.\n\nRuoli e permessi, registro delle operazioni e backup automatici fanno parte del progetto fin dalla prima versione e sono compresi nel preventivo. Alla consegna trovate il software in produzione, la documentazione e una formazione per le persone che lo useranno.",
           },
@@ -102,6 +106,10 @@ export default function GestionaliPage() {
           {
             heading: "When custom software makes sense",
             body: "When your team spends hours copying data between spreadsheets, information lives in three places and everyone follows their own procedure, what is usually missing is a tool designed for that work.\n\nBefore writing any code we sit down with the people who do the work every day and look at how an order, a shift or a delivery moves today, where it gets stuck and which exceptions come up in practice.\n\nFrom this we draw up a plan with a few priorities, including only the modules that remove manual work from the team.",
+          },
+          {
+            heading: "Timing and quote",
+            body: "A first usable version is ready in 2-6 weeks, depending on complexity. From then on your team uses it while we improve it based on how it is used.\n\nThe cost depends on complexity: we start with a free call to understand what you need, then send you a detailed quote with a fixed price for each phase.",
           },
           {
             heading: "What we build",
@@ -187,7 +195,7 @@ export default function GestionaliPage() {
             {
               number: "01",
               title: "Analisi",
-              desc: "Passiamo del tempo con chi gestisce ogni giorno ordini, turni e magazzino, per capire quali passaggi rallentano il lavoro e cosa deve fare il gestionale.",
+              desc: "Parliamo con chi gestisce ogni giorno ordini, turni e magazzino, per capire quali passaggi rallentano il lavoro e cosa deve fare il gestionale.",
               deliverable: "Mappa dei processi e preventivo",
             },
             {
@@ -213,7 +221,7 @@ export default function GestionaliPage() {
             {
               number: "01",
               title: "Analysis",
-              desc: "We spend time with the people who handle orders, shifts and stock every day, to understand which steps slow the work down and what the software needs to do.",
+              desc: "We talk to the people who handle orders, shifts and stock every day, to understand which steps slow the work down and what the software needs to do.",
               deliverable: "Process map and quote",
             },
             {
@@ -240,9 +248,6 @@ export default function GestionaliPage() {
       title: isIt
         ? "Domande frequenti sui gestionali"
         : "Management software FAQ",
-      subtitle: isIt
-        ? "Le domande che ci fanno più spesso prima di iniziare un progetto."
-        : "The questions we are asked most often before a project starts.",
       items: isIt
         ? [
             {
@@ -258,7 +263,7 @@ export default function GestionaliPage() {
             {
               title: "Quanto tempo serve per avere il gestionale funzionante?",
               content:
-                "Una prima versione utilizzabile è pronta in 2-6 settimane, a seconda della complessità, e da lì il team inizia a usarla mentre noi la miglioriamo in base all'uso reale.",
+                "Una prima versione utilizzabile è pronta in 2-6 settimane, a seconda della complessità, e da lì il team inizia a usarla mentre noi la miglioriamo in base a come viene usata.",
             },
             {
               title: "Chi gestisce la manutenzione?",
@@ -285,7 +290,7 @@ export default function GestionaliPage() {
             {
               title: "How long until the software is ready?",
               content:
-                "A first usable version is ready in 2-6 weeks depending on complexity, and your team starts using it while we improve it based on real use.",
+                "A first usable version is ready in 2-6 weeks depending on complexity, and your team starts using it while we improve it based on how it is used.",
             },
             {
               title: "Who handles maintenance?",
