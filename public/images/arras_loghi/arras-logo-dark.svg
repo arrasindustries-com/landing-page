@@ -36,7 +36,7 @@
     </g>
   </g>
   <g transform="translate(155, 0)">
-    <text x="0" y="76" font-family="'Inter', 'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="58" font-weight="800" fill="#E2E8F0" letter-spacing="1.5">ARRAS</text>
-    <text x="3" y="108" font-family="'Inter', 'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="19" font-weight="400" fill="#718096" letter-spacing="10.5">INDUSTRIES</text>
+    <text x="0" y="76" font-family="'Inter', 'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="58" font-weight="800" fill="#E2E8F0" letter-spacing="1.5" textLength="213.5" lengthAdjust="spacing">ARRAS</text>
+    <text x="1" y="111" font-family="'Inter', 'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="25" font-weight="500" fill="#A0AEC0" textLength="211" lengthAdjust="spacing">INDUSTRIES</text>
   </g>
 </svg>
