@@ -51,7 +51,7 @@ export default function SupportPage() {
         },
         {
           title: "Demo pubbliche",
-          text: "Alcuni prototipi restano online, come DAO Portal, così i risultati si possono provare e non solo leggere.",
+          text: "Alcuni prototipi restano online, come DAO Portal.",
         },
       ]
     : [
@@ -65,7 +65,7 @@ export default function SupportPage() {
         },
         {
           title: "Public demos",
-          text: "Some prototypes stay online, such as DAO Portal, so the results can be tried as well as read.",
+          text: "Some prototypes stay online, such as DAO Portal.",
         },
       ];
 
@@ -107,7 +107,7 @@ export default function SupportPage() {
               to="/portfolio"
               className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent-bright)]"
             >
-              {isItalian ? "Vedete articoli e progetti" : "See papers and projects"}
+              {isItalian ? "Guardate articoli e progetti" : "See papers and projects"}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

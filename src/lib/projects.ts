@@ -31,7 +31,7 @@ export const projects: Project[] = [
     image: "/images/projects/knaut-icon.webp",
     description: {
       it: "Sistema interoperabile per il controllo e la notarizzazione delle polizze di carico elettroniche (eBL). Permette di trasferire i documenti tra piattaforme diverse e di verificarne l'autenticità su un livello di regolamento neutrale basato su IOTA Move.",
-      en: "An interoperable control and notarization system for electronic Bills of Lading (eBL). Documents move between platforms and their authenticity is checked on a neutral settlement layer built on IOTA Move.",
+      en: "An interoperable control and notarisation system for electronic Bills of Lading (eBL). Documents move between platforms and their authenticity is checked on a neutral settlement layer built on IOTA Move.",
     },
     url: "https://knaut.org/",
     repo: "https://github.com/smeneguz/portus",
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     image: "/images/projects/dao-portal.webp",
     description: {
       it: "Piattaforma di analytics per le DAO che raccoglie e visualizza i KPI della governance on-chain, con dashboard per la singola DAO, confronti tra più DAO e analisi del grado di decentralizzazione.",
-      en: "An analytics platform for DAOs that tracks and visualizes on-chain governance KPIs, with dashboards for each DAO, comparisons across DAOs and an analysis of how decentralized they are.",
+      en: "An analytics platform for DAOs that tracks and visualises on-chain governance KPIs, with dashboards for each DAO, comparisons across DAOs and an analysis of how decentralised they are.",
     },
     url: "http://130.192.84.45:8080/",
     repo: "https://github.com/smeneguz/dao-portal",

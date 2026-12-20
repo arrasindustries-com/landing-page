@@ -18,6 +18,7 @@ export function Footer({ cta }: { cta?: FooterCta | false }) {
     { to: "/gestionali", label: t.nav.management },
     { to: "/siti-web", label: t.nav.websites },
     { to: "/web3", label: t.nav.innovation },
+    { to: "/formazione", label: t.nav.training },
     { to: "/portfolio", label: t.nav.portfolio },
     { to: "/about", label: t.nav.about },
     { to: "/support", label: t.nav.support },

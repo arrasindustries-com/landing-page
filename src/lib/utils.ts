@@ -8,6 +8,22 @@ export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))
 }
 
+/**
+ * Router state for a navigation that changes the URL but stays on the same
+ * view (for example a tab stored in the query string): RootLayout does not
+ * scroll to the top for it.
+ */
+export const KEEP_SCROLL_STATE = { keepScroll: true } as const;
+
+/** True when a location's state is KEEP_SCROLL_STATE. */
+export function keepsScroll(state: unknown): boolean {
+    return (
+        typeof state === "object" &&
+        state !== null &&
+        (state as { keepScroll?: unknown }).keepScroll === true
+    );
+}
+
 export function scrollToId(id: string) {
     const el = document.getElementById(id);
     if (!el) return;

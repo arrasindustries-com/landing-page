@@ -15,40 +15,32 @@ export const translations = {
       about: "Chi siamo",
       portfolio: "Portfolio",
       innovation: "Web3",
+      training: "Formazione",
       support: "Sostieni la ricerca",
       letsTalk: "Parliamone",
     },
     services: {
+      // The four offers shown under the home headline; links are set in HomePage.
       services: [
         {
-          title: "Gestionali e automazioni",
-          subtitle:
-            "Per i team che oggi lavorano tra fogli Excel ed email e inseriscono gli stessi dati più volte.",
-          points: [
-            "Ordini, magazzino, turni e clienti raccolti in un unico pannello.",
-            "Il gestionale si collega agli strumenti che usate già, come POS, fatturazione ed email.",
-            "Ruoli, permessi, registro delle operazioni e backup sono compresi.",
-          ],
+          label: "Gestionali",
+          title: "Sostituite fogli Excel ed email con un gestionale su misura.",
+          line: "Una prima versione utilizzabile è pronta in 2-6 settimane, a seconda della complessità.",
         },
         {
-          title: "Siti web e presenza digitale",
-          subtitle:
-            "Per le aziende che vogliono ricevere dal sito contatti e richieste di preventivo.",
-          points: [
-            "Siti veloci, con sezioni che potete aggiornare da soli.",
-            "SEO tecnica e una struttura delle pagine pensata per le ricerche dei vostri clienti.",
-            "Moduli di contatto, analytics e tracciamento configurati prima della pubblicazione.",
-          ],
+          label: "Siti web",
+          title: "Un sito che vi porta contatti e richieste di preventivo.",
+          line: "Di solito è online in 3-5 settimane, con SEO tecnica, moduli di contatto e analytics già configurati.",
         },
         {
-          title: "Blockchain e Web3",
-          subtitle:
-            "Per i processi in cui serve dimostrare che dati e documenti non sono stati modificati.",
-          points: [
-            "Notarizzazione di documenti ed eventi.",
-            "Tracciabilità di filiera e di processo.",
-            "Smart contract e wallet integrati nei sistemi che avete già.",
-          ],
+          label: "Blockchain",
+          title: "Dimostrate che dati e documenti non sono stati modificati.",
+          line: "Registriamo documenti e passaggi di filiera sulla blockchain. Se non vi serve, ve lo diciamo.",
+        },
+        {
+          label: "Formazione",
+          title: "Formate il vostro team su blockchain e intelligenza artificiale.",
+          line: "I corsi li teniamo noi: la blockchain in parole semplici, l'AI da zero a un livello avanzato.",
         },
       ],
     },
@@ -63,7 +55,7 @@ export const translations = {
         {
           number: "02",
           title: "Prima versione",
-          desc: "Sviluppiamo prima le funzioni principali e le diamo presto al vostro team, che inizia a usarle e ci segnala cosa cambiare.",
+          desc: "Sviluppiamo prima le funzioni principali e le diamo al vostro team, che inizia a usarle e ci segnala cosa cambiare.",
           deliverable: "Software funzionante da provare",
         },
         {
@@ -98,6 +90,7 @@ export const translations = {
           "Per esempio: oggi gestiamo ordini e magazzino su Excel e vorremmo un gestionale collegato al sito",
       },
       evaluate: "Continuate su WhatsApp",
+      objectiveRequired: "Scriveteci in due righe di cosa avete bisogno.",
     },
     footer: {
       description:
@@ -131,6 +124,8 @@ export const translations = {
         txFailed: "La transazione è stata annullata o non è andata a buon fine.",
         networkAdd: "Non è stato possibile aggiungere la rete selezionata.",
         networkSwitch: "Il cambio di rete è stato annullato.",
+        networkMismatch:
+          "Il wallet è su una rete diversa da quella selezionata. Cambiate rete nel wallet e riprovate.",
         paypalConfig: "Le donazioni via PayPal non sono disponibili al momento.",
         paypalRedirect:
           "PayPal si è aperto in una nuova scheda, dove potete completare il pagamento.",
@@ -146,40 +141,31 @@ export const translations = {
       about: "About us",
       portfolio: "Portfolio",
       innovation: "Web3",
+      training: "Training",
       support: "Support research",
       letsTalk: "Let's talk",
     },
     services: {
       services: [
         {
-          title: "Management software & automation",
-          subtitle:
-            "For teams that work across spreadsheets and email today and enter the same data more than once.",
-          points: [
-            "Orders, inventory, shifts and clients gathered in one place.",
-            "The software connects to the tools you already use, such as POS, invoicing and email.",
-            "Roles, permissions, an activity log and backups are included.",
-          ],
+          label: "Management software",
+          title: "Replace spreadsheets and email with custom software.",
+          line: "A first usable version is ready in 2-6 weeks, depending on complexity.",
         },
         {
-          title: "Websites & digital presence",
-          subtitle:
-            "For companies that want their website to bring in inquiries and quote requests.",
-          points: [
-            "Fast sites, with sections you can update yourselves.",
-            "Technical SEO and a page structure built around what your customers search for.",
-            "Contact forms, analytics and tracking set up before launch.",
-          ],
+          label: "Websites",
+          title: "A website that brings you enquiries and quote requests.",
+          line: "Usually live in 3-5 weeks, with technical SEO, contact forms and analytics already set up.",
         },
         {
-          title: "Blockchain & Web3",
-          subtitle:
-            "For processes where you need to prove that data and documents have not been changed.",
-          points: [
-            "Notarization of documents and events.",
-            "Supply-chain and process traceability.",
-            "Smart contracts and wallets integrated into the systems you already have.",
-          ],
+          label: "Blockchain",
+          title: "Prove that your data and documents have not been altered.",
+          line: "We record documents and supply-chain steps on a blockchain. If you do not need one, we will say so.",
+        },
+        {
+          label: "Training",
+          title: "Train your team in blockchain and AI.",
+          line: "We teach the courses ourselves: blockchain in plain words, AI from beginner to advanced.",
         },
       ],
     },
@@ -194,7 +180,7 @@ export const translations = {
         {
           number: "02",
           title: "First version",
-          desc: "We build the main features first and hand them to your team early, so they can start using them and tell us what to change.",
+          desc: "We build the main features first and hand them to your team, so they can start using them and tell us what to change.",
           deliverable: "Working software to try out",
         },
         {
@@ -229,6 +215,7 @@ export const translations = {
           "For example: we track orders and stock in spreadsheets and would like software connected to our website",
       },
       evaluate: "Continue on WhatsApp",
+      objectiveRequired: "Tell us in a couple of lines what you need.",
     },
     footer: {
       description:
@@ -262,6 +249,8 @@ export const translations = {
         txFailed: "The transaction was canceled or did not go through.",
         networkAdd: "The selected network could not be added.",
         networkSwitch: "The network switch was canceled.",
+        networkMismatch:
+          "Your wallet is on a different network from the one selected. Switch network in your wallet and try again.",
         paypalConfig: "PayPal donations are not available at the moment.",
         paypalRedirect:
           "PayPal opened in a new tab, where you can complete the payment.",

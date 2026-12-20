@@ -201,6 +201,15 @@ export function SupportSection() {
     }
   };
 
+  /** Chain ids are hex strings whose case and leading zeros vary by wallet. */
+  const isSameChain = (a: string, b: string) => {
+    try {
+      return BigInt(a) === BigInt(b);
+    } catch {
+      return false;
+    }
+  };
+
   const parseEther = (value: string) => {
     const clean = value.replace(",", ".").trim();
     if (!clean) return null;
@@ -252,6 +261,14 @@ export function SupportSection() {
       })) as string[];
       const from = accounts[0];
       if (!from) throw new Error("No account");
+
+      // A wallet can accept the switch request and still stay on another
+      // network, so the active chain is read back before any money moves.
+      const activeChain = (await eth.request({ method: "eth_chainId" })) as string;
+      if (!isSameChain(activeChain, selectedNetwork.chainId)) {
+        setStatus(t.support.errors.networkMismatch);
+        return;
+      }
 
       await eth.request({
         method: "eth_sendTransaction",

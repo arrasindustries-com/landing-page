@@ -19,6 +19,7 @@
     { "name": "Gestionali", "path": "/gestionali" },
     { "name": "Siti web", "path": "/siti-web" },
     { "name": "Web3", "path": "/web3" },
+    { "name": "Formazione", "path": "/formazione" },
     { "name": "Portfolio", "path": "/portfolio" },
     { "name": "Chi siamo", "path": "/about" }
   ],

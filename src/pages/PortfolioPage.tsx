@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SITE_ORIGIN } from "@/config/site";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { Footer } from "@/components/Footer";
+import { PublicationRow, WebsiteCard } from "@/components/Portfolio";
 import { PageHero } from "@/components/Ui";
+import { KEEP_SCROLL_STATE } from "@/lib/utils";
 import { projects, websites } from "@/lib/projects";
 import {
   publications,
@@ -17,10 +20,27 @@ import {
 type Tab = "projects" | "websites" | "publications";
 type PubCategory = PublicationType | "all";
 
+/** Name of the query parameter that selects the tab, as in "?tab=websites". */
+const TAB_PARAM = "tab";
+
+/** Tab named by the query string; anything else gives the projects tab. */
+function tabFromParam(value: string | null): Tab {
+  return value === "websites" || value === "publications" ? value : "projects";
+}
+
 export default function PortfolioPage() {
   const { language } = useLanguage();
   const isIt = language === "it";
-  const [tab, setTab] = useState<Tab>("projects");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tab = tabFromParam(searchParams.get(TAB_PARAM));
+  // The tab lives in the URL so that other pages can link to it. The entry
+  // is replaced and the scroll position kept: switching tab is not a new page.
+  const setTab = (next: Tab) => {
+    setSearchParams(next === "projects" ? {} : { [TAB_PARAM]: next }, {
+      replace: true,
+      state: KEEP_SCROLL_STATE,
+    });
+  };
   const [pubCategory, setPubCategory] = useState<PubCategory>("all");
 
   // Type groups that actually have publications, in display order.
@@ -55,7 +75,7 @@ export default function PortfolioPage() {
         "@id": `${siteOrigin}/portfolio#portfolio`,
         url: `${siteOrigin}/portfolio`,
         name: isIt ? "Portfolio" : "Portfolio",
-        inLanguage: isIt ? "it-IT" : "en-US",
+        inLanguage: isIt ? "it-IT" : "en-GB",
         hasPart: [
           ...projects.map((p) => ({
             "@type": "SoftwareSourceCode",
@@ -101,8 +121,8 @@ export default function PortfolioPage() {
           }
           description={
             isIt
-              ? "Il software che abbiamo sviluppato, i siti realizzati e i nostri articoli scientifici. Il codice dei progetti è pubblico su GitHub."
-              : "The software we have built, the websites we have made and our scientific papers. The project code is public on GitHub."
+              ? "Il codice dei progetti è pubblico su GitHub."
+              : "The project code is public on GitHub."
           }
         />
 
@@ -222,61 +242,9 @@ export default function PortfolioPage() {
 
         {tab === "websites" && (
           <div className="mt-12 grid gap-x-5 gap-y-14 md:grid-cols-2">
-            {websites.map((site, index) => {
-              const host = new URL(site.url).hostname.replace(/^www\./, "");
-              return (
-                <motion.article
-                  key={site.url}
-                  initial={{ opacity: 0, y: 22 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.08 * index, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative flex flex-col"
-                >
-                  <div className="overflow-hidden border border-[var(--border)] bg-[var(--surface-strong)] transition-colors duration-300 group-hover:border-[var(--border-strong)]">
-                    <div className="flex h-9 items-center gap-3 border-b border-[var(--border)] px-3">
-                      <span className="flex gap-1.5" aria-hidden>
-                        <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
-                        <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
-                        <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
-                      </span>
-                      <span className="flex-1 truncate text-center text-[13px] text-[var(--text-muted)]">
-                        {host}
-                      </span>
-                      <span className="w-[30px]" aria-hidden />
-                    </div>
-                    <div className="aspect-[16/10] overflow-hidden bg-[var(--surface)]">
-                      <img
-                        src={site.image}
-                        alt={isIt ? `Anteprima del sito ${site.name}` : `${site.name} website preview`}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="mt-5 flex items-baseline justify-between gap-4">
-                    <h2 className="text-2xl">
-                      <a
-                        href={site.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="after:absolute after:inset-0 after:content-['']"
-                      >
-                        {site.name}
-                        <span className="sr-only">{isIt ? " (si apre in una nuova scheda)" : " (opens in a new tab)"}</span>
-                      </a>
-                    </h2>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text)]">
-                      {isIt ? "Visitate il sito" : "Visit site"}
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                  <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--text-muted)]">
-                    {isIt ? site.description.it : site.description.en}
-                  </p>
-                </motion.article>
-              );
-            })}
+            {websites.map((site, index) => (
+              <WebsiteCard key={site.url} site={site} index={index} />
+            ))}
           </div>
         )}
 
@@ -328,55 +296,9 @@ export default function PortfolioPage() {
                       : publicationTypeLabels[group.type].en}
                   </h2>
                   <div className="mt-5 border-t border-[var(--border)]">
-                    {group.items.map((pub, index) => {
-                      const inner = (
-                        <>
-                          <div>
-                            <h3 className="font-display text-lg font-medium leading-7 tracking-[var(--tk-title)] text-[var(--text)] transition-colors group-hover:text-[var(--accent)] md:text-xl">
-                              {pub.title}
-                            </h3>
-                            <p className="mt-2 text-sm text-[var(--text-muted)]">
-                              {pub.authors.join(", ")}
-                            </p>
-                            <p className="mt-1 text-sm text-[var(--text-soft)]">
-                              {pub.venue}, {pub.year}
-                            </p>
-                            {pub.doi && (
-                              <p className="mt-2 break-words text-xs text-[var(--text-soft)]">
-                                DOI: {pub.doi}
-                              </p>
-                            )}
-                          </div>
-                          {pub.url && (
-                            <ExternalLink className="mt-1 h-4 w-4 flex-shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text)]" />
-                          )}
-                        </>
-                      );
-                      const cardClass =
-                        "group flex items-start justify-between gap-6 border-b border-[var(--border)] py-6 md:py-7";
-                      const anim = {
-                        initial: { opacity: 0, y: 14 },
-                        animate: { opacity: 1, y: 0 },
-                        transition: { duration: 0.35, delay: 0.06 * index },
-                      };
-                      return pub.url ? (
-                        <motion.a
-                          key={pub.title}
-                          href={pub.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          {...anim}
-                          className={cardClass}
-                        >
-                          {inner}
-                          <span className="sr-only">{isIt ? " (si apre in una nuova scheda)" : " (opens in a new tab)"}</span>
-                        </motion.a>
-                      ) : (
-                        <motion.div key={pub.title} {...anim} className={cardClass}>
-                          {inner}
-                        </motion.div>
-                      );
-                    })}
+                    {group.items.map((pub, index) => (
+                      <PublicationRow key={pub.title} publication={pub} index={index} />
+                    ))}
                   </div>
                 </div>
               ))}
