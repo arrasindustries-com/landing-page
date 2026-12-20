@@ -4,14 +4,16 @@ import { SITE_ORIGIN } from "@/config/site";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { Footer } from "@/components/Footer";
 import { Index, PageHero, reveal } from "@/components/Ui";
-import { publications } from "@/lib/publications";
-import { projects } from "@/lib/projects";
+import { ResearchCounters } from "@/components/ResearchCounters";
 
 type TeamMember = {
   name: string;
   role: string;
   image: string;
   imagePosition: string;
+  /** One sentence to the reader: what this person does on their project. */
+  forYou: string;
+  /** Background and degrees. */
   description: string;
 };
 
@@ -27,6 +29,8 @@ export default function AboutPage() {
           role: "Software Architect · Tech Lead",
           image: "/images/team/silvio-800.webp",
           imagePosition: "center 22%",
+          forYou:
+            "Silvio progetta l'architettura del vostro software e segue il prodotto per tutto il suo ciclo di vita, dall'analisi alla manutenzione.",
           description:
             "Ha un PhD in Computer Science nel Programma Nazionale su Blockchain e DLT, una laurea magistrale in ICT - Ingegneria delle Telecomunicazioni e una laurea triennale in Informatica. È il tech lead dello studio e si occupa di strategia di prodotto, architettura tecnica e priorità di sviluppo.",
         },
@@ -35,6 +39,8 @@ export default function AboutPage() {
           role: "Cybersecurity Engineer",
           image: "/images/team/alessandro-800.webp",
           imagePosition: "center 18%",
+          forYou:
+            "Alessandro guarda la vostra applicazione e la sua infrastruttura con gli occhi di chi potrebbe attaccarle e stabilisce come proteggerle.",
           description:
             "Ha una laurea triennale in Ingegneria Informatica e una laurea magistrale in Cybersecurity, e si occupa della sicurezza delle applicazioni e delle infrastrutture: individua i punti di attacco e definisce le misure di protezione nei progetti.",
         },
@@ -43,6 +49,8 @@ export default function AboutPage() {
           role: "Software Engineer",
           image: "/images/team/ste-800.webp",
           imagePosition: "center 18%",
+          forYou:
+            "Stefano scrive il codice della vostra applicazione, dalla parte che vedete sullo schermo a quella che elabora i dati, e continua a seguirla dopo il rilascio; nei progetti web3 realizza anche la parte blockchain.",
           description:
             "Ha una laurea triennale in Ingegneria Informatica e una laurea magistrale in Cybersecurity. Sviluppa il back end e il front end delle applicazioni web, le integrazioni tra i moduli e l'infrastruttura blockchain dei progetti web3, e ne cura la manutenzione.",
         },
@@ -53,6 +61,8 @@ export default function AboutPage() {
           role: "Software Architect · Tech Lead",
           image: "/images/team/silvio-800.webp",
           imagePosition: "center 22%",
+          forYou:
+            "Silvio designs the architecture of your software and follows the product through its whole life cycle, from analysis to maintenance.",
           description:
             "He holds a PhD in Computer Science in the Italian National Program on Blockchain and DLT, an MSc in ICT - Telecommunications Engineering, and a BSc in Computer Science. He is the studio's tech lead and is responsible for product strategy, technical architecture and development priorities.",
         },
@@ -61,6 +71,8 @@ export default function AboutPage() {
           role: "Cybersecurity Engineer",
           image: "/images/team/alessandro-800.webp",
           imagePosition: "center 18%",
+          forYou:
+            "Alessandro looks at your application and its infrastructure the way an attacker would, and decides how to protect them.",
           description:
             "He holds a BSc in Computer Engineering and an MSc in Cybersecurity, and works on application and infrastructure security, identifying attack surfaces and defining protection measures in our projects.",
         },
@@ -69,6 +81,8 @@ export default function AboutPage() {
           role: "Software Engineer",
           image: "/images/team/ste-800.webp",
           imagePosition: "center 18%",
+          forYou:
+            "Stefano writes the code of your application, from the screens you see to the part that processes the data, and keeps looking after it once it is released; on web3 projects he also builds the blockchain part.",
           description:
             "He holds a BSc in Computer Engineering and an MSc in Cybersecurity. He develops the back end and front end of web applications, the integrations between modules and the blockchain infrastructure of web3 projects, and maintains the code.",
         },
@@ -107,7 +121,7 @@ export default function AboutPage() {
         "@id": `${siteOrigin}/about#about`,
         url: `${siteOrigin}/about`,
         name: isIt ? "Chi siamo" : "About us",
-        inLanguage: isIt ? "it-IT" : "en-US",
+        inLanguage: isIt ? "it-IT" : "en-GB",
       },
       {
         "@type": "Organization",
@@ -177,7 +191,7 @@ export default function AboutPage() {
         },
         {
           title: "Scelte tecniche che vi spieghiamo",
-          desc: "Prima di procedere vi spieghiamo in parole semplici quali tecnologie usiamo e perché.",
+          desc: "Vi spieghiamo in parole semplici quali tecnologie usiamo e perché.",
         },
         {
           title: "Software che resta vostro",
@@ -191,7 +205,7 @@ export default function AboutPage() {
         },
         {
           title: "Technical choices we explain",
-          desc: "Before going ahead we explain in plain words which technologies we use and why.",
+          desc: "We explain in plain words which technologies we use and why.",
         },
         {
           title: "Software that stays yours",
@@ -206,18 +220,18 @@ export default function AboutPage() {
           title={
             isIt ? (
               <>
-                Chi siamo e <span className="hl">come lavoriamo.</span>
+                Le persone con cui <span className="hl">lavorerete.</span>
               </>
             ) : (
               <>
-                Who we are and <span className="hl">how we work.</span>
+                The people you will <span className="hl">work with.</span>
               </>
             )
           }
           description={
             isIt
-              ? "Siamo tre ingegneri: sviluppiamo gestionali, siti web e integrazioni blockchain e seguiamo ogni progetto anche dopo il rilascio."
-              : "We are three engineers: we build management software, websites and blockchain integrations, and support every project after release."
+              ? "Siamo tre ingegneri e parlate direttamente con noi, dall'analisi all'assistenza dopo il rilascio."
+              : "We are three engineers and you deal with us directly, from analysis to support after release."
           }
         />
 
@@ -228,7 +242,7 @@ export default function AboutPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.15 + 0.08 * index, ease: [0.22, 1, 0.36, 1] }}
-              className="group flex flex-col border border-[var(--border)] bg-[var(--surface-strong)]"
+              className="group row-span-5 grid grid-rows-subgrid gap-y-0 border border-[var(--border)] bg-[var(--surface-strong)]"
             >
               <div className="relative aspect-[4/5] overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
                 <img
@@ -239,15 +253,18 @@ export default function AboutPage() {
                   loading="lazy"
                 />
               </div>
-              <div className="flex flex-1 flex-col p-6 md:p-7">
-                <h2 className="text-2xl">{member.name}</h2>
-                <p className="mt-2 text-[15px] font-medium text-[var(--accent)]">
-                  {member.role}
-                </p>
-                <p className="mt-5 border-t border-[var(--border)] pt-5 text-sm leading-6 text-[var(--text-muted)]">
-                  {member.description}
-                </p>
-              </div>
+              {/* Name, role, sentence and bio are rows shared by the three
+                  cards, so the divider above the bios stays on one line. */}
+              <h2 className="px-6 pt-6 text-2xl md:px-7 md:pt-7">{member.name}</h2>
+              <p className="mt-2 px-6 text-[15px] font-medium text-[var(--accent)] md:px-7">
+                {member.role}
+              </p>
+              <p className="mt-4 px-6 text-[15px] leading-7 text-[var(--text)] md:px-7">
+                {member.forYou}
+              </p>
+              <p className="mx-6 mt-5 border-t border-[var(--border)] pb-6 pt-5 text-sm leading-6 text-[var(--text)] md:mx-7 md:pb-7">
+                {member.description}
+              </p>
             </motion.article>
           ))}
         </div>
@@ -267,20 +284,7 @@ export default function AboutPage() {
                 </>
               )}
             </h2>
-            <dl className="mt-10 grid grid-cols-2 border-t border-[var(--border)]">
-              <div className="flex flex-col-reverse py-6 pr-4">
-                <dt className="mt-1 text-sm text-[var(--text-muted)]">
-                  {isIt ? "pubblicazioni scientifiche" : "scientific publications"}
-                </dt>
-                <dd className="num font-display text-4xl font-semibold tracking-[var(--tk-display)]">{publications.length}</dd>
-              </div>
-              <div className="flex flex-col-reverse border-l border-[var(--border)] py-6 pl-6">
-                <dt className="mt-1 text-sm text-[var(--text-muted)]">
-                  {isIt ? "progetti open source" : "open-source projects"}
-                </dt>
-                <dd className="num font-display text-4xl font-semibold tracking-[var(--tk-display)]">{projects.length}</dd>
-              </div>
-            </dl>
+            <ResearchCounters className="mt-10" />
           </motion.div>
 
           <div className="border-t border-[var(--border)]">
