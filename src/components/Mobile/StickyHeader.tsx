@@ -6,6 +6,9 @@ import { Button } from "../Button/Button";
 import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
+/** Tailwind's "lg" breakpoint, from which the desktop navigation is shown. */
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
 export function StickyHeader({
   t,
   language,
@@ -25,6 +28,26 @@ export function StickyHeader({
   const navigate = useNavigate();
   const location = useLocation();
   const isHome = location.pathname === "/";
+
+  // A navigation closes the mobile menu, whatever started it (a menu link,
+  // the browser's Back button, a link elsewhere on the page). The state is
+  // reset while rendering, so the new page never paints with the menu open.
+  const [menuPathname, setMenuPathname] = useState(location.pathname);
+  if (menuPathname !== location.pathname) {
+    setMenuPathname(location.pathname);
+    setMobileOpen(false);
+  }
+
+  // The menu exists only below the desktop breakpoint: when the window grows
+  // past it (rotation, resize) the menu closes and the scroll lock goes.
+  useEffect(() => {
+    const desktop = window.matchMedia(DESKTOP_QUERY);
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false);
+    };
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -116,7 +139,12 @@ export function StickyHeader({
       ].join(" ")}
     >
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-4 md:px-6">
-        <Link to="/" className="flex items-center" aria-label="Arras Industries home">
+        <Link
+          to="/"
+          className="flex items-center"
+          aria-label="Arras Industries home"
+          onClick={() => setMobileOpen(false)}
+        >
           <img
             width={550}
             height={140}
